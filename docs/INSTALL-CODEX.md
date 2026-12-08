@@ -1,17 +1,25 @@
-# Install Nova Free 4.3.2 on Codex
+# Install Nova Free 6.0.0 on Codex
 
-Extract `nova-the-optimal-ai-free-4.3.2-codex.zip` to a stable folder. Use the extracted folder that contains both `.agents/plugins/marketplace.json` and `plugins/nova-the-optimal-ai`; this is the marketplace root. The host-specific download has no additional `codex` subfolder. In a full source/staging kit, the folder with those same entries may instead be named `codex`.
+Download the single unified archive `Nova.the.Optimal.AI.Free.v6.0.0.zip` (96.12 MiB) from [GitHub Releases v6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0) and extract it to one stable folder.
 
-Replace the example with that marketplace root's actual path, quoted for your shell:
+That extracted root already contains `.agents/plugins/marketplace.json` (`path: "./"`), `.codex-plugin/plugin.json`, `rules/AGENTS.md`, and `skills/` - there is no nested `codex` subfolder to hunt for. Verify package integrity against the bundled `SHA256SUMS.txt` inside the archive; any external `.sha256` file is optional.
+
+## Register the local marketplace and add Nova
+
+Replace the example path with your actual extracted folder path, quoted for your shell:
 
 ```text
-codex plugin marketplace add "/path/to/extracted-nova-free-codex" --json
+codex plugin marketplace add "/path/to/extracted-nova-free-6.0.0" --json
 codex plugin add nova-the-optimal-ai@collaborative-dynamics-nova-free --json
 codex plugin list --json
 ```
 
-Inspect an existing governing Nova installation and reuse any exact replacement authority already given. If the local marketplace points to an older package, preserve its location and previous package for rollback. Use the host's supported marketplace remove/add route to register the new root, then install the plugin again. Marketplace `upgrade` refreshes Git snapshots; changing an extracted folder or marketplace registration alone does not refresh an installed plugin.
+If an earlier governing Nova installation is already registered, record its marketplace path and keep the previous package for rollback before replacing it. Use Codex's supported marketplace remove/add route to point to the new v6.0.0 root, then install the plugin again. Marketplace `upgrade` refreshes Git snapshots, not a local ZIP; replacing files on disk alone does not refresh an installed plugin.
 
-Confirm `nova-the-optimal-ai` is enabled and reports 4.3.2. Apply the host's required refresh or restart, open a new task, and ask Nova for one small useful result. If installation fails or the old version remains, retain the exact error and inspect the supported installation surface; do not delete a cache or data store to force success. Read [Upgrade](UPGRADE.md) for return and rollback.
+## Verify in a new task
 
-No prompt hook, Ollama model, embedding service, vector database or persistent estate is required. Existing owner-managed data stays outside the installation. Configure optional state through Nova Operations only within the customer's actual authorization.
+Confirm `nova-the-optimal-ai` is enabled and reports version `6.0.0`. Apply any refresh or restart Codex requires, open a new task, and explicitly invoke `$nova` on one small real task. If installation fails or an older version remains active, keep the exact error and inspect the supported installation route rather than deleting caches or user data.
+
+Read [Upgrade](UPGRADE.md) for upgrading existing v1-v5 estates and rolling back safely.
+
+No prompt hook, Ollama model, embedding service, vector database, or persistent estate is required. Existing owner-managed data stays outside the installation and never under `.codex`. When you want optional persistent memory (`Self`, `Knowledge`, `Trance`, `Worldline`), run `nova_estate.py wake` or `wake_stage.py` as described in [Start Here](../START-HERE.md).

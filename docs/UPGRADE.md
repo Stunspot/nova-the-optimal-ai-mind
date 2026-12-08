@@ -1,60 +1,67 @@
-# Upgrade to Free 4.3.2
+# Upgrade to Nova Free 6.0.0
 
-Free 4.3.2 preserves the single Nova front door and 28 installed skills. Companion presentation reflects current owner dispositions: Project Bridge, OMNARA, Beryl, and Knowledge Desk are presented; the Intelligence Observatory, Oracle Reading, AnswerLayer, and Giles standalone apps are not. Their in-chat skills remain installed.
+Nova Free 6.0.0 preserves the single Nova front door, 28 native skills, and external data custody while upgrading resident cognition to **MIND v2.0.0** (19 Faculty Cores, adding **Self**), unifying Codex, Claude Code / Cowork, Antigravity, and Cursor into **one 96.12 MiB multi-host ZIP**, and adding portable **Self**, **Knowledge**, **Trance**, and **First Wake & Stretch** inside `skills/nova-operations/`.
 
-Back up any owner-managed work before replacing the package. This edition does not scan unrelated folders, import data, or remove skill files. Continue using each owner’s canonical store and ask Nova to prepare or change work in conversation.
+Your existing notes, prompts, projects, Worldline episodes, people context, and reminders stay outside the plugin folder and are never overwritten.
 
-This source candidate is prepared for qualification. Installation, host discovery, and behavior must be verified on the target host.
+## Fast path: paste the v6.0.0 upgrade phial
 
-## Keep existing app work
+If you already run Nova (v1-v5, Free or Emergent) on your harness, download `Nova.the.Optimal.AI.Free.v6.0.0.zip` from [GitHub Releases v6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0), extract it to a stable folder, and paste the **Upgrade Nova & Attenda to v6.0.0** phial from [README.md](../README.md#upgrade-an-existing-nova-harness) into your harness. It guides the installing agent through snapshotting your previous setup, registering the unified root, consolidating turn-zero `rules/AGENTS.md` while keeping your custom rules intact, deduplicating superseded standalone skills, and upgrading your estate additively.
 
-Back up the work location shown by each app. OMNARA keeps its campaign vault; Beryl and the other active companions retain their owner-managed data outside installation. Older native records remain usable through their retained advanced viewer or native import. No update scans unrelated folders or converts records automatically. If an app opens empty, choose your existing folder before creating a new store.
+## Step-by-step manual upgrade
 
-## Apply the chosen complete edition
+### 1. Preserve first
 
-Record the currently installed version, marketplace source, enabled state and configured estate root. Keep the previous complete package and configuration for rollback, and back up important owner records separately.
+1. Record your currently installed Nova version, marketplace or plugin path, enabled state, and configured estate root (if any).
+2. Keep your previous Nova package and configuration in a safe backup folder for rollback.
+3. Back up any important owner-managed records (your Nova estate root, OMNARA vault, Beryl cases, or project folders).
 
-Extract the new complete package to a stable staging location. Inspect the chosen host route, then have the installing agent apply it through the live host's supported plugin installation or refresh mechanism. For Codex, the local marketplace must point to the directory containing `.agents/plugins/marketplace.json` and `plugins/nova-the-optimal-ai`; use the [installation route](../START-HERE.md#manual-codex-recovery). Marketplace `upgrade` refreshes Git snapshots, not a local ZIP. If an actual competing installation requires a choice, resolve it within existing authority or obtain that choice before replacement.
+### 2. Replace the plugin cleanly
 
-Preserve the operation result. Restart the host, open a new conversation and verify the intended installed 4.3.2 version and enabled state. Ask Nova for one small real result and read-only status of the existing estate if configured. If the old version is still installed, return to the supported installation/refresh surface with that diagnostic. Do not delete a cache or service store to force the result.
+Extract `Nova.the.Optimal.AI.Free.v6.0.0.zip` to a stable folder and verify integrity against the bundled `SHA256SUMS.txt` inside the archive. Earlier Free editions and 6.0.0 share the `nova-the-optimal-ai` plugin ID, so installing 6.0.0 replaces that active binding:
 
-Confirm a known project, catalog route or retained item still resolves through its owner. An empty default path does not establish lost data. No update step should silently import, merge, move, migrate or delete records.
+- **Codex:** Remove or update the older local marketplace pointing at a prior ZIP, then register the new v6.0.0 extracted root (which contains `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`) and install `nova-the-optimal-ai@collaborative-dynamics-nova-free`. See [Codex installation](INSTALL-CODEX.md).
+- **Claude Code / Cowork / Antigravity / Cursor:** Replace the plugin root with the complete extracted v6.0.0 folder (preserving `.claude-plugin/plugin.json`, `rules/AGENTS.md`, `skills/`, and root rights notices). If you previously installed individual standalone copies of skills that are now sharpened in v6.0.0, retire superseded duplicates in higher-priority skill folders so v6.0.0 resolves cleanly. See [Claude-compatible installation](INSTALL-CLAUDE.md).
+- **Legacy Free 2.x only:** If an old `augment-of-mind` route or prompt hook is still enabled, disable that competing route while leaving old databases and Ollama models untouched until 6.0.0 is verified.
+
+Restart or refresh your host, open a new conversation, and confirm version `6.0.0`, enabled state, and one real Nova response.
+
+### 3. Upgrade your optional memory estate with First Wake
+
+If you already have a Nova data estate from v1-v5 (or want to initialize a new one), run First Wake against your existing estate root:
+
+```text
+python -B -X utf8 skills/nova-operations/scripts/nova_estate.py wake --root "<your existing estate root>"
+```
+
+Or launch the interactive browser **First-Wake & Stretch** stage:
+
+```text
+python -B -X utf8 skills/nova-operations/scripts/wake_stage.py --root "<your existing estate root>"
+```
+
+What First Wake does on an existing estate:
+
+- Saves an automatic pre-upgrade metadata snapshot before changing selectors.
+- Adds `NOVA_SELF_HOME` and maps safe default `Self` bounds (active skills, plugins, MCPs, runtime, curated PATH tools; never crawls personal repos or note folders without opt-in).
+- Indexes `Our Wiki` and `Prompt Archive` into portable SQLite FTS5 `Knowledge` and merges new starter notes (including `About Collaborative Dynamics and Nova.md`) additively without touching any file you edited.
+- Initializes the bounded `Trance` hippocampus bench (on-demand by default; optional scheduling only if you opt in).
+- Preserves your existing `Worldline` episodes, `Commonplace` notes, `Corkboard` pins, `Dunbar` people records, and `Dennis` projects intact, asking only genuinely unsettled boundary choices.
+
+### 4. Keep existing app and optional-environment work
+
+OMNARA keeps its campaign vault, Dennis keeps `DENNIS_PROJECT_HOME`, and Beryl and Knowledge Desk keep their external owner-managed folders. If any companion opens empty after an upgrade, point it to your existing folder before creating a new store.
+
+If you maintain an optional external OSINT, PDF, or media Python environment, follow [the security update guide](SECURITY-UPDATE.md) after replacing plugin files - updating the plugin does not update external Python environments.
 
 ## Roll back without erasing work
 
-Apply the preserved previous complete package through the same live host installation surface. Keep the same estate registry unless a separately authorized reversible migration is required. Restart, open a new conversation and verify the intended prior installed version, discovery and read-only status. Restoring downloaded files alone is not an observed rollback.
+To roll back, reinstall your preserved previous package through the same host plugin surface, restart your host, and verify the prior version in a new conversation. Keep your estate root intact; First Wake's automatic pre-upgrade metadata snapshot sits right inside your estate for reference.
 
-Plugin removal and data removal remain separate decisions. Preserve records and prior packages until recovery is settled. The historical notes that follow describe earlier product changes and artifact compatibility, not additional current setup requirements.
+Plugin removal never implies data removal. Never delete an estate, backup, model, or database to troubleshoot a plugin install.
 
-## Earlier upgrade paths
+## Historical artifact notes
 
-## Upgrade from Free 3.7.0
+### Trellis 1.1.0 artifact boundary (from Free 3.1.2 and earlier)
 
-Free 3.8.0 adds Oracle Reading 0.2.0: conversational tarot, astrology, runes and I Ching, exact casting tools, card artwork and an optional shared visual table. The edition contains 28 native skills. MIND 0.4.0, Worldline / Cognitive Continuity 0.3.0 and your external owner stores keep their existing formats.
-
-Preserve your previous package and host binding for rollback, then install the complete 3.8.0 edition through the same host route. Start a fresh task, verify a useful Nova invocation, and ask for an Oracle reading if you want to check the added skill. Astrology interpretation needs supplied or verified chart data.
-
-## Upgrade from Free 3.5.0
-
-The intervening 3.6.0 and 3.7.0 releases added Giles Knowledge Atlas and repaired the native desks. Installing the complete 3.8.0 package includes those changes as well as Oracle Reading. No source-archive move or catalog migration is required.
-
-If you use Giles, open the same external catalog path and confirm a known collection still resolves. A new catalog is empty; an empty default path after an upgrade does not establish lost archives. Export your catalog before editing its metadata. Use the [Giles recovery procedure](VISUAL-WORKSPACES.md#keep-collections-findable) for stale saves, import conflicts or unreadable metadata. Rolling back the plugin does not require deleting the catalog or a source store.
-
-## Upgrade from Free 2.x
-
-
-Free 3.8.0 is a major topology change from Free 2.x. Inspect the live host before changing it. Record installed marketplaces and plugins, locate any old MIND hook, database, Ollama model, and Continuity workspace, and preserve the exact current state.
-
-Extract Free 3.8.0 to a separate staging folder and inspect it first. Free 2.x and 3.8.0 share the `nova-the-optimal-ai` plugin ID, so the host cannot keep both versions active under that selector. Preserve the old package, marketplace source, and configuration for rollback; then obtain approval before installing 3.8.0 over that binding. Disable the old `augment-of-mind` route before the first 3.8.0 behavior probe so two MIND sources do not compete. Open a new task, verify actual discovery and one Nova invocation, and only then consider removing obsolete 2.x configuration.
-
-The old MIND database, hook trust decision, Ollama model, exported reports, and generated user artifacts are separate data and configuration objects. The new installer does not delete them. Remove each only after resolving its exact path, confirming it is obsolete, and choosing a recoverable method.
-
-## Trellis 1.1.0 artifact boundary
-
-Earlier Free 3.1.2 bytes may contain Trellis 1.0.x and v1 Model Agnosticism artifacts. Free 3.8.0 carries the repaired Trellis runtime and keeps MIND at 0.4.0, but Trellis 1.1.0 accepts only `cd-model-agnosticism-model-set/v2` and `cd-model-agnosticism-observation-sequence/v2` inputs and emits only v2 receipts.
-
-There is no automatic v1-to-v2 Trellis migration. Preserve every v1 input and receipt byte-for-byte as historical evidence; structural recognition by the v2 receipt schema does not rerun, endorse, or upgrade the old calculation. To run the current engine, construct a new v2 model set and observation sequence with explicit epistemic lane, candidate-selection and stopping contracts, structured step semantics, parameter provenance, and the current comparison and calibration bindings. Do not relabel a v1 document or rewrite a historical receipt. When the original inputs or a defensible v2 mapping cannot be recovered, retain the history and return to qualitative Model Agnosticism rather than manufacturing a current result.
-
-An existing Nova estate can be inspected and refreshed through Nova Operations. Free Nova preserves larger-edition selector keys but does not inject their services. Back up or export customer records separately before any migration.
-
-Plugin removal never implies data removal. Keep the estate unless the user explicitly requests deletion, understands the scope, and has any needed export or backup.
+Trellis 1.1.0 accepts only `cd-model-agnosticism-model-set/v2` and `cd-model-agnosticism-observation-sequence/v2` inputs and emits only v2 receipts. There is no automatic v1-to-v2 migration: preserve v1 inputs and receipts byte-for-byte as historical evidence, and build new v2 inputs when formal sequential updating is needed.

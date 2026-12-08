@@ -1,10 +1,80 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Privacy, state custody, authority, and evidence boundaries for Nova the Optimal AI Free 4.3.1."><title>Trust and privacy · Nova the Optimal AI Free</title><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="index.html">Nova <span>the Optimal AI</span></a><nav aria-label="Primary"><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install</a></li><li><a href="capabilities.html">Capabilities</a></li><li><a href="workflows.html">Workflows</a></li><li><a aria-current="page" href="trust.html">Trust</a></li><li><a href="support.html">Support</a></li></ul></nav></div></header>
-<main id="main"><p class="eyebrow">Trust boundary</p><h1>State is chosen, not presumed</h1><p class="lede">Ordinary Nova work uses the active conversation and supplied materials. The Free package does not require its own daemon, model, embedding service, database, hook, account, telemetry service, or persistent estate.</p>
-<section aria-labelledby="optional"><h2 id="optional">Optional Nova estate</h2><p>Durable state is created only when you ask for it and approve a location. Nova Operations configures seven active selectors, while each native capability retains custody of its state:</p><dl><dt><code>NOVA_DATA_ROOT</code></dt><dd>The customer-chosen root for Nova-owned state.</dd><dt><code>NOVA_CONTINUITY_HOME</code></dt><dd>Governed Cognitive Continuity records.</dd><dt><code>DENNIS_PROJECT_HOME</code></dt><dd>Governed project records.</dd><dt><code>DUNBAR_STORE</code></dt><dd>Approved people and relationship context.</dd><dt><code>CORKBOARD_HOME</code></dt><dd>Loose reminders and pins.</dd><dt><code>NOVA_COMMONPLACE_HOME</code></dt><dd>Deliberate notes and source pointers.</dd><dt><code>NOVA_CONCORDANCE_HOME</code></dt><dd>Rebuildable navigation over owned records.</dd></dl><p>Free Nova does not store this state under the host's <code>.codex</code> directory. Unknown selectors from a larger edition are preserved as opaque configuration and are not silently activated.</p><p>Owner-native derivatives follow their owner’s custody rules. Keep governed Worldline timelines in Continuity’s configured projections directory when they must participate in forgetting. External Nova Operations exports and backups use explicit checked destinations; that rule does not move native projections outside their owner.</p></section>
-<section aria-labelledby="authority"><h2 id="authority">Authority stays visible</h2><p>Reading and reasoning are not permission to write, message, publish, spend, submit, or expose private data. Nova distinguishes a possible action from an authorized action and reports what was actually observed.</p></section>
-<section aria-labelledby="proof"><h2 id="proof">What local verification can prove</h2><table><thead><tr><th scope="col">It can establish</th><th scope="col">It cannot establish by itself</th></tr></thead><tbody><tr><td>Exact files, skill count, digests, archive contents, source parity, and exercised local behavior</td><td>Fresh-host discovery, enabled state, provider interpretation, or customer outcomes</td></tr><tr><td>That a deterministic test passed in the observed environment</td><td>That every host, model, office renderer, or live external service behaves identically</td></tr><tr><td>That a local candidate was built with an included public rights packet</td><td>That a tag, GitHub release, listing, website deployment, or announcement occurred</td></tr></tbody></table></section>
-<section aria-labelledby="license"><h2 id="license">Rights and publication boundary</h2><p>Nova Free uses MIT for deterministic software and schemas and CC BY-ND 4.0 for authored Augment material. The authentic, unmodified product may be redistributed when its attribution, notice, trademark policy, provenance, and component notices remain attached. Read the <a href="notices.html">component and distribution notices</a>. Permission to redistribute is not evidence that a publication action occurred.</p></section></main>
-<footer class="site-footer"><div class="footer-shell"><p><a href="support.html">Report a security or privacy issue</a>.</p><p class="small">Nova the Optimal AI Free 4.3.1 · Collaborative Dynamics</p></div></footer></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy, state custody, Self and Trance boundaries, authority, and evidence standards for Nova the Optimal AI Free 6.0.0.">
+<title>Trust and privacy · Nova the Optimal AI Free 6.0.0</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="nav-shell">
+    <a class="brand" href="index.html" aria-label="Nova the Optimal AI Free home"><span class="brand-mark" aria-hidden="true">N</span><span>Nova <em>the Optimal AI</em></span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Meet Nova</a></li>
+        <li><a href="capabilities.html">What she can do</a></li>
+        <li><a href="install.html">Get Nova</a></li>
+        <li><a href="upgrade.html">Upgrade</a></li>
+        <li><a aria-current="page" href="trust.html">Trust</a></li>
+        <li><a href="support.html">Help</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<p class="eyebrow">Trust boundary · Free 6.0.0</p>
+<h1>State is chosen, not presumed.</h1>
+<p class="lede">Ordinary Nova work uses the active conversation and supplied materials. Free 6.0.0 requires no daemon, local LLM, embedding service, vector database, prompt hook, account, telemetry service, or persistent estate.</p>
+
+<section aria-labelledby="optional">
+  <h2 id="optional">Optional Nova estate (8 explicit selectors)</h2>
+  <p>Durable state is created only when you opt in via First Wake (<code>nova_estate.py wake</code> or <code>wake_stage.py</code>) and choose a location outside your host's configuration folder. Nova Operations configures eight active selectors while each capability retains custody of its own store:</p>
+  <dl>
+    <dt><code>NOVA_DATA_ROOT</code></dt><dd>The customer-chosen root for Nova-owned state.</dd>
+    <dt><code>NOVA_SELF_HOME</code></dt><dd>Portable SQLite FTS5 <code>Self</code> proprioceptive index of active skills, plugins, MCP tools, runtime environment, and curated PATH tools. Personal repo and note folders stay strictly opt-in.</dd>
+    <dt><code>NOVA_CONTINUITY_HOME</code></dt><dd>Governed Cognitive Continuity and Worldline occurrence records.</dd>
+    <dt><code>DENNIS_PROJECT_HOME</code></dt><dd>Governed project records.</dd>
+    <dt><code>DUNBAR_STORE</code></dt><dd>Approved people and relationship context.</dd>
+    <dt><code>CORKBOARD_HOME</code></dt><dd>Strictly explicit user-requested personal reminders (<code>allow_implicit_invocation: false</code>).</dd>
+    <dt><code>NOVA_COMMONPLACE_HOME</code></dt><dd>Deliberate notes, <code>Our Wiki</code>, live <code>Prompt Archive</code>, and model-free SQLite FTS5 <code>Knowledge</code> search.</dd>
+    <dt><code>NOVA_CONCORDANCE_HOME</code></dt><dd>Rebuildable navigation and bounded <code>Trance</code> consolidation state.</dd>
+  </dl>
+  <p>Free Nova never stores this state under the host's <code>.codex</code> directory. Additive v1-v5 upgrades save an automatic pre-upgrade metadata snapshot before changing selectors and preserve unknown larger-edition selectors without activating them.</p>
+  <p><code>Trance</code> runs on demand on any host; optional periodic scheduling uses zero-token preflight and promotes insights only through three-way contrastive gating (<code>pass</code>, <code>inconclusive</code>, <code>reject</code>). Keep governed Worldline timelines in Continuity's configured projections directory when they must participate in forgetting.</p>
+</section>
+
+<section aria-labelledby="authority">
+  <h2 id="authority">Authority stays visible</h2>
+  <p>Reading and reasoning are not permission to write, message, publish, spend, submit, or expose private data. Nova distinguishes a possible action from an authorized action and reports what was actually observed.</p>
+</section>
+
+<section aria-labelledby="proof">
+  <h2 id="proof">What local verification can prove</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">It can establish</th><th scope="col">It cannot establish by itself</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Exact archive contents, 28 skill roots, 19 MIND v2.0.0 cores, bundled <code>SHA256SUMS.txt</code> digests, and exercised local First-Wake behavior</td><td>Fresh-host discovery, enabled state, provider interpretation, or customer outcomes on every machine</td></tr>
+      <tr><td>That a deterministic test passed in the observed environment</td><td>That every host, model, office renderer, or live external service behaves identically</td></tr>
+      <tr><td>That a release archive was built with its public rights packet intact</td><td>That an external listing or independent audit occurred without its own receipt</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="license">
+  <h2 id="license">Rights and distribution boundary</h2>
+  <p>Nova Free uses MIT for deterministic software and schemas and CC BY-ND 4.0 for authored Augment material. The authentic, unmodified product may be redistributed when its attribution, notice, trademark policy, provenance, and component notices remain attached. Read the <a href="notices.html">component and distribution notices</a>.</p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-shell">
+    <p><strong>Nova the Optimal AI Free 6.0.0</strong> · Collaborative Dynamics</p>
+    <p class="small"><a href="security.html">Report a security or privacy issue</a> · <a href="notices.html">Licenses &amp; notices</a></p>
+  </div>
+</footer>
+</body>
+</html>

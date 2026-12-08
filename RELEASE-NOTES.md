@@ -1,18 +1,43 @@
-# Nova Free 4.4.0
+# Nova the Optimal AI Free release notes
 
-Privacy Redline 0.2.0 adds privacy-claim analysis and authorized removal workflows. See [Privacy update](PRIVACY-UPDATE.md).
+## Nova Free 6.0.0 - MIND 2.0, Self, Trance, and One Unified Package
 
-# Nova Free 4.3.2 — system integration repair
+8 December 2026. Major cognitive, memory, and packaging upgrade.
+
+- **One unified multi-host ZIP (`96.12 MiB`):** Unifies Codex, Claude Code / Cowork, Antigravity, and Cursor into a single deflated multi-host archive (`Nova.the.Optimal.AI.Free.v6.0.0.zip`, down from 316 MiB) carrying `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, turn-zero `rules/AGENTS.md`, and one deduplicated `skills/` tree.
+- **MIND v2.0.0 across 19 Faculty Cores:** Adds `self.core.md` (19th Faculty Core) alongside sharpened `mind-prime.md`, `faculty-field.md`, `cognitive-continuity.core.md`, and `knowledge-stewardship.core.md`, while preserving Nova's governing persona byte-for-byte.
+- **Portable `Self` proprioceptive map (`self_index.py`):** Stdlib SQLite FTS5 index of active harness skills, plugins, MCP tools, estate stores, runtime environment, and curated PATH tools; personal repo and note folders stay strictly opt-in.
+- **Portable `Knowledge` search (`knowledge_bridge.py`):** Model-free stdlib SQLite FTS5 BM25 search over `Our Wiki`, live rebuildable `Prompt Archive`, and user-mounted folders. Zero Ollama, zero embeddings, zero vector database.
+- **Bounded `Trance` hippocampus (`trance_engine.py`):** On-demand consolidation bench on any host (plus optional zero-token-preflight scheduling) using 8-Seed / 4-Hypothesis / 21-day compost discipline, three-way contrastive gating (`pass` / `inconclusive` / `reject` with `negative-evidence.jsonl`), and `consolidation-crystal/v1` crystals.
+- **Resumable `First Wake & Stretch` (`nova_estate.py wake` + `wake_stage.py`):** Guided fresh-birth setup and additive v1-v5 estate upgrade with automatic pre-upgrade metadata snapshots, byte-exact preservation of user edits, and an optional browser-based visual Wake Stage.
+- **Quiet provenance in `Our Wiki`:** Adds `Our Wiki/About Collaborative Dynamics and Nova.md` as an unobtrusive book-flap reference.
+- **Sharpened 28-skill roster:** Updates and tightens bundled skills (`agent-swarm-orchestration` 0.3.4, `answerlayer` 0.5.1, `beryl-it-tech` 0.6.1, `dennis-stratton-project-management` 0.6.1, `omnara-deep-research` 1.5.1, `privacy-redline` 0.2.1, `software-verification` 2.0.2, plus MIND 2.0 wiring on continuity, knowledge, prompt, and reminder skills), strips bytecode and host path leaks, and verifies package integrity from bundled `SHA256SUMS.txt`.
+
+[Download Nova Free 6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0) (SHA-256: `261cc0a7fbcb8129c5a37329aa1f1068c276996dd1d1c5f250d34d5e055894a3`).
+
+## Nova Free 5.0.1 - boundary and path hygiene
+
+2 December 2026. Removes unpublished internal skill references from MIND Faculty Core crossings, clarifies bundled versus optional installed stewards in `rules/AGENTS.md` and `skills/nova/SKILL.md`, cleans internal provenance references, and scrubs residual author-machine fallback paths across bundled workspaces, tests, and lockfile comments while preserving MIND 1.0.0, all 28 skills, and Nova's governing persona byte-for-byte.
+
+## Nova Free 5.0.0 - MIND 1.0.0 and Knowledge Stewardship
+
+29 November 2026. Upgrades resident cognitive architecture to MIND 1.0.0 across all 28 skills: adds `rules/AGENTS.md` to eliminate turn-zero entrypoint shadowing, introduces the 18th Faculty Core (`knowledge-stewardship.core.md`), wires lateral crossings across all 18 Faculty Cores and custody skills, restricts `corkboard` strictly to explicit user-requested personal reminders (`allow_implicit_invocation: false`), pre-seeds new estates with a starter `Our Wiki` and starter `Prompt Archive` plus pre-wired Giles catalog, upgrades `agent-swarm-orchestration` to `0.3.3`, and aligns Observatory optional OSINT lockfiles to PyPI SHA-256 hash verification.
+
+## Nova Free 4.4.0
+
+10 November 2026. Privacy Redline 0.2.0 adds privacy-claim analysis and authorized removal workflows, plus the same-day entry repair restoring ordinary privacy-review and cleanup requests. See [Privacy update](PRIVACY-UPDATE.md).
+
+## Nova Free 4.3.2 - system integration repair
 
 27 October 2026. Corrects the joins between Nova Operations, project records, personal state and the skills that consume them. Approved Dennis adapter bindings remain integrity-checked; project creation, correction and return use the resolved estate. Project Bridge is described as the read-only reader it actually provides. Clarifies projectless Worldline versus scoped Continuity, removes duplicated Commonplace retrieval guidance, and aligns Dunbar and Corkboard with both editions. Ordinary work remains available without optional persistent services.
 
 Reconciles withdrawn companion instructions with the edition presentation: the skills retain their conversational and native-file methods, while their entry points no longer recommend withdrawn apps. Giles keeps catalog discovery and the shared Knowledge Desk route; Oracle Reading retains its conversational practice, casting tools and card art. Corrects native Codex and Claude installation paths, including the local-marketplace root. Keeps the 28-skill roster, shared Nova persona, ambient MIND and existing saved-work formats.
 
-Carries forward the 4.3.1 TLS, response-limit, dependency, media and model-free retrieval repairs described below. Existing optional Python environments still need their applicable [security-update procedure](docs/SECURITY-UPDATE.md); replacing plugin files alone does not update those environments.
+Carries forward the 4.3.1 TLS, response-limit, dependency, media and model-free retrieval repairs in the following section. Existing optional Python environments still need their applicable [security-update procedure](docs/SECURITY-UPDATE.md); replacing plugin files alone does not update those environments.
 
-# Nova 4.3.1 — security update
+## Nova 4.3.1 - security update
 
-## Maintenance repair — 27 October 2026
+### Maintenance repair - 27 October 2026
 
 Repairs TLS verification and response limits across both Maigret transports, updates PDF dependency routes and optional dependency locks, applies media runtime checks consistently, and makes default Commonplace combined search work without an embedding service. Preserves saved work, the existing roster and optional-service choices. Build: `nova-free-4.3.1-boundary-repair-20261027-r1`. See [the repair guide](docs/SECURITY-UPDATE.md).
 
@@ -121,7 +146,7 @@ Current retention and privacy govern historical views. Existing episodes are par
 
 ### Nova the Optimal AI Free release notes
 
-#### 3.1.5 â€” current skills, distinct release identity
+#### 3.1.5 - current skills, distinct release identity
 
 2026-09-12 retrieval maintenance, v3.1.5 — Retrieval Intelligence adds provenance-preserving image caption and local transcription ingestion, with the same explicit media-evidence boundaries as the standalone skill.
 
@@ -131,11 +156,11 @@ Publishes the accepted instruction cleanup and updated component versions as a d
 
 Nova retains her governing persona, MIND 0.3.1, seventeen Faculty cores, and twenty-seven skill roots. No new persistence schema, automatic migration, service, or ordinary runtime requirement is introduced.
 
-#### 3.1.4 â€” version-only reissue
+#### 3.1.4 - version-only reissue
 
 Reissues the current 3.1.3 contents under a new version so the distribution update can be applied again. Only release identity, version references, packaging metadata, and their checksums change. Agent behavior, persona, capabilities, component versions, and runtime code remain unchanged.
 
-#### 3.1.3 â€” pragmatic skepticism without the probability cosplay
+#### 3.1.3 - pragmatic skepticism without the probability cosplay
 
 This is the first versioned release of the completed Model Agnosticism architecture. MIND 0.3.1 remains Nova's edition-invariant cognitive substrate: ordinary work uses qualitative, proportionate skepticism, preserves plausible alternatives, distinguishes observation from interpretation, and reframes when the available models stop fitting. It creates no ambient proposition ledger, mandatory rival list, or decorative numerical overhead.
 
@@ -143,7 +168,7 @@ The optional stateless Trellis 1.1.0 calculator remains capability-mediated and 
 
 The new product identity brings source, packages, customer guidance, shelf sidecars, and release assets onto one forward version. It changes no Nova estate schema, performs no automatic migration, and adds no local-model, network, persistence, hook, daemon, or ordinary Python requirement.
 
-#### 3.1.2 â€” rival models without doctrinal capture
+#### 3.1.2 - rival models without doctrinal capture
 
 The 2026-09-04 same-version completion repair makes the architecture explicit: MIND is Nova's edition-invariant cognitive substrate, not a separate product or persona, and Model Agnosticism is ambient qualitative discipline across every edition. Ordinary work does not acquire a proposition ledger or counterfeit precision. Unqualified impossibility is reserved for logical contradiction; constraint-bound impossibility names its constraints.
 
@@ -159,7 +184,7 @@ Agent Striving advances to the canonical 0.4.0 fourteen-file tree at commit 5bcc
 
 Nova's integrated MIND runtime now carries the sparse mission-capsule v2 contract: open pursuits need no invented acceptance rubric, bounded tasks retain their real completion conditions, terminal state stays coherent, and published v1 capsules remain readable through deterministic migration rather than being silently reinterpreted.
 
-#### 3.1.1 â€” current pursuit and project custody
+#### 3.1.1 - current pursuit and project custody
 
 Agent Striving advances to the complete canonical 0.3.3 tree. It now preserves authorized durable direction without hardening ordinary conversation into campaigns, keeps named-project state with Project Management, resumes from the live edge, adapts without evidence ceremony, and rests naturally.
 
@@ -169,7 +194,7 @@ Agent Swarm Orchestration advances to the exact canonical 0.3.0 tree: twenty-six
 
 Release construction now raw-validates every local and central ZIP filename as strict UTF-8, requires the ZIP UTF-8 flag for non-ASCII names, checks exact staged inventory, and reads every member before accepting an archive. Nova Free's current filenames remain ASCII; this is preventive hardening against the invalid-filename defect observed in the larger edition.
 
-#### 3.1.0 â€” current foundation alignment
+#### 3.1.0 - current foundation alignment
 
 Free Nova now shares Nova Emergent 1.0.4's current foundational layer while retaining the Free edition's smaller practical capability ecology. MIND advances to 0.3.0 and adds Strategic Intelligence as its seventeenth nested Faculty Core.
 
@@ -178,7 +203,7 @@ Commonplace 0.2.0 and Dennis Stratton Project Management 0.3.0 become native Fre
 The edition exposes twenty-seven native skill roots. Every committed canonical source pin remains current. Agent Striving receives the maintained 2.2.2 discovery metadata. Agent Swarm Orchestration remains at released 0.2.3; uncommitted vNext work in its source repository is deliberately not represented as a released version.
 
 This source and any locally built archives remain a qualification candidate until the current bytes complete their own verification and any separately authorized publication occurs. The accepted 3.0.0 release and its receipts remain immutable historical evidence.
-#### 3.0.0 â€” local release candidate
+#### 3.0.0 - local release candidate
 
 Free Nova has been rebuilt around the current Nova and MIND architecture.
 

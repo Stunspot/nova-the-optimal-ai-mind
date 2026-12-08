@@ -1,67 +1,46 @@
 {
-  "schema": "nova-current-release-pointer/v1",
-  "version": "4.4.0",
+  "schema": "nova-current-release-pointer/v2",
+  "version": "6.0.0",
   "repository": "Stunspot/nova-the-optimal-ai-mind",
-  "build_id": "nova-free-4.4.0-privacy-20261110-entry-r1",
-  "current_native_codex_source": "plugins/nova-the-optimal-ai",
-  "current_native_claude_source": "claude/nova-the-optimal-ai",
-  "source_snapshot": "design/source-lock.json",
-  "baseline_release": {
-    "version": "4.3.2",
-    "build_id": "nova-free-4.3.2-system-integration-20261027-r1",
-    "source_pointer_commit": "origin/main before privacy update"
+  "build_id": "nova-free-6.0.0-mind-2.0.0-20261208",
+  "release_tag": "v6.0.0",
+  "release_date": "2026-12-08",
+  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0",
+  "pages_url": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
+  "packaging": "unified-multi-host-zip",
+  "supported_hosts": [
+    "Codex",
+    "Claude Code / Cowork",
+    "Antigravity",
+    "Cursor"
+  ],
+  "architecture": {
+    "mind_version": "2.0.0",
+    "faculty_core_count": 19,
+    "native_skill_count": 28,
+    "portable_engines": [
+      "Self (self_index.py)",
+      "Knowledge (knowledge_bridge.py)",
+      "Trance (trance_engine.py)",
+      "First Wake & Stretch (nova_estate.py wake / wake_stage.py)"
+    ]
   },
-  "privacy_update": {
-    "kind": "update",
-    "effect": "expanded_workflow",
-    "baseline_version": "4.3.2",
-    "target_version": "4.4.0",
-    "component": "privacy-redline",
-    "component_version": "0.2.0",
-    "reason": "Adds precise privacy-claim analysis and authorized data-removal workflows through the existing host, plus a future service design.",
-    "compatibility": "Existing case-v1 formats and other component behavior retained."
-  },
-  "publication_state": "Same-version interaction repair accepted on the governed shelf. Storefront publication remains a separate observation.",
   "github_release_assets": {
-    "state": "not_uploaded",
-    "reason": "No GitHub binary upload was attempted in this update; prior release records retain their transport limitations."
-  },
-  "host_archives": {
-    "codex": {
-      "path": "E:\\NovaBuild\\20261110\\Privacy-Redline-entry-repair\\packages\\nova-the-optimal-ai-free-4.4.0-codex.zip",
-      "sha256": "ed3d6b2c999b6c9615e9db03ae6f976d77fb9516180fb5d85a32d0baa91edf04",
-      "bytes": 74723204,
-      "baseline_sha256": "19cffbd51a9ec1f7b1819f1a135feb2c2822e20973e8544930c5bdd629494b1c"
+    "state": "published",
+    "unified_archive": {
+      "filename": "Nova.the.Optimal.AI.Free.v6.0.0.zip",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.0/Nova.the.Optimal.AI.Free.v6.0.0.zip",
+      "sha256": "261cc0a7fbcb8129c5a37329aa1f1068c276996dd1d1c5f250d34d5e055894a3",
+      "bytes": 100792008,
+      "integrity_verification": "Bundled SHA256SUMS.txt inside the ZIP; optional external .sha256 release attachment."
     },
-    "claude": {
-      "path": "E:\\NovaBuild\\20261110\\Privacy-Redline-entry-repair\\packages\\nova-the-optimal-ai-free-4.4.0-claude.zip",
-      "sha256": "2194a139d9f096b3069c4491a74d87eb571a41ac6b48501e22f36bbfeebdd18d",
-      "bytes": 216294171,
-      "baseline_sha256": "421c0130db4512fd316b0c0db86c480c1384fcc5a169172ac479786898852656"
+    "optional_chat_prompt": {
+      "filename": "Nova.the.Optimal.AI.Free.T-Free.v6.0.0.md",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.0/Nova.the.Optimal.AI.Free.T-Free.v6.0.0.md"
     }
   },
-  "customer_archive": {
-    "path": "E:\\NovaBuild\\20261110\\Privacy-Redline-entry-repair\\packages\\nova-the-optimal-ai-free-4.4.0.zip",
-    "sha256": "6615756123d6d3139c4c171ebe5be234b1471a6601762ee09b423cb16fe69250",
-    "bytes": 291018976,
-    "baseline_sha256": "9fd6c26eb88ed40fff86bcd15476c3513761ea3ac6e8e98e55743d8551595aef"
-  },
-  "package_acceptance": "component-updates/privacy-redline-0.2.0/entry-repair-20261110/artifact-acceptance.json",
-  "construction_recipe": "component-updates/privacy-redline-0.2.0/entry-repair-20261110/repackage.py",
-  "source_readiness": "READY_WITH_RESIDUAL_RISK",
-  "readiness_scope": "Independent ordinary-entry instruction review and exact bounded component propagation; inherited other-owner payloads preserved. No live removal or fresh-host activation claim.",
-  "current_shelf_archive": "E:\\Indranet\\Augments\\0 Free\\Nova the Optimal AI Free v4.4.0.zip",
-  "shelf_bundle_fingerprint": "sha256:2c907dec83c62c5ab6d4c54c4dcbfbed080ba15e97ad02c0461805b0f32e1d60",
-  "component_source_commit": "1b05e3597b785e3e8c8fde52b1bdd08a402337c4",
-  "release_tag": "v4.4.0",
-  "release_tag_kind": "Original source version tag retained; this same-version repair is identified by main revision and build_id.",
-  "interaction_repair": {
-    "kind": "edit",
-    "effect": "restored_behavior",
-    "component": "privacy-redline",
-    "component_version": "0.2.0",
-    "reason": "Restore ordinary privacy-review and no-link cleanup requests, agent-owned discovery, and personal Incogni intent. No new runtime service or authority.",
-    "baseline_build_id": "nova-free-4.4.0-privacy-20261110",
-    "build_id": "nova-free-4.4.0-privacy-20261110-entry-r1"
+  "baseline_release": {
+    "version": "5.0.1",
+    "previous_repo_pointer": "4.4.0"
   }
 }

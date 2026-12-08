@@ -112,3 +112,8 @@ dd { margin:0; }
 @media (prefers-reduced-motion:reduce) { html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important} }
 /* Keep decorative rotated orbit inside narrow viewport without clipping content. */
 @media (max-width:40rem) { .orbit-one { width:84%; height:52%; } }
+.wake-figure { margin:2rem 0 0; padding:1rem; border:1px solid var(--line-bright); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); }
+.wake-figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.75rem; }
+.wake-figure figcaption { margin-top:.85rem; color:var(--muted); font-size:.92rem; }
+.pill-row { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.1rem; }
+.pill { display:inline-block; padding:.28rem .68rem; border:1px solid var(--line-bright); border-radius:999px; background:var(--panel-raised); color:var(--ink); font-size:.82rem; font-weight:750; }
