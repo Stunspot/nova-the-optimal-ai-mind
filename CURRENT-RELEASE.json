@@ -30,8 +30,8 @@
     "unified_archive": {
       "filename": "Nova.the.Optimal.AI.Free.v6.0.0.zip",
       "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.0/Nova.the.Optimal.AI.Free.v6.0.0.zip",
-      "sha256": "261cc0a7fbcb8129c5a37329aa1f1068c276996dd1d1c5f250d34d5e055894a3",
-      "bytes": 100792008,
+      "sha256": "fff1cb699bc3eecfd630591c33a014defd8d6358c8d9d3cbdc1d083186039eeb",
+      "bytes": 100793382,
       "integrity_verification": "Bundled SHA256SUMS.txt inside the ZIP; optional external .sha256 release attachment."
     },
     "optional_chat_prompt": {

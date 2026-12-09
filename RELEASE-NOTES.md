@@ -13,7 +13,7 @@
 - **Quiet provenance in `Our Wiki`:** Adds `Our Wiki/About Collaborative Dynamics and Nova.md` as an unobtrusive book-flap reference.
 - **Sharpened 28-skill roster:** Updates and tightens bundled skills (`agent-swarm-orchestration` 0.3.4, `answerlayer` 0.5.1, `beryl-it-tech` 0.6.1, `dennis-stratton-project-management` 0.6.1, `omnara-deep-research` 1.5.1, `privacy-redline` 0.2.1, `software-verification` 2.0.2, plus MIND 2.0 wiring on continuity, knowledge, prompt, and reminder skills), strips bytecode and host path leaks, and verifies package integrity from bundled `SHA256SUMS.txt`.
 
-[Download Nova Free 6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0) (SHA-256: `261cc0a7fbcb8129c5a37329aa1f1068c276996dd1d1c5f250d34d5e055894a3`).
+[Download Nova Free 6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0) (SHA-256: `fff1cb699bc3eecfd630591c33a014defd8d6358c8d9d3cbdc1d083186039eeb`).
 
 ## Nova Free 5.0.1 - boundary and path hygiene
 
