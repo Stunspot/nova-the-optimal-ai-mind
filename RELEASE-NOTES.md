@@ -1,5 +1,17 @@
 # Nova the Optimal AI Free release notes
 
+## Nova Free 6.0.2 - Prompt Library Viewer, Self Precedence, First Wake Policy & Manifest Hygiene
+
+9 December 2026. Patch release (`96.13 MiB`, `nova-operations` `3.0.2`) addressing early-adopter macOS/Codex setup findings:
+
+- **Prompt Library offline viewer & live rebuild (`library.js`, starter `data.js`, `knowledge_bridge.py`):** Populates `characters` on all 11 starter Prompt Library entries, hardens `library.js` against missing fields, and updates `rebuild-prompts --update-html-data` to emit `window.PROMPT_LIBRARY` in the exact viewer schema (preserving starter artwork labels, `summary`, `sources`, and `topicCounts`).
+- **Self rollback-root precedence & `zip://` audit (`self_index.py`):** Keeps the live running `nova-bundled-skills` root pinned first across refreshes and upgrades, prevents retained rollback/backup directories or older sibling Nova copies from overriding active skill links, allows `boundary remove-root` to prune `active_skill_roots`, and verifies `zip://` archive pointers cleanly in `self audit`.
+- **First Wake Worldline capture policy (`nova_estate.py`):** Fixes `wake` policy detection (`worldline policy` instead of `policy show`) so existing `ordinary`/`off` settings are respected without re-asking, and fixes `wake --apply-answers` to persist policy choices with `--mode`, `--authority`, `--authority-source`, and `--event-key`.
+- **Manifest alignment (`LOADOUT-MANIFEST.json`):** Updates `build_id` (`nova-free-6.0.2-mind-2.0.0-20261209`) and MIND 2.0.0 metadata cleanly.
+- **Inspect-before-guessing craft (`MIND Prime`, `epistemic-regulation`, `agentic-coding`, `software-verification`, `verification-reviewer`):** Strengthens inspecting reachable schemas and artifacts before coding readers and testing against real producer output or populated state.
+
+[Download Nova Free 6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) (SHA-256: `427ec2d716feb86bc154e5309c12b728238bf39a29358e954219c50b4a5782c7`).
+
 ## Nova Free 6.0.1 - Trance Continuity v2 Worldline Fix
 
 8 December 2026. Patch release (`96.13 MiB`) fixing `trance_engine.py` Worldline episode harvesting for Continuity v2 estates (`nova-operations` `3.0.1`):

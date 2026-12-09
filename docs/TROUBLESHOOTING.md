@@ -1,14 +1,14 @@
 # Troubleshooting
 
-Preserve the exact symptom before changing anything: product version (`6.0.1`), package hash, host and operating system, installation route, command or request, complete sanitized error, and whether the failure concerns package presence, discovery, enabled state, restart state, invocation, optional estate or First-Wake setup, tool availability, or behavior.
+Preserve the exact symptom before changing anything: product version (`6.0.2`), package hash, host and operating system, installation route, command or request, complete sanitized error, and whether the failure concerns package presence, discovery, enabled state, restart state, invocation, optional estate or First-Wake setup, tool availability, or behavior.
 
 ## Plugin not found
 
-Confirm your Codex local marketplace path points directly to the extracted `Nova.the.Optimal.AI.Free.v6.0.1.zip` root folder (the folder containing `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`, and `skills/`). Inspect `codex plugin marketplace list --json` and `codex plugin list --json`. Do not delete other marketplaces as a shortcut. Open a new task after catalog changes.
+Confirm your Codex local marketplace path points directly to the extracted `Nova.the.Optimal.AI.Free.v6.0.2.zip` root folder (the folder containing `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`, and `skills/`). Inspect `codex plugin marketplace list --json` and `codex plugin list --json`. Do not delete other marketplaces as a shortcut. Open a new task after catalog changes.
 
 ## Nova responds but a specialist is absent or outdated
 
-Inspect the installed plugin's `skills/` directory and compare it with `LOADOUT-MANIFEST.json`. If you previously installed standalone skill folders in a higher-priority workspace or global skill directory, those older copies can shadow v6.0.1's sharpened skills; retire superseded duplicates after taking a backup. A named folder on disk is not proof that the host discovered or invoked it.
+Inspect the installed plugin's `skills/` directory and compare it with `LOADOUT-MANIFEST.json`. If you previously installed standalone skill folders in a higher-priority workspace or global skill directory, those older copies can shadow v6.0.2's sharpened skills; retire superseded duplicates after taking a backup. A named folder on disk is not proof that the host discovered or invoked it.
 
 ## Persistent services or First Wake unavailable
 
@@ -30,11 +30,11 @@ Or open the interactive browser **First-Wake & Stretch** stage with `wake_stage.
 
 ## Upgrade collision
 
-If another Nova or MIND is installed, stop before replacement. Record its selector, version, and data locations, back it up, and follow the [upgrade guide](UPGRADE.md) (or use the `Upgrade Nova & Attenda to v6.0.1` phial in [README.md](../README.md)). Never infer that uninstalling a plugin deletes its estate, database, hook configuration, model, or user records.
+If another Nova or MIND is installed, stop before replacement. Record its selector, version, and data locations, back it up, and follow the [upgrade guide](UPGRADE.md) (or use the `Upgrade Nova & Attenda to v6.0.2` phial in [README.md](../README.md)). Never infer that uninstalling a plugin deletes its estate, database, hook configuration, model, or user records.
 
 ## Package verification mismatch
 
-Verify your extracted `Nova.the.Optimal.AI.Free.v6.0.1.zip` against the bundled `SHA256SUMS.txt` inside the archive. Any external `.sha256` file on the release page is optional and never blocks installation. If a downloaded archive fails checksum verification against the published SHA-256 (`c98b009b349bd158a48e448da48e004ec05ea48ef489c56972cb6c1800faa1ef`), redownload from [GitHub Releases v6.0.1](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1) rather than editing a ZIP in place.
+Verify your extracted `Nova.the.Optimal.AI.Free.v6.0.2.zip` against the bundled `SHA256SUMS.txt` inside the archive. Any external `.sha256` file on the release page is optional and never blocks installation. If a downloaded archive fails checksum verification against the published SHA-256 (`427ec2d716feb86bc154e5309c12b728238bf39a29358e954219c50b4a5782c7`), redownload from [GitHub Releases v6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) rather than editing a ZIP in place.
 
 ## Scope or root conflict
 

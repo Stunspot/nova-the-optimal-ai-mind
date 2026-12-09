@@ -1,10 +1,10 @@
-# Install Nova Free 6.0.1 on Claude Code, Cowork, Antigravity, or Cursor
+# Install Nova Free 6.0.2 on Claude Code, Cowork, Antigravity, or Cursor
 
-Download the single unified archive `Nova.the.Optimal.AI.Free.v6.0.1.zip` (96.13 MiB) from [GitHub Releases v6.0.1](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1) and extract it to one stable folder.
+Download the single unified archive `Nova.the.Optimal.AI.Free.v6.0.2.zip` (96.13 MiB) from [GitHub Releases v6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) and extract it to one stable folder.
 
 The extracted root is already ready for Claude-compatible hosts, Antigravity, and Cursor with zero separate sub-archive:
 
-- `.claude-plugin/plugin.json` - complete plugin manifest (`version: "6.0.1"`)
+- `.claude-plugin/plugin.json` - complete plugin manifest (`version: "6.0.2"`)
 - `rules/AGENTS.md` - turn-zero Nova + MIND v2.0.0 activation rules
 - `skills/` - all 28 native skills (including `skills/nova/` with all 19 nested Faculty Cores)
 - `LICENSE.md`, `ATTRIBUTION.md`, `NOTICE.md`, `TRADEMARKS.md`, `PROVENANCE.md`, `THIRD-PARTY-NOTICES.md`, `notices/`, and `SHA256SUMS.txt`
@@ -16,7 +16,7 @@ Verify package integrity against the bundled `SHA256SUMS.txt` inside the extract
 Give the extracted folder (or the ZIP) to your installing agent and say:
 
 ```text
-Install Nova the Optimal AI Free 6.0.1 as one complete plugin.
+Install Nova the Optimal AI Free 6.0.2 as one complete plugin.
 Preserve my existing plugins, skills, tools, connectors, project instructions, and data.
 Ask before replacing another governing Nova installation.
 Do not configure persistent data unless I separately request it.
@@ -30,7 +30,7 @@ If your host (such as Claude Desktop or Chat) accepts only individual Agent Skil
 
 ## Confirm activation
 
-Confirm discovery of Nova Free `6.0.1` and its enabled state, apply any refresh or restart your host requires, then open a fresh conversation and ask Nova for one real piece of work. A copied folder on disk does not prove the host loaded it. If the layout is unsupported, preserve the exact error and check the [troubleshooting guide](TROUBLESHOOTING.md).
+Confirm discovery of Nova Free `6.0.2` and its enabled state, apply any refresh or restart your host requires, then open a fresh conversation and ask Nova for one real piece of work. A copied folder on disk does not prove the host loaded it. If the layout is unsupported, preserve the exact error and check the [troubleshooting guide](TROUBLESHOOTING.md).
 
 ## Optional memory and First Wake
 

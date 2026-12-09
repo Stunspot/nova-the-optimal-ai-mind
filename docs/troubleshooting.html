@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Executable troubleshooting steps for Nova the Optimal AI Free 6.0.1 installation, First Wake, upgrades, and verification.">
-<title>Troubleshooting · Nova the Optimal AI Free 6.0.1</title>
+<meta name="description" content="Executable troubleshooting steps for Nova the Optimal AI Free 6.0.2 installation, First Wake, upgrades, and verification.">
+<title>Troubleshooting · Nova the Optimal AI Free 6.0.2</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,16 +25,16 @@
   </div>
 </header>
 <main id="main">
-<p class="callout"><strong>Unified v6.0.1 root:</strong> extract <code>Nova.the.Optimal.AI.Free.v6.0.1.zip</code> from <a href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1">GitHub Releases v6.0.1</a> to one stable folder. That root directly holds <code>.agents/plugins/marketplace.json</code>, <code>.codex-plugin/plugin.json</code>, <code>.claude-plugin/plugin.json</code>, <code>rules/AGENTS.md</code>, and <code>skills/</code>.</p>
+<p class="callout"><strong>Unified v6.0.2 root:</strong> extract <code>Nova.the.Optimal.AI.Free.v6.0.2.zip</code> from <a href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2">GitHub Releases v6.0.2</a> to one stable folder. That root directly holds <code>.agents/plugins/marketplace.json</code>, <code>.codex-plugin/plugin.json</code>, <code>.claude-plugin/plugin.json</code>, <code>rules/AGENTS.md</code>, and <code>skills/</code>.</p>
 
-<p class="eyebrow">Troubleshooting · Free 6.0.1</p>
+<p class="eyebrow">Troubleshooting · Free 6.0.2</p>
 <h1>Preserve the exact symptom.</h1>
-<p class="lede">Record product version (<code>6.0.1</code>), archive SHA-256, host and operating system, installation route, command or request, sanitized error, and the exact state that failed.</p>
+<p class="lede">Record product version (<code>6.0.2</code>), archive SHA-256, host and operating system, installation route, command or request, sanitized error, and the exact state that failed.</p>
 
 <section aria-labelledby="plugin">
   <h2 id="plugin">Plugin not found (Codex)</h2>
-  <p>Confirm the local marketplace path points directly to the extracted v6.0.1 root folder (not a parent wrapper folder and not an older nested <code>codex</code> folder):</p>
-  <pre><code>codex plugin marketplace add "/path/to/extracted-nova-free-6.0.1" --json
+  <p>Confirm the local marketplace path points directly to the extracted v6.0.2 root folder (not a parent wrapper folder and not an older nested <code>codex</code> folder):</p>
+  <pre><code>codex plugin marketplace add "/path/to/extracted-nova-free-6.0.2" --json
 codex plugin add nova-the-optimal-ai@collaborative-dynamics-nova-free --json
 codex plugin list --json</code></pre>
   <p>Do not delete other marketplaces as a shortcut. Start a new task after catalog changes.</p>
@@ -42,7 +42,7 @@ codex plugin list --json</code></pre>
 
 <section aria-labelledby="specialist">
   <h2 id="specialist">Specialist absent or shadowed by an older copy</h2>
-  <p>Compare the installed plugin's <code>skills/</code> directory with <code>LOADOUT-MANIFEST.json</code>. If you previously installed standalone skill folders in a higher-priority workspace or user skill folder, those older copies can shadow v6.0.1's sharpened skills; move superseded duplicates into a backup folder and start a fresh task. Name the missing specialist explicitly once to confirm live invocation.</p>
+  <p>Compare the installed plugin's <code>skills/</code> directory with <code>LOADOUT-MANIFEST.json</code>. If you previously installed standalone skill folders in a higher-priority workspace or user skill folder, those older copies can shadow v6.0.2's sharpened skills; move superseded duplicates into a backup folder and start a fresh task. Name the missing specialist explicitly once to confirm live invocation.</p>
 </section>
 
 <section aria-labelledby="state">
@@ -55,17 +55,17 @@ Read only; do not initialize, repair, or move anything.</code></pre>
 
 <section aria-labelledby="upgrade">
   <h2 id="upgrade">Upgrade collision</h2>
-  <p>Stop before replacing the shared <code>nova-the-optimal-ai</code> plugin ID. Back up the installed version and state first, then follow the <a href="upgrade.html">controlled v6.0.1 upgrade and rollback route</a>.</p>
+  <p>Stop before replacing the shared <code>nova-the-optimal-ai</code> plugin ID. Back up the installed version and state first, then follow the <a href="upgrade.html">controlled v6.0.2 upgrade and rollback route</a>.</p>
 </section>
 
 <section aria-labelledby="package">
   <h2 id="package">Package verification mismatch</h2>
-  <p>Verify extracted files against the bundled <code>SHA256SUMS.txt</code> inside <code>Nova.the.Optimal.AI.Free.v6.0.1.zip</code>. Any external <code>.sha256</code> file on the release page is strictly optional and never blocks installation. If your download's SHA-256 does not match <code>c98b009b349bd158a48e448da48e004ec05ea48ef489c56972cb6c1800faa1ef</code>, redownload from <a href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1">GitHub Releases v6.0.1</a> instead of editing a ZIP in place.</p>
+  <p>Verify extracted files against the bundled <code>SHA256SUMS.txt</code> inside <code>Nova.the.Optimal.AI.Free.v6.0.2.zip</code>. Any external <code>.sha256</code> file on the release page is strictly optional and never blocks installation. If your download's SHA-256 does not match <code>427ec2d716feb86bc154e5309c12b728238bf39a29358e954219c50b4a5782c7</code>, redownload from <a href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2">GitHub Releases v6.0.2</a> instead of editing a ZIP in place.</p>
 </section>
 </main>
 <footer class="site-footer">
   <div class="footer-shell">
-    <p><strong>Nova the Optimal AI Free 6.0.1</strong> · Collaborative Dynamics</p>
+    <p><strong>Nova the Optimal AI Free 6.0.2</strong> · Collaborative Dynamics</p>
     <p class="small"><a href="support.html">Prepare a bounded support report</a> · <a href="install.html">Installation guide</a></p>
   </div>
 </footer>

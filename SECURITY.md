@@ -2,7 +2,7 @@
 
 ## Supported release
 
-This policy accompanies **Nova the Optimal AI Free 6.0.1** (one unified multi-host plugin with 28 native skills and resident MIND v2.0.0 across 19 Faculty Cores) and its public repository. Report the exact affected edition, release version, and component version. Local verification covers recorded package and runtime checks; this policy does not claim an independent third-party security audit of the whole edition.
+This policy accompanies **Nova the Optimal AI Free 6.0.2** (one unified multi-host plugin with 28 native skills and resident MIND v2.0.0 across 19 Faculty Cores) and its public repository. Report the exact affected edition, release version, and component version. Local verification covers recorded package and runtime checks; this policy does not claim an independent third-party security audit of the whole edition.
 
 ## Boundary
 

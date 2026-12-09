@@ -1,12 +1,12 @@
-# Upgrade to Nova Free 6.0.1
+# Upgrade to Nova Free 6.0.2
 
-Nova Free 6.0.1 preserves the single Nova front door, 28 native skills, and external data custody while delivering resident **MIND v2.0.0** (19 Faculty Cores, adding **Self**), unifying Codex, Claude Code / Cowork, Antigravity, and Cursor into **one 96.13 MiB multi-host ZIP**, and providing portable **Self**, **Knowledge**, **Trance** (with Continuity v2 Worldline episode harvesting fix), and **First Wake & Stretch** inside `skills/nova-operations/`.
+Nova Free 6.0.2 preserves the single Nova front door, 28 native skills, and external data custody while delivering resident **MIND v2.0.0** (19 Faculty Cores, adding **Self**), unifying Codex, Claude Code / Cowork, Antigravity, and Cursor into **one 96.13 MiB multi-host ZIP**, and providing portable **Self**, **Knowledge**, **Trance** (with Continuity v2 Worldline episode harvesting fix), and **First Wake & Stretch** inside `skills/nova-operations/`.
 
 Your existing notes, prompts, projects, Worldline episodes, people context, and reminders stay outside the plugin folder and are never overwritten.
 
-## Fast path: paste the v6.0.1 upgrade phial
+## Fast path: paste the v6.0.2 upgrade phial
 
-If you already run Nova (v1-v5 or 6.0.0, Free or Emergent) on your harness, download `Nova.the.Optimal.AI.Free.v6.0.1.zip` from [GitHub Releases v6.0.1](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1), extract it to a stable folder, and paste the **Upgrade Nova & Attenda to v6.0.1** phial from [README.md](../README.md#upgrade-an-existing-nova-harness) into your harness. It guides the installing agent through snapshotting your previous setup, registering the unified root, consolidating turn-zero `rules/AGENTS.md` while keeping your custom rules intact, deduplicating superseded standalone skills, and upgrading your estate additively.
+If you already run Nova (v1-v6.0.2, Free or Emergent) on your harness, download `Nova.the.Optimal.AI.Free.v6.0.2.zip` from [GitHub Releases v6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2), extract it to a stable folder, and paste the **Upgrade Nova & Attenda to v6.0.2** phial from [README.md](../README.md#upgrade-an-existing-nova-harness) into your harness. It guides the installing agent through snapshotting your previous setup, registering the unified root, consolidating turn-zero `rules/AGENTS.md` while keeping your custom rules intact, deduplicating superseded standalone skills, and upgrading your estate additively.
 
 ## Step-by-step manual upgrade
 
@@ -18,13 +18,13 @@ If you already run Nova (v1-v5 or 6.0.0, Free or Emergent) on your harness, down
 
 ### 2. Replace the plugin cleanly
 
-Extract `Nova.the.Optimal.AI.Free.v6.0.1.zip` to a stable folder and verify integrity against the bundled `SHA256SUMS.txt` inside the archive. Earlier Free editions and 6.0.1 share the `nova-the-optimal-ai` plugin ID, so installing 6.0.1 replaces that active binding:
+Extract `Nova.the.Optimal.AI.Free.v6.0.2.zip` to a stable folder and verify integrity against the bundled `SHA256SUMS.txt` inside the archive. Earlier Free editions and 6.0.2 share the `nova-the-optimal-ai` plugin ID, so installing 6.0.2 replaces that active binding:
 
-- **Codex:** Remove or update the older local marketplace pointing at a prior ZIP, then register the new v6.0.1 extracted root (which contains `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`) and install `nova-the-optimal-ai@collaborative-dynamics-nova-free`. See [Codex installation](INSTALL-CODEX.md).
-- **Claude Code / Cowork / Antigravity / Cursor:** Replace the plugin root with the complete extracted v6.0.1 folder (preserving `.claude-plugin/plugin.json`, `rules/AGENTS.md`, `skills/`, and root rights notices). If you previously installed individual standalone copies of skills that are now sharpened in v6.0.1, retire superseded duplicates in higher-priority skill folders so v6.0.1 resolves cleanly. See [Claude-compatible installation](INSTALL-CLAUDE.md).
-- **Legacy Free 2.x only:** If an old `augment-of-mind` route or prompt hook is still enabled, disable that competing route while leaving old databases and Ollama models untouched until 6.0.1 is verified.
+- **Codex:** Remove or update the older local marketplace pointing at a prior ZIP, then register the new v6.0.2 extracted root (which contains `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`) and install `nova-the-optimal-ai@collaborative-dynamics-nova-free`. See [Codex installation](INSTALL-CODEX.md).
+- **Claude Code / Cowork / Antigravity / Cursor:** Replace the plugin root with the complete extracted v6.0.2 folder (preserving `.claude-plugin/plugin.json`, `rules/AGENTS.md`, `skills/`, and root rights notices). If you previously installed individual standalone copies of skills that are now sharpened in v6.0.2, retire superseded duplicates in higher-priority skill folders so v6.0.2 resolves cleanly. See [Claude-compatible installation](INSTALL-CLAUDE.md).
+- **Legacy Free 2.x only:** If an old `augment-of-mind` route or prompt hook is still enabled, disable that competing route while leaving old databases and Ollama models untouched until 6.0.2 is verified.
 
-Restart or refresh your host, open a new conversation, and confirm version `6.0.1`, enabled state, and one real Nova response.
+Restart or refresh your host, open a new conversation, and confirm version `6.0.2`, enabled state, and one real Nova response.
 
 ### 3. Upgrade your optional memory estate with First Wake
 

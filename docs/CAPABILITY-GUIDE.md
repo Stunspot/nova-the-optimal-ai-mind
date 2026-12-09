@@ -1,6 +1,6 @@
 # Capability guide
 
-Nova the Optimal AI Free 6.0.1 exposes one front door and twenty-seven sibling capabilities (twenty-eight native skills total). The following ownership table explains each domain; it is not a menu you have to navigate by hand.
+Nova the Optimal AI Free 6.0.2 exposes one front door and twenty-seven sibling capabilities (twenty-eight native skills total). The following ownership table explains each domain; it is not a menu you have to navigate by hand.
 
 | Neighborhood | Native owners | Boundary |
 |---|---|---|
@@ -14,7 +14,7 @@ Nova the Optimal AI Free 6.0.1 exposes one front door and twenty-seven sibling c
 
 A matching skill owns its method, artifacts, recovery, and finish line. Nova owns purpose, composition, authority, and the coherent handoff. User-installed, project-local, host-native, and future capabilities remain eligible.
 
-## Self, Knowledge, and Trance in Free 6.0.1
+## Self, Knowledge, and Trance in Free 6.0.2
 
 When you opt into a local Nova estate via First Wake (`nova_estate.py wake` or the visual `wake_stage.py` browser stage), three standard-library SQLite engines support Nova without requiring Ollama, embeddings, or a vector database:
 
@@ -30,7 +30,7 @@ Nova can use examples, comparisons, and your reactions without requiring a compl
 
 ## Conversational skills without standalone apps
 
-**Rupert Giles Knowledge Steward**, **Current Intelligence Observatory**, **AnswerLayer**, and **Oracle Reading** are full in-chat skills in Nova Free 6.0.1. Their separate standalone apps are not part of this edition's workspace presentation; ask Nova in conversation to use them directly.
+**Rupert Giles Knowledge Steward**, **Current Intelligence Observatory**, **AnswerLayer**, and **Oracle Reading** are full in-chat skills in Nova Free 6.0.2. Their separate standalone apps are not part of this edition's workspace presentation; ask Nova in conversation to use them directly.
 
 ## Work in the optional visual companions
 
