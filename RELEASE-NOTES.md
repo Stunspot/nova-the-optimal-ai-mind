@@ -1,5 +1,16 @@
 # Nova the Optimal AI Free release notes
 
+## Nova Free 6.0.1 - Trance Continuity v2 Worldline Fix
+
+8 December 2026. Patch release (`96.13 MiB`) fixing `trance_engine.py` Worldline episode harvesting for Continuity v2 estates (`nova-operations` `3.0.1`):
+
+- **Continuity v2 active generation lookup:** Resolves `manifest.json` -> `active_generation_path` (`generations/.../episodes.jsonl`) strictly confined within `continuity-v2/`.
+- **Field & fallback compatibility:** Maps Continuity v2 `worldline_event` fields (`title`, `occurred_at`, `topics`, `kind`, source locator) alongside legacy `content`/`valid_from`/`recorded_at` fallbacks.
+- **Eligibility parity:** Matches `worldline browse` exclusions (`ordinary` sensitivity, active `valid_to`/`expires_at`, `recorded`/`corrected` dispositions, `supersedes` chains, `[forgotten]`, and `worldline_policy`).
+- **Regression coverage:** Expands `test_v6_memory_and_wake.py` to exercise live Continuity v2 episodes, path confinement, and browse-parity filters.
+
+[Download Nova Free 6.0.1](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1) (SHA-256: `c98b009b349bd158a48e448da48e004ec05ea48ef489c56972cb6c1800faa1ef`).
+
 ## Nova Free 6.0.0 - MIND 2.0, Self, Trance, and One Unified Package
 
 8 December 2026. Major cognitive, memory, and packaging upgrade.

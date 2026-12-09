@@ -1,11 +1,11 @@
 {
   "schema": "nova-current-release-pointer/v2",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "repository": "Stunspot/nova-the-optimal-ai-mind",
-  "build_id": "nova-free-6.0.0-mind-2.0.0-20261208",
-  "release_tag": "v6.0.0",
+  "build_id": "nova-free-6.0.1-mind-2.0.0-20261208",
+  "release_tag": "v6.0.1",
   "release_date": "2026-12-08",
-  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0",
+  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1",
   "pages_url": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "packaging": "unified-multi-host-zip",
   "supported_hosts": [
@@ -28,19 +28,19 @@
   "github_release_assets": {
     "state": "published",
     "unified_archive": {
-      "filename": "Nova.the.Optimal.AI.Free.v6.0.0.zip",
-      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.0/Nova.the.Optimal.AI.Free.v6.0.0.zip",
-      "sha256": "fff1cb699bc3eecfd630591c33a014defd8d6358c8d9d3cbdc1d083186039eeb",
-      "bytes": 100793382,
+      "filename": "Nova.the.Optimal.AI.Free.v6.0.1.zip",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.1/Nova.the.Optimal.AI.Free.v6.0.1.zip",
+      "sha256": "c98b009b349bd158a48e448da48e004ec05ea48ef489c56972cb6c1800faa1ef",
+      "bytes": 100794980,
       "integrity_verification": "Bundled SHA256SUMS.txt inside the ZIP; optional external .sha256 release attachment."
     },
     "optional_chat_prompt": {
-      "filename": "Nova.the.Optimal.AI.Free.T-Free.v6.0.0.md",
-      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.0/Nova.the.Optimal.AI.Free.T-Free.v6.0.0.md"
+      "filename": "Nova.the.Optimal.AI.Free.T-Free.v6.0.1.md",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v6.0.1/Nova.the.Optimal.AI.Free.T-Free.v6.0.1.md"
     }
   },
   "baseline_release": {
-    "version": "5.0.1",
-    "previous_repo_pointer": "4.4.0"
+    "version": "6.0.0",
+    "previous_repo_pointer": "5.0.1"
   }
 }

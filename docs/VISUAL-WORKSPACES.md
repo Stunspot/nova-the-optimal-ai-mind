@@ -1,12 +1,12 @@
 # Open the native workspaces
 
-Nova Free 6.0.0 includes four optional visual companions under their existing capability owners plus the new optional **First-Wake & Stretch** browser stage for estate onboarding and upgrades. Choose by the work you want to understand. Ordinary Nova conversation needs no app or persistent estate.
+Nova Free 6.0.1 includes four optional visual companions under their existing capability owners plus the optional **First-Wake & Stretch** browser stage for estate onboarding and upgrades. Choose by the work you want to understand. Ordinary Nova conversation needs no app or persistent estate.
 
-Extract the unified `Nova.the.Optimal.AI.Free.v6.0.0.zip` to one stable folder first. Every launcher path in the following table starts directly at that extracted package root.
+Extract the unified `Nova.the.Optimal.AI.Free.v6.0.1.zip` to one stable folder first. Every launcher path in the following table starts directly at that extracted package root.
 
 ## Choose a useful starting point
 
-| Your task | Companion and launcher (from extracted v6.0.0 root) | First useful outcome |
+| Your task | Companion and launcher (from extracted v6.0.1 root) | First useful outcome |
 | --- | --- | --- |
 | Wake or upgrade your Nova memory estate visually | First-Wake & Stretch: `python -B -X utf8 skills/nova-operations/scripts/wake_stage.py --root "<estate folder>"` | Inspect safe `Self` bounds, index `Our Wiki` and `Prompt Archive`, review any unsettled boundary choices, and snapshot an existing v1-v5 estate before updating. |
 | Follow a project outcome | Project Bridge: `skills/dennis-stratton-project-management/Open Project Bridge.cmd` | Read the current commitment, declared dependencies, blockers, and linked evidence. |
@@ -23,7 +23,7 @@ These local companions require Python 3.10 or newer already available on your ma
 3. Browse, search, compare, or refresh within the companion. Reading position and view preferences stay separate from native owner records.
 4. Preview supported private exports before downloading. A reading copy is not a complete backup of original attachments or a native-record update.
 
-Installation does not automatically create desktop shortcuts. Existing shortcuts should point to the current packaged launcher inside your v6.0.0 folder.
+Installation does not automatically create desktop shortcuts. Existing shortcuts should point to the current packaged launcher inside your v6.0.1 folder.
 
 ## Conversational skills without standalone apps
 
@@ -51,6 +51,6 @@ Ask Nova to open Knowledge Desk after the optional estate is configured. Browse 
 
 ## Recovery and evidence limits
 
-If an app opens empty after upgrading to 6.0.0, check its displayed work location before creating a replacement store. Open your existing folder with its chooser or supported `--data-home` option. An inaccessible or unreadable folder is an error to inspect, not proof that your work is gone.
+If an app opens empty after upgrading to 6.0.1, check its displayed work location before creating a replacement store. Open your existing folder with its chooser or supported `--data-home` option. An inaccessible or unreadable folder is an error to inspect, not proof that your work is gone.
 
 When another window has saved newer work, a stale-save refusal protects that newer revision. Copy any unsaved notes to a separate local file, then reload and reconcile deliberately instead of overwriting newer data.

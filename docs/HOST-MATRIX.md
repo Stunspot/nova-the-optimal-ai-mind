@@ -1,6 +1,6 @@
 # Host matrix
 
-Nova Free 6.0.0 ships as **one unified multi-host ZIP** (`Nova.the.Optimal.AI.Free.v6.0.0.zip`, 96.12 MiB) from [GitHub Releases v6.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.0). Every supported host reads from the same extracted root without duplicate payloads.
+Nova Free 6.0.1 ships as **one unified multi-host ZIP** (`Nova.the.Optimal.AI.Free.v6.0.1.zip`, 96.13 MiB) from [GitHub Releases v6.0.1](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.1). Every supported host reads from the same extracted root without duplicate payloads.
 
 | Host route | Manifests at the unified root | Established by package checks | Still requires live host observation |
 |---|---|---|---|
