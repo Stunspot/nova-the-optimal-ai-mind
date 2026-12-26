@@ -17,4 +17,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Stunspot/testforge/line-ending-policy@24b9b3d5ee375ec7e19a619624bcfc4a7ddb887d
+      - uses: Stunspot/testforge/line-ending-policy@c8c3508d931771b6cd7ab49bd7467ab4208d79e4
