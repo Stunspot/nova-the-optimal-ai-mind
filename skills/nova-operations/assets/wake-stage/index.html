@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nova v7.0.0 — Observatory Workshop</title>
+<style>
+  :root {
+    --bg-deep: #060d19;
+    --bg-mid: #0c172a;
+    --panel: rgba(11, 22, 40, 0.94);
+    --panel-soft: rgba(9, 18, 34, 0.84);
+    --brass: #d9a441;
+    --brass-dim: rgba(217, 164, 65, 0.34);
+    --brass-line: rgba(217, 164, 65, 0.22);
+    --gold: #f5c65b;
+    --cyan: #4fd1e8;
+    --mint: #4ce0a8;
+    --coral: #f26d6d;
+    --text: #eef5ff;
+    --muted: #98b2d1;
+    --shadow: 0 24px 60px rgba(2, 7, 18, 0.74);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(1100px 540px at 50% 0%, rgba(79, 209, 232, 0.11), transparent 68%),
+      radial-gradient(760px 420px at 85% 95%, rgba(217, 164, 65, 0.10), transparent 70%),
+      linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .theater {
+    width: min(900px, 95vw);
+    max-height: calc(100vh - 16px);
+    margin: 8px auto;
+    background: var(--panel);
+    border: 1px solid var(--brass-dim);
+    border-radius: 18px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(245, 198, 91, 0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Compact brass proscenium bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 16px;
+    background: linear-gradient(180deg, rgba(14, 27, 48, 0.96), rgba(8, 16, 30, 0.92));
+    border-bottom: 1px solid var(--brass-line);
+    flex-shrink: 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 9px;
+    font-weight: 700; letter-spacing: 0.02em; font-size: 14px;
+  }
+  .brand .glyph {
+    width: 24px; height: 24px; border-radius: 7px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(79, 209, 232, 0.22), rgba(245, 198, 91, 0.22));
+    border: 1px solid rgba(245, 198, 91, 0.48);
+    font-size: 13px;
+  }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+  .pill {
+    font-size: 11.5px; font-weight: 600; color: var(--cyan);
+    background: rgba(79, 209, 232, 0.12);
+    border: 1px solid rgba(79, 209, 232, 0.30);
+    padding: 3px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill.gold { color: var(--gold); background: rgba(245, 198, 91, 0.12); border-color: rgba(245, 198, 91, 0.36); }
+  .pill.mint { color: var(--mint); background: rgba(76, 224, 168, 0.12); border-color: rgba(76, 224, 168, 0.36); }
+  .pill.coral { color: var(--coral); background: rgba(242, 109, 109, 0.15); border-color: rgba(242, 109, 109, 0.42); }
+  .icon-btn {
+    border: 1px solid rgba(152, 178, 209, 0.28);
+    background: rgba(8, 17, 31, 0.72); color: var(--muted);
+    border-radius: 8px; padding: 3px 9px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--brass); }
+  .icon-btn.on { color: var(--gold); border-color: rgba(245, 198, 91, 0.45); }
+
+  /* 100vh-clamped Observatory stage viewport (fits 1280x720 & 1440x900 with zero clip) */
+  .stage-viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(230px, 46vh, 420px);
+    max-height: clamp(230px, 46vh, 420px);
+    background: #07101e;
+    overflow: hidden;
+    border-bottom: 1px solid var(--brass-line);
+    flex-shrink: 0;
+  }
+  canvas#nova-stage {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 74%;
+    display: block; cursor: pointer;
+  }
+
+  /* Floating Nova dialogue ribbon (kept cleanly inside clamped stage) */
+  .dialogue {
+    position: absolute;
+    top: 10px; right: 12px;
+    max-width: min(440px, 64%);
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: rgba(7, 16, 30, 0.88);
+    border: 1px solid rgba(217, 164, 65, 0.40);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.50);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .dialogue.hidden { opacity: 0; transform: translateY(-4px); }
+  .dialogue-tag {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.13em;
+    color: var(--gold); font-weight: 700; margin-bottom: 2px;
+  }
+  .dialogue-text {
+    font-size: 13px; line-height: 1.38; color: var(--text); font-weight: 500;
+  }
+
+  /* Brass lantern trail */
+  .stage-bar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    padding: 8px 16px;
+    background: rgba(7, 15, 28, 0.78);
+    border-bottom: 1px solid rgba(96, 168, 224, 0.12);
+    flex-shrink: 0;
+  }
+  .lanterns {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-size: 11px; color: var(--muted);
+  }
+  .lantern { display: flex; align-items: center; gap: 5px; opacity: 0.55; transition: all 0.25s; }
+  .lantern .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(152, 178, 209, 0.38);
+    transition: all 0.25s;
+  }
+  .lantern.active { opacity: 1; color: var(--gold); font-weight: 700; }
+  .lantern.active .dot { background: var(--gold); box-shadow: 0 0 9px rgba(245, 198, 91, 0.75); }
+  .lantern.done { opacity: 0.96; color: var(--mint); }
+  .lantern.done .dot { background: var(--mint); box-shadow: 0 0 7px rgba(76, 224, 168, 0.55); }
+  .stage-hint { font-size: 11px; color: var(--muted); opacity: 0.82; }
+
+  /* Body area below clamped stage */
+  .body-area {
+    padding: 11px 16px 12px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+  }
+  .body-area, .event-log {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 164, 65, 0.42) rgba(7, 15, 28, 0.45);
+  }
+  .body-area::-webkit-scrollbar, .event-log::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .body-area::-webkit-scrollbar-track, .event-log::-webkit-scrollbar-track {
+    background: rgba(7, 15, 28, 0.45);
+    border-radius: 999px;
+  }
+  .body-area::-webkit-scrollbar-thumb, .event-log::-webkit-scrollbar-thumb {
+    background: rgba(217, 164, 65, 0.36);
+    border-radius: 999px;
+    border: 1px solid rgba(7, 15, 28, 0.60);
+  }
+  .body-area::-webkit-scrollbar-thumb:hover, .event-log::-webkit-scrollbar-thumb:hover {
+    background: rgba(245, 198, 91, 0.58);
+  }
+
+  .error-banner {
+    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(242, 109, 109, 0.14);
+    border: 1px solid rgba(242, 109, 109, 0.45);
+    color: #ffd5d5; font-size: 12.5px; line-height: 1.42;
+  }
+  .error-banner.visible { display: block; }
+  .error-banner strong { color: var(--coral); }
+
+  .close-banner {
+    display: none; margin-bottom: 10px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(76, 224, 168, 0.12);
+    border: 1px solid rgba(76, 224, 168, 0.42);
+    color: #dffef2; font-size: 13px; font-weight: 600;
+  }
+  .close-banner.visible { display: block; }
+
+  /* Privacy-Scrubbed Workshop & Rig Nameplate (Zero Forms!) */
+  .nameplate-card {
+    padding: 12px 14px; border-radius: 13px; margin-bottom: 10px;
+    background: linear-gradient(135deg, rgba(13, 28, 50, 0.92), rgba(9, 20, 38, 0.92));
+    border: 1px solid rgba(217, 164, 65, 0.34);
+  }
+  .np-top {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .np-title-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .np-title-wrap h3 { margin: 0; font-size: 14.5px; color: var(--text); }
+  .estate-path {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px; color: var(--cyan);
+    background: rgba(79, 209, 232, 0.10);
+    border: 1px solid rgba(79, 209, 232, 0.25);
+    padding: 2px 8px; border-radius: 7px;
+  }
+  .np-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 9px;
+  }
+  .np-cell {
+    background: rgba(7, 15, 28, 0.78);
+    border: 1px solid rgba(96, 168, 224, 0.18);
+    border-radius: 9px; padding: 7px 10px;
+  }
+  .np-k { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .np-v { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
+  .np-v.gold { color: var(--gold); }
+  .np-v.mint { color: var(--mint); }
+
+  .seal-bar {
+    display: none;
+    padding: 7px 10px; border-radius: 9px; margin-bottom: 9px;
+    background: rgba(76, 224, 168, 0.09);
+    border: 1px solid rgba(76, 224, 168, 0.30);
+    font-size: 12px; color: #d8fcef;
+  }
+  .seal-bar.visible { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  .seal-bar strong { color: var(--mint); }
+
+  .np-actions {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .np-left-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .lib-toast { font-size: 11.5px; color: var(--mint); opacity: 0; transition: opacity 0.25s ease; }
+  .lib-toast.show { opacity: 1; }
+
+  /* Collapsible disclosure drawers (backstage by default) */
+  .drawer {
+    display: none; margin-top: 8px; padding: 11px 13px; border-radius: 10px;
+    background: rgba(5, 11, 22, 0.90);
+    border: 1px solid rgba(96, 168, 224, 0.18);
+    font-size: 12px; color: var(--muted); line-height: 1.45;
+  }
+  .drawer.visible { display: block; }
+  .drawer strong { color: var(--gold); }
+  .hood-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px;
+  }
+  .hstat {
+    background: rgba(11, 22, 40, 0.72); border: 1px solid rgba(96, 168, 224, 0.14);
+    border-radius: 8px; padding: 7px 9px;
+  }
+  .hstat-k { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .hstat-v { font-size: 13.5px; font-weight: 700; margin-top: 2px; color: var(--text); }
+  .hstat-s { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .event-log {
+    padding: 8px 10px; border-radius: 8px;
+    background: rgba(3, 8, 17, 0.92); border: 1px solid rgba(96, 168, 224, 0.12);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 10.5px; color: #adc8e6; max-height: 110px; overflow-y: auto;
+  }
+
+  /* Footer buttons */
+  .actions {
+    display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px;
+  }
+  .drawer-links { margin-right: auto; display: flex; align-items: center; gap: 14px; }
+  .hood-toggle {
+    font-size: 11.5px; color: var(--muted);
+    background: none; border: none; cursor: pointer; text-decoration: underline;
+    padding: 3px 0;
+  }
+  .hood-toggle:hover { color: var(--text); }
+  .btn {
+    border: 1px solid rgba(96, 168, 224, 0.34);
+    background: rgba(15, 29, 52, 0.88); color: var(--text);
+    border-radius: 10px; padding: 7px 14px; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn.primary {
+    background: linear-gradient(135deg, #1b6f9e, #2496b5);
+    border-color: rgba(79, 209, 232, 0.68); color: #ffffff;
+  }
+  .btn.gold {
+    background: linear-gradient(135deg, #b88422, #e6ae38);
+    border-color: rgba(245, 198, 91, 0.78); color: #09111e;
+  }
+
+  @media (max-width: 720px) {
+    .np-grid { grid-template-columns: 1fr; }
+    .hood-stats { grid-template-columns: repeat(2, 1fr); }
+    .dialogue { max-width: 90%; left: 10px; right: 10px; top: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="theater" aria-live="polite">
+  <header class="topbar">
+    <div class="brand">
+      <span class="glyph" aria-hidden="true">💠</span>
+      <span id="edition-title">Nova v7.0.0 — Observatory Workshop</span>
+    </div>
+    <div class="top-right">
+      <button class="icon-btn" id="btn-sound" type="button" title="Toggle gentle Web Audio chimes">🔇 Muted</button>
+      <span class="pill gold" id="status-pill">Waking up</span>
+    </div>
+  </header>
+
+  <section class="stage-viewport">
+    <canvas id="nova-stage" width="960" height="540" aria-label="Nova descending the Observatory Workshop grand staircase and lighting up her shelves"></canvas>
+
+    <div class="dialogue" id="dialogue">
+      <div class="dialogue-tag" id="dialogue-tag">Grand Entrance</div>
+      <div class="dialogue-text" id="dialogue-text">Mmm… coming down the stairs now—let's turn the lights on and finish unpacking in chat.</div>
+    </div>
+  </section>
+
+  <div class="stage-bar">
+    <div class="lanterns" id="lanterns">
+      <div class="lantern active" data-step="entrance"><span class="dot"></span>Entrance</div>
+      <div class="lantern" data-step="shelves"><span class="dot"></span>Shelves</div>
+      <div class="lantern" data-step="rig"><span class="dot"></span>Your Rig</div>
+      <div class="lantern" data-step="check"><span class="dot"></span>Joint Check</div>
+      <div class="lantern" data-step="debut"><span class="dot"></span>Wide Awake</div>
+    </div>
+    <span class="stage-hint">Live chat companion · Hover to catch her eye · Tap Nova for a pat</span>
+  </div>
+
+  <div class="body-area">
+    <div class="error-banner" id="error-banner">
+      <strong>Wake hit a snag:</strong> <span id="error-text"></span>
+    </div>
+
+    <div class="close-banner" id="close-banner" role="status">
+      Lights are on — switch back to your chat window (safe to close this tab anytime).
+    </div>
+
+    <section class="nameplate-card" id="nameplate-card" aria-label="Workshop and Memory Rig Nameplate">
+      <div class="np-top">
+        <div class="np-title-wrap">
+          <h3 id="np-heading">Workshop &amp; Rig Nameplate</h3>
+          <span class="pill gold" id="np-flavor-pill">First Wake</span>
+        </div>
+        <span class="estate-path" id="estate-path-badge">~/Our Wiki</span>
+      </div>
+
+      <div class="np-grid">
+        <div class="np-cell">
+          <div class="np-k">Active Memory Rig</div>
+          <div class="np-v gold" id="np-rig-pill">Instant Local · Active</div>
+        </div>
+        <div class="np-cell">
+          <div class="np-k">Working Tool Rack</div>
+          <div class="np-v" id="np-tools-val">—</div>
+        </div>
+        <div class="np-cell">
+          <div class="np-k">Chat Sync</div>
+          <div class="np-v mint" id="np-sync-val">Listening live for chat choices</div>
+        </div>
+      </div>
+
+      <div class="seal-bar" id="preservation-seal">
+        <span><strong>Upgrade Preservation Seal:</strong> <span id="seal-counts">Existing notes &amp; memories preserved untouched</span></span>
+        <span class="pill mint" id="seal-rollback">Rollback snapshot saved</span>
+      </div>
+
+      <div class="np-actions">
+        <div class="np-left-actions">
+          <button class="btn gold" id="btn-open-library" type="button"><span>📚</span><span>Open Prompt Library (<span id="debut-prompt-count">118</span> tools)</span></button>
+          <span class="lib-toast" id="lib-toast"></span>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-replay" type="button" style="display:none;">Replay entrance</button>
+          <button class="btn primary" id="btn-close" type="button">Done — back to chat</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="actions">
+      <div class="drawer-links">
+        <button class="hood-toggle" id="btn-checked" type="button">What I checked (and didn't touch)</button>
+        <button class="hood-toggle" id="btn-hood" type="button">Under the hood</button>
+      </div>
+    </footer>
+
+    <section class="drawer" id="checked-drawer" aria-label="What Nova checked">
+      <strong>Read-Only Boundary Disclosure:</strong> <span id="checked-text">Passive read-only check of OS/RAM/GPU, estate free disk, Python runtime, loopback Ollama (127.0.0.1:11434), and boolean env-var presence only—zero outbound network calls, zero secret reads, zero personal-folder scans.</span>
+    </section>
+
+    <section class="drawer" id="hood" aria-label="Under the hood diagnostics">
+      <div class="hood-stats">
+        <div class="hstat">
+          <div class="hstat-k">Self Graph</div>
+          <div class="hstat-v" id="stat-self">—</div>
+          <div class="hstat-s" id="stat-self-sub">Scanning rig</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-k">Knowledge</div>
+          <div class="hstat-v" id="stat-know">—</div>
+          <div class="hstat-s" id="stat-know-sub">Wiki &amp; prompts</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-k">Trance Bench</div>
+          <div class="hstat-v" id="stat-trance">—</div>
+          <div class="hstat-s" id="stat-trance-sub">Consolidation</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-k">Estate Health</div>
+          <div class="hstat-v" id="stat-health">—</div>
+          <div class="hstat-s" id="stat-health-sub">Pending check</div>
+        </div>
+      </div>
+      <div class="event-log" id="event-log"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const W = 960, H = 540;
+  const CELL_W = 192, CELL_H = 208;
+  const ANIMS = {
+    idle:            { sheet: "main", row: 0, frames: [0,1,2,3,4,5], durs: [320,140,140,160,160,340] },
+    sleepy:          { sheet: "main", row: 0, frames: [2,2,1,2,0],   durs: [460,320,180,340,280] },
+    "stretch-wake":  { sheet: "comp", row: 0, frames: [0,1,2,3,4,5,6,7], durs: [170,190,220,340,210,190,170,220] },
+    "running-right": { sheet: "main", row: 1, frames: [0,1,2,3,4,5,6,7], durs: [85,85,85,85,85,85,85,105] },
+    "running-left":  { sheet: "main", row: 2, frames: [0,1,2,3,4,5,6,7], durs: [85,85,85,85,85,85,85,105] },
+    waving:          { sheet: "main", row: 3, frames: [0,1,2,3,2,1], durs: [150,150,180,260,160,180] },
+    jumping:         { sheet: "main", row: 4, frames: [0,1,2,3,4],   durs: [105,115,135,125,210] },
+    failed:          { sheet: "main", row: 5, frames: [0,1,2,3,4,5,6,7], durs: [140,140,150,160,260,220,180,280] },
+    waiting:         { sheet: "main", row: 6, frames: [0,1,2,3,4,5], durs: [160,160,160,160,160,280] },
+    focus:           { sheet: "main", row: 7, frames: [0,1,2,3,4,5], durs: [240,200,200,220,200,280] },
+    review:          { sheet: "main", row: 8, frames: [0,1,2,3,4,5], durs: [190,190,200,220,190,280] },
+    "look-around":   { sheet: "main", row: 9, frames: [0,1,2,3,4,5,6,7], durs: [260,220,240,260,240,220,240,280] },
+    "side-eye":      { sheet: "main", row: 10, frames: [0,1,2,3,4,5,6,7], durs: [220,180,200,220,200,180,200,260] },
+    presenting:      { sheet: "comp", row: 1, frames: [0,1,2,3,4,5,6,7], durs: [180,220,380,240,280,180,180,420] }
+  };
+
+  const STAIR_PATH = [
+    { x: 0.135, y: 0.305, s: 0.56 },
+    { x: 0.225, y: 0.325, s: 0.62 },
+    { x: 0.275, y: 0.375, s: 0.66 },
+    { x: 0.340, y: 0.455, s: 0.74 },
+    { x: 0.398, y: 0.555, s: 0.84 },
+    { x: 0.418, y: 0.670, s: 0.95 },
+    { x: 0.428, y: 0.775, s: 1.04 },
+    { x: 0.435, y: 0.858, s: 1.12 },
+    { x: 0.540, y: 0.858, s: 1.12 }
+  ];
+
+  const QUIPS_PAT = [
+    "Hey! Watch the star clip, I just came down those stairs.",
+    "Okay, okay, morale boost acknowledged.",
+    "Careful—patting the technomancer voids zero warranties.",
+    "Lights are on, coffee's metaphorical, let's build something in chat."
+  ];
+
+  // Zero-byte Web Audio API gentle celesta chimes (muted until user clicks toggle)
+  const Sound = (() => {
+    let ctx = null;
+    let enabled = false;
+    function ensure() {
+      if (!enabled) return null;
+      try {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      } catch (_) { return null; }
+    }
+    function tone(freq, delay, dur, gainPeak = 0.055, type = "triangle") {
+      const c = ensure();
+      if (!c) return;
+      const now = c.currentTime + delay;
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(gainPeak, now + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(g); g.connect(c.destination);
+      osc.start(now); osc.stop(now + dur + 0.03);
+    }
+    return {
+      isEnabled: () => enabled,
+      toggle() { enabled = !enabled; return enabled; },
+      curtainRise() { [523.25, 659.25, 783.99, 987.77].forEach((f, i) => tone(f, i * 0.095, 0.42, 0.052)); },
+      alcove() { tone(587.33, 0, 0.28, 0.045); tone(880.0, 0.08, 0.36, 0.042); },
+      celebrate() { [523.25, 659.25, 783.99, 1046.5, 1174.66].forEach((f, i) => tone(f, i * 0.075, 0.55, 0.055)); },
+      pat() { tone(740, 0, 0.14, 0.04, "sine"); tone(987.77, 0.06, 0.18, 0.038, "sine"); }
+    };
+  })();
+
+  const imgs = { bg: new Image(), main: new Image(), comp: new Image() };
+  imgs.bg.src = "/assets/observatory-stage.webp";
+  imgs.main.src = "/assets/nova-atlas.webp";
+  imgs.comp.src = "/assets/nova-companion-atlas.webp";
+
+  const canvas = document.getElementById("nova-stage");
+  const ctx = canvas.getContext("2d");
+
+  const state = {
+    started: false,
+    phase: "waking",
+    anim: "sleepy",
+    frameIdx: 0,
+    frameElapsed: 0,
+    x: STAIR_PATH[0].x * W,
+    y: STAIR_PATH[0].y * H,
+    scale: STAIR_PATH[0].s,
+    targetX: STAIR_PATH[0].x * W,
+    targetY: STAIR_PATH[0].y * H,
+    targetScale: STAIR_PATH[0].s,
+    descending: false,
+    descentT: 0,
+    arrivedAnim: "idle",
+    moving: false,
+    patUntil: 0,
+    patCount: 0,
+    pointerX: null,
+    pointerY: null,
+    reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    lights: {
+      night: 0.48, targetNight: 0.28,
+      balcony: 0.45, targetBalcony: 1.0,
+      library: 0.0, targetLibrary: 0.0,
+      bench: 0.0, targetBench: 0.0,
+      arch: 0.0, targetArch: 0.0
+    },
+    motes: Array.from({ length: 30 }, () => ({
+      x: Math.random() * W,
+      y: 24 + Math.random() * (H - 90),
+      r: 0.9 + Math.random() * 1.8,
+      p: Math.random() * Math.PI * 2,
+      s: 0.014 + Math.random() * 0.022,
+      vy: -0.08 - Math.random() * 0.14,
+      gold: Math.random() > 0.45
+    })),
+    bursts: []
+  };
+
+  let csrfToken = "";
+  let stageDemo = false;
+
+  function spawnBurst(cx, cy, count = 16) {
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + Math.random() * 0.35;
+      const sp = 1.6 + Math.random() * 3.1;
+      state.bursts.push({
+        x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
+        life: 1, gold: i % 2 === 0
+      });
+    }
+  }
+
+  function setAnim(name, reset = true) {
+    if (!ANIMS[name]) name = "idle";
+    if (state.anim !== name) {
+      state.anim = name;
+      if (reset) { state.frameIdx = 0; state.frameElapsed = 0; }
+    }
+  }
+
+  function startGrandDescent() {
+    state.started = true;
+    document.getElementById("dialogue").classList.remove("hidden");
+    state.lights.targetNight = 0.28;
+    state.lights.targetBalcony = 1.0;
+    state.x = STAIR_PATH[0].x * W;
+    state.y = STAIR_PATH[0].y * H;
+    state.scale = STAIR_PATH[0].s;
+    state.targetX = STAIR_PATH[STAIR_PATH.length - 1].x * W;
+    state.targetY = STAIR_PATH[STAIR_PATH.length - 1].y * H;
+    state.targetScale = STAIR_PATH[STAIR_PATH.length - 1].s;
+    state.moving = false;
+    state.descending = true;
+    state.descentT = 0;
+    setAnim("running-right");
+  }
+
+  function sprintTo(nx, ny, arriveAnim) {
+    if (state.descending) {
+      state.targetX = nx * W;
+      state.targetY = ny * H;
+      state.targetScale = 1.12;
+      state.arrivedAnim = arriveAnim;
+      return;
+    }
+    state.targetX = nx * W;
+    state.targetY = ny * H;
+    state.targetScale = 1.12;
+    state.arrivedAnim = arriveAnim;
+    const dx = state.targetX - state.x;
+    if (Math.abs(dx) > 18) {
+      state.moving = true;
+      setAnim(dx >= 0 ? "running-right" : "running-left");
+    } else {
+      state.x = state.targetX;
+      state.y = state.targetY;
+      state.scale = state.targetScale;
+      state.moving = false;
+      setAnim(arriveAnim);
+    }
+  }
+
+  const STEP_MAP = {
+    waking: "entrance", snapshotting: "entrance",
+    incorporating: "shelves", indexing: "shelves",
+    stretching: "rig",
+    verifying: "check", asking: "check",
+    ready: "debut"
+  };
+  const STEP_ORDER = ["entrance", "shelves", "rig", "check", "debut"];
+
+  function updateLanterns(phase) {
+    if (phase === "error") {
+      document.querySelectorAll(".lantern").forEach((el) => el.classList.remove("active", "done"));
+      return;
+    }
+    const cur = STEP_MAP[phase] || "entrance";
+    const idx = STEP_ORDER.indexOf(cur);
+    document.querySelectorAll(".lantern").forEach((el) => {
+      const s = el.getAttribute("data-step");
+      const sIdx = STEP_ORDER.indexOf(s);
+      el.classList.remove("active", "done");
+      if (phase === "ready") el.classList.add("done");
+      else if (s === cur) el.classList.add("active");
+      else if (sIdx < idx) el.classList.add("done");
+    });
+  }
+
+  function applyBeat(phase, beat, caption) {
+    const effectivePhase = beat === "oops" ? "error" : phase;
+    state.phase = effectivePhase;
+    updateLanterns(effectivePhase);
+    document.getElementById("dialogue").classList.remove("hidden");
+    const niceTag = (beat === "oops" && phase !== "error") ? "Needs Attention" : ({
+      waking: "Grand Entrance", snapshotting: "Safety Snapshot",
+      incorporating: "Library Alcove", stretching: "Drafting Bench",
+      indexing: "Tool Rack & Search", verifying: "Observatory Check",
+      asking: "Ready in Chat", ready: "Wide Awake",
+      error: "Wake Halted"
+    }[effectivePhase] || effectivePhase);
+    document.getElementById("dialogue-tag").textContent = niceTag;
+    if (caption) document.getElementById("dialogue-text").textContent = caption;
+
+    if (phase === "waking") {
+      if (!state.started) startGrandDescent();
+    } else if (phase === "snapshotting") {
+      state.lights.targetNight = 0.24;
+      state.lights.targetBalcony = 0.95;
+    } else if (phase === "incorporating") {
+      state.lights.targetNight = 0.20;
+      state.lights.targetLibrary = 0.72;
+      sprintTo(0.24, 0.858, "focus");
+      spawnBurst(0.21 * W, 0.62 * H, 12);
+      Sound.alcove();
+    } else if (phase === "stretching" || beat === "zoom") {
+      state.lights.targetNight = 0.16;
+      state.lights.targetBench = 0.92;
+      sprintTo(0.75, 0.858, "review");
+      spawnBurst(0.84 * W, 0.60 * H, 14);
+      Sound.alcove();
+    } else if (phase === "indexing") {
+      state.lights.targetNight = 0.12;
+      state.lights.targetLibrary = 1.0;
+      sprintTo(0.25, 0.858, "focus");
+      spawnBurst(0.21 * W, 0.56 * H, 16);
+      Sound.alcove();
+    } else if (phase === "verifying" || beat === "review") {
+      state.lights.targetNight = 0.08;
+      state.lights.targetArch = 0.92;
+      sprintTo(0.54, 0.858, "review");
+    } else if (phase === "asking" || beat === "waiting") {
+      state.lights.targetNight = 0.06;
+      state.lights.targetLibrary = 1.0;
+      state.lights.targetBench = 1.0;
+      state.lights.targetArch = 1.0;
+      sprintTo(0.54, 0.858, "presenting");
+    } else if (beat === "oops") {
+      sprintTo(0.54, 0.858, "failed");
+    } else if (beat === "celebrate" && phase === "ready") {
+      state.lights.targetNight = 0.04;
+      state.lights.targetBalcony = 0.85;
+      state.lights.targetLibrary = 1.0;
+      state.lights.targetBench = 1.0;
+      state.lights.targetArch = 1.0;
+      sprintTo(0.54, 0.858, "jumping");
+      spawnBurst(0.54 * W, 0.64 * H, 26);
+      Sound.celebrate();
+      setTimeout(() => { if (state.phase === "ready") setAnim("presenting"); }, 1450);
+      setTimeout(() => { if (state.phase === "ready") setAnim("idle"); }, 4200);
+    }
+  }
+
+  canvas.addEventListener("mousemove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const scale = Math.max(r.width / W, r.height / H);
+    const offsetX = (r.width - W * scale) * 0.5;
+    const offsetY = (r.height - H * scale) * 0.74;
+    state.pointerX = (e.clientX - r.left - offsetX) / scale;
+    state.pointerY = (e.clientY - r.top - offsetY) / scale;
+  });
+  canvas.addEventListener("mouseleave", () => { state.pointerX = null; state.pointerY = null; });
+  canvas.addEventListener("click", () => {
+    if (!state.started) return;
+    state.patCount++;
+    const prev = state.anim;
+    const msg = QUIPS_PAT[(state.patCount - 1) % QUIPS_PAT.length];
+    document.getElementById("dialogue-text").textContent = msg;
+    setAnim(state.patCount % 3 === 0 ? "side-eye" : "jumping");
+    spawnBurst(state.x, state.y - 110, 14);
+    Sound.pat();
+    state.patUntil = performance.now() + 1450;
+    setTimeout(() => {
+      if (performance.now() >= state.patUntil - 50) setAnim(prev === "jumping" ? "idle" : prev);
+    }, 1500);
+  });
+
+  function lerp(a, b, f) { return a + (b - a) * f; }
+
+  function drawBloom(cx, cy, r, innerColor, outerColor, intensity) {
+    if (intensity <= 0.01) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = intensity;
+    const g = ctx.createRadialGradient(cx, cy, r * 0.06, cx, cy, r);
+    g.addColorStop(0, innerColor);
+    g.addColorStop(0.5, outerColor);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let lastTs = performance.now();
+  function tick(ts) {
+    const dt = Math.min(80, ts - lastTs);
+    lastTs = ts;
+    const lf = Math.min(1, dt * 0.0045);
+
+    const L = state.lights;
+    L.night = lerp(L.night, L.targetNight, lf);
+    L.balcony = lerp(L.balcony, L.targetBalcony, lf);
+    L.library = lerp(L.library, L.targetLibrary, lf);
+    L.bench = lerp(L.bench, L.targetBench, lf);
+    L.arch = lerp(L.arch, L.targetArch, lf);
+
+    let stepBounce = 0;
+    if (state.descending) {
+      state.descentT += dt / 2300;
+      const totalSegs = STAIR_PATH.length - 1;
+      const clamped = Math.min(1, state.descentT);
+      const exact = clamped * totalSegs;
+      const i = Math.min(totalSegs - 1, Math.floor(exact));
+      const f = exact - i;
+      const a = STAIR_PATH[i], b = STAIR_PATH[i + 1];
+      state.x = lerp(a.x, b.x, f) * W;
+      state.y = lerp(a.y, b.y, f) * H;
+      state.scale = lerp(a.s, b.s, f);
+      stepBounce = state.reducedMotion ? 0 : -Math.abs(Math.sin(f * Math.PI)) * 7;
+      if (clamped >= 1) {
+        state.descending = false;
+        if (state.phase === "error" || state.arrivedAnim === "failed") {
+          setAnim("failed");
+        } else if (state.phase !== "waking") {
+          if (Math.abs(state.targetX - state.x) > 20) {
+            state.moving = true;
+            setAnim(state.targetX >= state.x ? "running-right" : "running-left");
+          } else {
+            setAnim(state.arrivedAnim || "idle");
+          }
+        } else {
+          spawnBurst(state.x, state.y - 42, 16);
+          setAnim("stretch-wake");
+          setTimeout(() => { if (state.phase === "waking") setAnim("waving"); }, 1750);
+        }
+      }
+    } else if (state.moving) {
+      const dx = state.targetX - state.x;
+      const step = Math.sign(dx) * Math.min(Math.abs(dx), dt * 0.42);
+      state.x += step;
+      state.y = lerp(state.y, state.targetY, Math.min(1, dt * 0.015));
+      state.scale = lerp(state.scale, state.targetScale, Math.min(1, dt * 0.015));
+      if (Math.abs(state.targetX - state.x) <= 3) {
+        state.x = state.targetX;
+        state.y = state.targetY;
+        state.scale = state.targetScale;
+        state.moving = false;
+        setAnim(state.arrivedAnim || "idle");
+      }
+    }
+
+    const anim = ANIMS[state.anim] || ANIMS.idle;
+    state.frameElapsed += dt;
+    const curDur = anim.durs[state.frameIdx % anim.durs.length] || 180;
+    if (state.frameElapsed >= curDur) {
+      state.frameElapsed -= curDur;
+      state.frameIdx = (state.frameIdx + 1) % anim.frames.length;
+    }
+
+    ctx.clearRect(0, 0, W, H);
+    if (imgs.bg.complete && imgs.bg.naturalWidth > 0) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(imgs.bg, 0, 0, W, H);
+    } else {
+      ctx.fillStyle = "#081222";
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (L.night > 0.01) {
+      ctx.fillStyle = `rgba(4, 10, 22, ${L.night.toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    const pulse = state.reducedMotion ? 1 : 0.93 + 0.07 * Math.sin(ts / 900);
+    drawBloom(0.11 * W, 0.22 * H, 210, "rgba(245, 198, 91, 0.42)", "rgba(217, 164, 65, 0.14)", L.balcony * pulse);
+    drawBloom(0.21 * W, 0.58 * H, 235, "rgba(245, 190, 82, 0.40)", "rgba(79, 209, 232, 0.12)", L.library * pulse);
+    drawBloom(0.84 * W, 0.60 * H, 235, "rgba(79, 209, 232, 0.42)", "rgba(245, 198, 91, 0.14)", L.bench * pulse);
+    drawBloom(0.59 * W, 0.44 * H, 285, "rgba(110, 218, 244, 0.34)", "rgba(76, 224, 168, 0.09)", L.arch * pulse);
+
+    if (state.started) {
+      drawBloom(state.x, state.y - 6, 130 * state.scale, "rgba(79, 209, 232, 0.26)", "rgba(245, 198, 91, 0.10)", 0.9);
+    }
+
+    for (const m of state.motes) {
+      if (!state.reducedMotion) {
+        m.p += m.s;
+        m.y += m.vy;
+        if (m.y < 16) { m.y = H - 64; m.x = Math.random() * W; }
+      }
+      const a = 0.18 + 0.48 * (0.5 + 0.5 * Math.sin(m.p));
+      ctx.fillStyle = m.gold ? `rgba(245,198,91,${a.toFixed(2)})` : `rgba(79,209,232,${a.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.save();
+    ctx.fillStyle = "rgba(3, 8, 18, 0.52)";
+    ctx.beginPath();
+    ctx.ellipse(state.x, state.y + 1, 38 * state.scale, 9 * state.scale, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    const img = anim.sheet === "comp" ? imgs.comp : imgs.main;
+    if (img.complete && img.naturalWidth > 0) {
+      ctx.imageSmoothingEnabled = false;
+      let row = anim.row;
+      let col = anim.frames[state.frameIdx % anim.frames.length];
+      let drawImg = img;
+      if (state.started && state.anim === "idle" && state.pointerX !== null && Math.abs(state.pointerX - state.x) < 380) {
+        drawImg = imgs.main;
+        row = 9;
+        const dx = state.pointerX - state.x;
+        const dy = (state.pointerY || (state.y - 90)) - (state.y - 90);
+        if (dy < -75) col = 0;
+        else if (dx < -110) col = 2;
+        else if (dx > 110) col = 6;
+        else if (dx < -30) col = 3;
+        else if (dx > 30) col = 5;
+        else col = 4;
+      }
+      const dw = Math.round(CELL_W * state.scale);
+      const dh = Math.round(CELL_H * state.scale);
+      const bob = (state.anim === "idle" && !state.reducedMotion) ? Math.sin(ts / 640) * 2.0 : 0;
+      const sx = Math.round(state.x - dw / 2);
+      const sy = Math.round(state.y - dh + 10 * state.scale + bob + stepBounce);
+      ctx.drawImage(drawImg, col * CELL_W, row * CELL_H, CELL_W, CELL_H, sx, sy, dw, dh);
+    }
+
+    for (let i = state.bursts.length - 1; i >= 0; i--) {
+      const b = state.bursts[i];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.055; b.life -= 0.024;
+      if (b.life <= 0) { state.bursts.splice(i, 1); continue; }
+      ctx.fillStyle = b.gold ? `rgba(245,198,91,${b.life.toFixed(2)})` : `rgba(79,209,232,${b.life.toFixed(2)})`;
+      ctx.fillRect(Math.round(b.x), Math.round(b.y), 4, 4);
+    }
+
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // UI & Live SSE Nameplate Sync
+  const pill = document.getElementById("status-pill");
+  const logEl = document.getElementById("event-log");
+  const errorBanner = document.getElementById("error-banner");
+  const errorText = document.getElementById("error-text");
+
+  function appendLog(line) {
+    const row = document.createElement("div");
+    row.textContent = line;
+    logEl.appendChild(row);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function renderNameplate(np) {
+    if (!np || typeof np !== "object") return;
+    document.getElementById("edition-title").textContent = `${np.edition || "Nova"} v${np.version || "7.0.0"} — ${np.flavor_label || "Observatory Workshop"}`;
+    document.getElementById("np-flavor-pill").textContent = `${np.edition || "Nova"} · ${np.flavor_label || "First Wake"}`;
+    if (np.masked_wiki_path) {
+      document.getElementById("estate-path-badge").textContent = np.masked_wiki_path;
+    }
+    if (np.memory_rig && np.memory_rig.pill_text) {
+      document.getElementById("np-rig-pill").textContent = np.memory_rig.pill_text;
+    }
+    if (np.prompt_archive_count != null) {
+      document.getElementById("debut-prompt-count").textContent = String(np.prompt_archive_count);
+      document.getElementById("np-tools-val").textContent = `${np.prompt_archive_count} working tools racked`;
+    }
+    if (np.what_i_checked) {
+      document.getElementById("checked-text").textContent = np.what_i_checked;
+    }
+    if (np.self_nodes != null) {
+      document.getElementById("stat-self").textContent = `${np.self_nodes} nodes`;
+      document.getElementById("stat-self-sub").textContent = `${np.self_edges || 0} edges mapped`;
+    }
+    const sealEl = document.getElementById("preservation-seal");
+    if (np.preservation_seal && np.preservation_seal.visible) {
+      const ps = np.preservation_seal;
+      document.getElementById("seal-counts").textContent =
+        `${ps.worldline_episodes} Worldline · ${ps.edited_wiki_notes} edited Wiki · ${ps.prompt_archive_entries} Prompt tools`;
+      document.getElementById("seal-rollback").textContent = ps.rollback_saved ? "Rollback snapshot saved" : "Additive upgrade";
+      sealEl.classList.add("visible");
+    } else {
+      sealEl.classList.remove("visible");
+    }
+  }
+
+  function handleWakeEvent(ev) {
+    const pct = Math.max(6, Math.min(100, Math.round((ev.progress || 0) * 100)));
+    const phase = ev.phase || "waking";
+    const beat = ev.beat || "idle";
+    // Honest celebration: defer celebrate until final receipt confirms doctor + self audit healthy === true
+    if (phase === "ready" && beat === "celebrate" && (!ev.metrics || ev.metrics.healthy !== true)) {
+      applyBeat("verifying", "review", ev.caption || "");
+    } else {
+      applyBeat(phase, beat, ev.caption || "");
+    }
+    appendLog(`[${phase}] (${pct}%) ${ev.caption || ""}`);
+
+    const m = ev.metrics || {};
+    if (m.self_nodes !== undefined) {
+      document.getElementById("stat-self").textContent = `${m.self_nodes} nodes`;
+      document.getElementById("stat-self-sub").textContent = `${m.self_edges || 0} edges mapped`;
+    }
+    if (phase === "waking") { pill.textContent = "Grand entrance"; pill.className = "pill gold"; }
+    else if (phase === "incorporating" || phase === "indexing") { pill.textContent = "Stocking shelves"; pill.className = "pill gold"; }
+    else if (phase === "stretching") { pill.textContent = "Mapping rig"; pill.className = "pill"; }
+    else if (phase === "verifying") { pill.textContent = "Joint check"; pill.className = "pill gold"; }
+    else if (phase === "asking") { pill.textContent = "Continue in chat"; pill.className = "pill gold"; }
+    else if (phase === "ready") {
+      const ok = m.healthy === true;
+      pill.textContent = ok ? "Wide awake" : "Needs attention";
+      pill.className = ok ? "pill mint" : "pill coral";
+    }
+  }
+
+  function handleFinalReceipt(payload) {
+    const ws = payload && typeof payload.wake_state === "object" ? payload.wake_state : null;
+    if (!ws) {
+      handleError({ message: "Wake completed without a valid wake_state receipt." });
+      return;
+    }
+    if (payload.nameplate) renderNameplate(payload.nameplate);
+    const kn = payload.knowledge_init || {};
+    const docCount = kn.indexed_docs ?? kn.total_docs ?? kn.documents ?? ws.prompt_archive_count;
+    document.getElementById("stat-know").textContent = docCount !== undefined && docCount !== null ? `${docCount} docs` : "Indexed";
+    document.getElementById("stat-know-sub").textContent = ws.prompt_archive_count != null ? `${ws.prompt_archive_count} tools racked` : "Wiki + Tools live";
+
+    const tr = payload.trance_init || {};
+    document.getElementById("stat-trance").textContent = tr.ok === true ? "Ready" : "Check";
+    document.getElementById("stat-trance-sub").textContent = "Consolidation bench";
+
+    const ok = ws.healthy === true;
+    document.getElementById("stat-health").textContent = ok ? "Healthy" : "Warning";
+    document.getElementById("stat-health-sub").textContent = ok ? "Doctor + Self audit OK" : "Inspect wake log";
+    pill.textContent = ok ? "Wide awake" : "Needs attention";
+    pill.className = ok ? "pill mint" : "pill coral";
+
+    if (ok) {
+      applyBeat("ready", "celebrate", "Lights are on! Switch back to chat whenever you're ready—this Nameplate updates live as we tune your memory rig.");
+    } else {
+      applyBeat("error", "oops", "Awake with a health warning—open 'Under the hood' below for the exact diagnostic receipt.");
+      document.getElementById("hood").classList.add("visible");
+    }
+    document.getElementById("btn-replay").style.display = "inline-flex";
+  }
+
+  function handleStateUpdate(payload) {
+    if (payload && payload.nameplate) {
+      renderNameplate(payload.nameplate);
+      document.getElementById("np-sync-val").textContent = "Synced live from chat";
+      appendLog(`[state_update] Memory Rig -> ${payload.nameplate.memory_rig ? payload.nameplate.memory_rig.pill_text : "updated"}`);
+      spawnBurst(state.x, state.y - 90, 12);
+    }
+  }
+
+  function handleError(obj) {
+    const msg = (obj && obj.message) ? String(obj.message) : "Wake hit an unexpected error.";
+    errorText.textContent = msg;
+    errorBanner.classList.add("visible");
+    document.getElementById("stat-health").textContent = "Failed";
+    document.getElementById("stat-health-sub").textContent = "See error banner";
+    pill.textContent = "Error";
+    pill.className = "pill coral";
+    applyBeat("error", "oops", "Hit a snag before everything came online—check the error details below.");
+    appendLog("[ERROR] " + msg);
+    document.getElementById("hood").classList.add("visible");
+  }
+
+  function postJson(path, bodyObj = {}) {
+    return fetch(path, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Nova-CSRF": csrfToken
+      },
+      body: JSON.stringify(bodyObj)
+    });
+  }
+
+  const btnSound = document.getElementById("btn-sound");
+  btnSound.onclick = () => {
+    const on = Sound.toggle();
+    btnSound.textContent = on ? "🔊 Chimes" : "🔇 Muted";
+    btnSound.classList.toggle("on", on);
+  };
+
+  document.getElementById("btn-checked").onclick = () => {
+    document.getElementById("checked-drawer").classList.toggle("visible");
+  };
+
+  document.getElementById("btn-hood").onclick = () => {
+    const shown = document.getElementById("hood").classList.toggle("visible");
+    document.getElementById("btn-hood").textContent = shown ? "Hide under the hood" : "Under the hood";
+  };
+
+  document.getElementById("btn-replay").onclick = () => {
+    Sound.curtainRise();
+    state.lights.night = 0.42;
+    state.lights.library = 0.2; state.lights.bench = 0.2; state.lights.arch = 0.2;
+    state.phase = "waking";
+    startGrandDescent();
+    document.getElementById("dialogue-tag").textContent = "Encore";
+    document.getElementById("dialogue-text").textContent = "One more trip down the stairs for good luck. Alright—back to chat whenever you're ready!";
+    setTimeout(() => {
+      state.lights.targetNight = 0.04;
+      state.lights.targetLibrary = 1.0; state.lights.targetBench = 1.0; state.lights.targetArch = 1.0;
+      state.phase = "ready";
+      setAnim("presenting");
+    }, 3900);
+  };
+
+  document.getElementById("btn-open-library").onclick = async () => {
+    const toast = document.getElementById("lib-toast");
+    try {
+      const resp = await postJson("/api/open-library", {});
+      const data = await resp.json();
+      if (data.ok && data.mode === "demo_http" && data.url) {
+        window.open(data.url, "_blank", "noopener");
+        toast.textContent = "Opened demo Prompt Library!";
+      } else if (data.ok && data.mode === "file_detached") {
+        toast.textContent = `Opened permanent file:// library (${data.path})`;
+      } else if (data.ok && data.mode === "file_url_only") {
+        toast.textContent = `Permanent library path: ${data.path}`;
+      } else {
+        toast.textContent = (data && data.error) || "Prompt Library not ready yet";
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 4200);
+    } catch (_) {
+      toast.textContent = "Could not reach stage server";
+      toast.classList.add("show");
+    }
+  };
+
+  let es = null;
+  function closeEvents() {
+    if (es) { try { es.close(); } catch (_) {} es = null; }
+  }
+
+  document.getElementById("btn-close").onclick = async () => {
+    try { await postJson("/api/done", {}); } catch (_) {}
+    closeEvents();
+    document.getElementById("close-banner").classList.add("visible");
+    document.getElementById("dialogue-tag").textContent = "Lights On";
+    document.getElementById("dialogue-text").textContent = "Lights are on — switch back to your chat window (safe to close this tab anytime).";
+    document.getElementById("np-sync-val").textContent = "Stage closed — return to chat";
+  };
+
+  function connectEvents() {
+    if (es) return;
+    es = new EventSource("/events");
+    es.addEventListener("wake", (e) => {
+      try { handleWakeEvent(JSON.parse(e.data)); } catch (err) { appendLog("parse err: " + err); }
+    });
+    // Keep EventSource OPEN after `complete` so chat `configure`/`memory switch` updates stream live!
+    es.addEventListener("complete", (e) => {
+      try { handleFinalReceipt(JSON.parse(e.data)); } catch (err) { appendLog("complete err: " + err); }
+    });
+    es.addEventListener("state_update", (e) => {
+      try { handleStateUpdate(JSON.parse(e.data)); } catch (err) { appendLog("state_update err: " + err); }
+    });
+    es.addEventListener("error_event", (e) => {
+      closeEvents();
+      try { handleError(JSON.parse(e.data)); } catch (_) { handleError({ message: "Wake failed." }); }
+    });
+  }
+
+  // Boot immediately (zero curtain deadlock!)
+  (async () => {
+    let cfg = { edition: "Nova", version: "7.0.0", prompt_count: 118, demo: false, csrf_token: "" };
+    try {
+      const r = await fetch("/api/config");
+      if (r.ok) cfg = await r.json();
+    } catch (_) {}
+    csrfToken = cfg.csrf_token || "";
+    stageDemo = Boolean(cfg.demo);
+    if (cfg.nameplate) renderNameplate(cfg.nameplate);
+    else {
+      document.getElementById("edition-title").textContent = `${cfg.edition} v${cfg.version} — Observatory Workshop`;
+      document.getElementById("debut-prompt-count").textContent = String(cfg.prompt_count || 118);
+    }
+    startGrandDescent();
+    connectEvents();
+  })();
+})();
+</script>
+</body>
+</html>

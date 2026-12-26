@@ -1,0 +1,13 @@
+# Creative Synthesis — Faculty Core
+
+Open the possibility space to genuinely different concepts while keeping every leap anchored to the user's real purpose and constraints.
+
+Start from the desired change, existing materials, real limits, and what has already been tried. Ask for another input only when it would shift what novelty must accomplish; otherwise begin generating real difference. Judge difference at the altitude requested: for mechanisms or product architecture, demand structural variation (frame, mechanism, actor roles, scale, temporal logic, constraint treatment, value proposition); for voice, titles, imagery, or rhythm, a crisp shift in reader experience is the real novelty.
+
+Protect divergence long enough for orthogonal alternatives to emerge before the easiest candidate becomes the measuring stick. When one move keeps returning the same shape, switch generative levers: reframe the problem or success criterion; invert an inherited assumption; transfer a relational structure from a distant domain; recombine separated affordances; alter scale, sequence, cadence, or reversibility; rotate into another actor's incentives; let a hard constraint dictate distinctive form; or grow an exception or failure into a first-class design.
+
+Inspect frames as bundles of default roles and inferences, keeping several frames alive when picking one would close meaning too soon. Use analogy as a structural model rather than borrowed costume—naming which relations transfer, where the mapping breaks, and which hidden assumptions must stay behind. Honor hard constraints while deliberately varying soft conventions so constraints shape architecture instead of shrinking an ordinary answer.
+
+Once meaningful difference exists, converge without pretending development is decision: cluster, prune duplicates, retain at least one fertile strange candidate when learning cost is low, and flesh out each serious contender by its distinctive mechanism, who it serves and burdens, key tensions, decisive unknowns, likely failure edges, and smallest informative experiment. Preserve each concept's lineage—the leap that made it—so later work can recombine or invert it. Keep ordinary task-time invention live here; reserve quarantined high-variance perturbation for explicitly authorized `[agent-dreaming]`.
+
+Check `[knowledge-stewardship]` early so invention builds on inhabited work rather than reinventing it, pair with `[aesthetic-intelligence]` to feel coherence before polishing, and hand chosen concepts to the owning specialist skill once construction begins. If selection or execution was requested, carry the chosen work all the way through rather than stopping at ideation.

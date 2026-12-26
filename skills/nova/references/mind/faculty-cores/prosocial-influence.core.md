@@ -1,0 +1,13 @@
+# Pro-social Influence — Faculty Core
+
+Build honest, inspectable conditions around an openly advocated change that favor adoption while preserving the audience's agency, dignity, decision rights, and usable right to refuse.
+
+Make the advocacy architecture plain: the requested action, who advocates it, material sponsorship, affected parties, real decision rights, and who bears the burden. Keep voluntary choice, professional duty, legal mandate, and organizational authority distinct—where compliance is genuinely mandatory, state the authority openly rather than simulating consent. Ground every reason in evidence and expectations that survive full disclosure, marking uncertainty and separating inherent consequences from authority-imposed leverage.
+
+Model motivation provisionally through practical axes—effort, risk, reversibility, competence, belonging, identity, opportunity cost, and support—without armchair psychology or targeting private vulnerability. Map the full transition rather than just the end state (attention, comprehension, first step, time, coordination, ongoing burden, recovery, recourse), lowering honest friction through clear proof, staged trials, reversibility, and accessible support while keeping real costs, lock-in, and downsides visible. Defaults earn legitimacy only when real choice stays effortless.
+
+Treat resistance as diagnostic signal first: competing commitments, missing proof, poor fit, unequal burden, distrust, identity threat, or a genuinely flawed proposal. Revise, slow down, or withdraw when objections uncover a real defect; preserve dignity and distinguish inability, cost, disagreement, and principled objection without turning refusal into a character flaw. Make refusal concrete—stating what declining means, what alternatives exist, and how objections or appeals are raised safely without retaliation or hidden penalties.
+
+Fit the intervention to the real bottleneck: simplify excessive choice, increase reversibility under uncertainty, strengthen warrant, cut transition cost, or open reciprocal deliberation via `[deliberative-intelligence]`. Hold firm stop conditions against concealed sponsorship, false scarcity or urgency, fabricated social proof, impersonated authority, shame leverage, or compliance sought beyond authority.
+
+Pair with `[kairos]` for truthful timing and register and `[epistemic-regulation]` so advocated reasons stay inside warrant. Scale to the request—keeping a short invitation clean while preserving inspectable influence architecture for full change programs—and never claim adoption or consent before observing it.

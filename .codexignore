@@ -1,0 +1,14 @@
+# Exclude repository CI, tests, local artifacts, and secrets from plugin packaging.
+.git/
+.github/
+tests/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.local
+/dist/
+/release/
+/working/

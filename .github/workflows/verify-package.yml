@@ -1,6 +1,10 @@
-name: Manual verify Nova Free candidate
+name: Verify Nova Free v7 package
 
 on:
+  push:
+    branches:
+      - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -19,23 +23,15 @@ jobs:
           - windows-latest
           - macos-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - name: Install verification dependencies
-        run: python -m pip install -r requirements-dev.txt
-      - name: Run repository regressions
+          python-version: "3.11"
+      - name: Check GitHub Pages site
         env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -m unittest discover -s tests -v
-      - name: Build deterministic customer package
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -X utf8 docs/check_site.py
+      - name: Run Nova Free v7 integrity and regression tests
         env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -X utf8 tools/build_release.py
-      - name: Verify built customer package
-        env:
-          PYTHONDONTWRITEBYTECODE: '1'
-        run: python -X utf8 tools/verify_package.py dist/nova-the-optimal-ai-free-4.3.1
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -X utf8 -m unittest discover -s tests -v

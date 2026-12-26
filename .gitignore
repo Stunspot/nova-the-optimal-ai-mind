@@ -3,8 +3,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .env
-verification/raw/
-tools/import_curated_sources.py
+.env.*
 /dist/
 /release/
 /working/

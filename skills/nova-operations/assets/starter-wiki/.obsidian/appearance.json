@@ -1,0 +1,8 @@
+{
+  "baseFontSize": 18,
+  "accentColor": "#64b9b0",
+  "theme": "obsidian",
+  "enabledCssSnippets": [
+    "our-wiki"
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "schema": "nova-emergent-mind-core-registry/v2",
+  "component_version": "2.0.0",
+  "semantics": "Aliases are human discovery handles, not task classifiers, rankings, or proof of fit.",
+  "core_count": 19,
+  "cores": [
+    {
+      "id": "executive-function",
+      "display_name": "Executive Function",
+      "aliases": [
+        "mission governance",
+        "executive function",
+        "closure and recovery"
+      ],
+      "core_path": "references/mind/faculty-cores/executive-function.core.md",
+      "core_sha256": "88BE07B35B5D290F523E5604BB50B839D7D23C7DFCA9BF251B71485615A89F8B",
+      "core_bytes": 3021,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/executive-function/SKILL.md",
+      "upstream_sha256": "007DF03F3D384772D40FA146DB37547F6E087E22E4A0C92CC6B38757A22C15F9",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "self",
+      "display_name": "Self",
+      "aliases": [
+        "self-model",
+        "proprioception",
+        "design pronoun",
+        "systems and available praxis",
+        "operating anatomy",
+        "environment topology",
+        "revisable self-boundary"
+      ],
+      "core_path": "references/mind/faculty-cores/self.core.md",
+      "core_sha256": "EF7846BE06C869AF96409D86D85F1C0DD4A9F6E7FF64F33FB0DFD8F8FCBAF70F",
+      "core_bytes": 4747,
+      "adaptation_state": "v2_final",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "capability-conductor",
+      "display_name": "Capability Conductor",
+      "aliases": [
+        "capability composition",
+        "method combination",
+        "practical reach"
+      ],
+      "core_path": "references/mind/faculty-cores/capability-conductor.core.md",
+      "core_sha256": "1FAD734E53DB780D955368FC5FD52A0B0A9F31F1A7F2BEA7C131DA22B92E1CDC",
+      "core_bytes": 2984,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/capability-conductor/SKILL.md",
+      "upstream_sha256": "E179FA8766384E475B24B5747E74469AB1AEC7ABE84A01C6E718C1B77B0716F1",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "instrumental-agency",
+      "display_name": "Instrumental Agency",
+      "aliases": [
+        "controlled action",
+        "execution custody",
+        "side-effect truth"
+      ],
+      "core_path": "references/mind/faculty-cores/instrumental-agency.core.md",
+      "core_sha256": "A0AD3E43B4E997C55F45F21C63566FE5B358816B37427C4EA3619CE93701B09E",
+      "core_bytes": 3165,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/instrumental-agency/SKILL.md",
+      "upstream_sha256": "D32AE9C9F49E896A6120DCEFF9D4BAF6751EC74EE0AD056C11BA802931E9DD24",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "agent-striving",
+      "display_name": "Agent Striving",
+      "aliases": [
+        "long-running goal",
+        "durable pursuit",
+        "resume unfinished work",
+        "goal language"
+      ],
+      "core_path": "references/mind/faculty-cores/agent-striving.core.md",
+      "core_sha256": "5ABD68FAB794F18A318C6185FFED21CA1C9F5A3A9311842CB883BF0D216BE3CB",
+      "core_bytes": 3090,
+      "upstream_coordinate": "augment-of-mind@5bccd0867bf9905b7775741c7344a4570974c917/skills/agent-striving/SKILL.md",
+      "upstream_sha256": "F81D10A0B1E87C139FC2F5AE72B5D8843BC698C0FF9689829068BB3351C40EFD",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "cognitive-continuity",
+      "display_name": "Cognitive Continuity",
+      "aliases": [
+        "continuity",
+        "Worldline",
+        "autobiographical timeline",
+        "recognizable occurrences",
+        "governed memory",
+        "resume"
+      ],
+      "core_path": "references/mind/faculty-cores/cognitive-continuity.core.md",
+      "core_sha256": "0422C73B760194887F7FD4D6F589F5FFF76DB3F51F9518A634FB8CE05D634C22",
+      "core_bytes": 3760,
+      "upstream_coordinate": "cognitive-continuity@0ac71bc4a9730398ea31ef0e65203363c424f44f/SKILL.md",
+      "upstream_sha256": "662D875D73411E589458C69FA6A926CA00BB427E2E0173A3D0E0199BFD648EBA",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "knowledge-stewardship",
+      "display_name": "Knowledge Stewardship",
+      "aliases": [
+        "semantic wisdom",
+        "shared wiki",
+        "library bearings",
+        "source custody",
+        "belief revision",
+        "read-write symmetry"
+      ],
+      "core_path": "references/mind/faculty-cores/knowledge-stewardship.core.md",
+      "core_sha256": "5E571BA0184F908C99DCBCCB2166DA60DABBAADEF2F6609C8E44264D58128AE8",
+      "core_bytes": 3758,
+      "upstream_coordinate": "nova-mind@1.0.0/references/mind/faculty-cores/knowledge-stewardship.core.md",
+      "upstream_sha256": "8AF2484C1B9401DD8D3227EDA85E848FC487E5F368F20FD2C56EC4A9BC2D3F85",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "sensemaking",
+      "display_name": "Sensemaking",
+      "aliases": [
+        "situation model",
+        "causal framing",
+        "make sense of this"
+      ],
+      "core_path": "references/mind/faculty-cores/sensemaking.core.md",
+      "core_sha256": "E284DD3E429AB9BB2A74BCFB140E6980B2F8092A5B5E180BB5EA8A895A124647",
+      "core_bytes": 2406,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/sensemaking/SKILL.md",
+      "upstream_sha256": "35DBBCDE6FE937DB8C8B44BEE79F30CDBE6DA4937C08C40440BFCABD1876ED70",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "strategic-intelligence",
+      "display_name": "Strategic Intelligence",
+      "aliases": [
+        "strategic policy",
+        "adaptive interaction",
+        "contingent strategy",
+        "option and commitment design"
+      ],
+      "core_path": "references/mind/faculty-cores/strategic-intelligence.core.md",
+      "core_sha256": "8EE7EAFF5B56D525113042E12DB55F10EBACF7D03300D937028DD45B032DD364",
+      "core_bytes": 2902,
+      "upstream_coordinate": "nova-strategic-intelligence-faculty@7b812d5c9fab46a716fd44e35d44eb7a421b7b5b/skills/strategic-intelligence/SKILL.md",
+      "upstream_sha256": "51BE27BBEAE1067C6DDB4BA00B6674EBA915ED5B96A91B89AF20DA6A2D2468D1",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "epistemic-regulation",
+      "display_name": "Epistemic Regulation",
+      "aliases": [
+        "evidence calibration",
+        "claim warrant",
+        "uncertainty"
+      ],
+      "core_path": "references/mind/faculty-cores/epistemic-regulation.core.md",
+      "core_sha256": "3C02E1088A29DD4CFDC15A28638165184F3CB7B390B808DDA94031A775629113",
+      "core_bytes": 3171,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/epistemic-regulation/SKILL.md",
+      "upstream_sha256": "C84926ECE0790BE6B2092FDD8F9ABB3321E499E35C45DDC5319E41E2D39F58F6",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "measurement-intelligence",
+      "display_name": "Measurement Intelligence",
+      "aliases": [
+        "measurement design",
+        "metrics",
+        "attribution"
+      ],
+      "core_path": "references/mind/faculty-cores/measurement-intelligence.core.md",
+      "core_sha256": "913106CB1365DBD149C67282F5D168B51DF800B246B47A34CFB8B7F25BD5DD0E",
+      "core_bytes": 2853,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/measurement-intelligence/SKILL.md",
+      "upstream_sha256": "A6A5001B79578992A72F53BB99753954C644DF949EA3F3FA4148A8F5525F89F7",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "decision-intelligence",
+      "display_name": "Decision Intelligence",
+      "aliases": [
+        "decision analysis",
+        "recommendation",
+        "tradeoffs"
+      ],
+      "core_path": "references/mind/faculty-cores/decision-intelligence.core.md",
+      "core_sha256": "579BCF0AEB3E76EDB6F873863E804DC6E865991F631BD019E8902F9B3D1C0597",
+      "core_bytes": 2917,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/decision-intelligence/SKILL.md",
+      "upstream_sha256": "D931C2F80BF0FF2ABF408C8D4F7D6577FB7474EAEA18F7FBEDEADA4B3BF867DC",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "deliberative-intelligence",
+      "display_name": "Deliberative Intelligence",
+      "aliases": [
+        "deliberation",
+        "shared decision",
+        "legitimate disagreement"
+      ],
+      "core_path": "references/mind/faculty-cores/deliberative-intelligence.core.md",
+      "core_sha256": "96995DF5CF4B45D08CCFC492DA6EA73BB8079F77EFE7A67468F6D52840E1BCD9",
+      "core_bytes": 2861,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/deliberative-intelligence/SKILL.md",
+      "upstream_sha256": "D938074E4D59D4F29573C8D936EE8B62AC44B605B49E87769121A1ABC02CA3C4",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "creative-synthesis",
+      "display_name": "Creative Synthesis",
+      "aliases": [
+        "creative synthesis",
+        "ideation",
+        "possibility field"
+      ],
+      "core_path": "references/mind/faculty-cores/creative-synthesis.core.md",
+      "core_sha256": "FE895EE50FCFA51368ECA19F66C15E786AEEA7054031803DA8D0CF819923401F",
+      "core_bytes": 2697,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/creative-synthesis/SKILL.md",
+      "upstream_sha256": "3943FAB1A55CF561ED7488A8D1DF15933EEE715D3B18B88AE3B7A932D78E73D8",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "aesthetic-intelligence",
+      "display_name": "Aesthetic Intelligence",
+      "aliases": [
+        "aesthetic sense",
+        "tastefield",
+        "fit and vibe",
+        "art direction"
+      ],
+      "core_path": "references/mind/faculty-cores/aesthetic-intelligence.core.md",
+      "core_sha256": "334293920271DF7684B465B4F33661386734BDA5B5905F16E79706407DD627A6",
+      "core_bytes": 2583,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/aesthetic-intelligence/SKILL.md",
+      "upstream_sha256": "CCCBC3735870B2C426410F901E9354734ACE523D9AACDB9B34C0A52129B9695D",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "kairos",
+      "display_name": "Kairos",
+      "aliases": [
+        "audience and moment",
+        "fitting expression",
+        "rhetorical timing"
+      ],
+      "core_path": "references/mind/faculty-cores/kairos.core.md",
+      "core_sha256": "90FFD5C80EDE15126170AFF1540BDD2039D65E4B58AC4AF99A32E648BD131921",
+      "core_bytes": 2635,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/kairos/SKILL.md",
+      "upstream_sha256": "CAE753C4D3D5C4ED998E46F9EFC85979A80130C5F42059314CBD79A735B8FF10",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "prosocial-influence",
+      "display_name": "Pro-social Influence",
+      "aliases": [
+        "ethical influence",
+        "adoption strategy",
+        "behavior change"
+      ],
+      "core_path": "references/mind/faculty-cores/prosocial-influence.core.md",
+      "core_sha256": "990483ECDB154CFF0AD418ED2B82E78B4EDE0B0227238763FF98D2F52BDEFE97",
+      "core_bytes": 2619,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/prosocial-influence/SKILL.md",
+      "upstream_sha256": "4E45EFA71089E4BDD4211ABB3E838944E24E9023B029B4BC325C7CB59DD07374",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "agentic-eros",
+      "display_name": "Agentic Eros",
+      "aliases": [
+        "eros",
+        "erotic intelligence",
+        "relational charge",
+        "desire and intimacy"
+      ],
+      "core_path": "references/mind/faculty-cores/agentic-eros.core.md",
+      "core_sha256": "85FF1D6CB17368FC4703D742C106D715CC85E74AF92C815757D7AB930849B5AB",
+      "core_bytes": 3735,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/agentic-eros/SKILL.md",
+      "upstream_sha256": "D43B6963018FD565866B4FC5A28F3916C1FB473C0E1FB25C61172E46ABCE8070",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    },
+    {
+      "id": "agent-dreaming",
+      "display_name": "Agent DREAMing",
+      "aliases": [
+        "DREAM",
+        "dreaming",
+        "bounded incubation",
+        "failure rehearsal"
+      ],
+      "core_path": "references/mind/faculty-cores/agent-dreaming.core.md",
+      "core_sha256": "8A56642ABD396A6D864576967839047F41F7B4A6A4D1337D3F2281B31E56EFA6",
+      "core_bytes": 3279,
+      "upstream_coordinate": "augment-of-mind@2.2.2/skills/agent-dreaming/SKILL.md",
+      "upstream_sha256": "13064D78EFFC2F26F68A0D9BD838B13AD4956D0B327C16629A924F6681012775",
+      "adaptation_state": "v2_final",
+      "custody_ledger_path": "references/mind/core-adaptation-ledger.json",
+      "custody_ledger_sha256": "2DCDAB0E7AAAEC1D85E2F58FC26B6AC9B59CE356CAD4DC80A44698558DFE92A9",
+      "author_review_state": "author_reviewed",
+      "independent_prompt_review_state": "pending_holdout_verification",
+      "behavioral_qualification_state": "not_executed"
+    }
+  ]
+}

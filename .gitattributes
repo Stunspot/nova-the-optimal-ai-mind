@@ -16,34 +16,12 @@
 *.jpeg binary
 *.gif binary
 *.ico binary
-
-# Binary containers and media.
+*.icns binary
 *.webp binary
 *.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
 
-# Source-locked imported skill closures retain their exact upstream bytes.
-plugins/nova-the-optimal-ai/skills/** -text
-
-# Retained Hesperos evidence is hash-bound, including native execution logs.
-verification/giles-atlas-3.6/hesperos/evidence/** -text
-
-# Current complete native plugin bytes remain source-locked on checkout.
-/plugins/nova-the-optimal-ai/** -text
-
-# Qualified Claude host closure is byte-preserved as well.
-/claude/nova-the-optimal-ai/** -text
-/documentation-source/** -text
-/verification/hesperos-capabilities/** -text
-
-# Source map and lock bind accepted raw bytes, including existing line endings.
-/design/source-map.json -text
-/design/source-lock.json -text
-
-# Hash-bound current authoring evidence retains exact source bytes.
-/delivery-wrapper/documentation-source/** -text
-/delivery-wrapper/verification/hesperos-capabilities/** -text
-/documentation-manifest.json -text
-/delivery-wrapper/documentation-manifest.json -text
-
-# Hash-bound Privacy Redline component update keeps exact reviewed bytes.
-/component-updates/privacy-redline-0.2.0/** -text
+# Source-locked bundled skill closures retain their exact manifest-hashed bytes.
+/skills/** -text

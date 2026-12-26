@@ -1,6 +1,6 @@
-# Update Nova Free 4.3.1
+# Optional environment maintenance for Nova Free 7.0.0
 
-The 27 October 2026 maintenance repair keeps version 4.3.1 and uses build `nova-free-4.3.1-boundary-repair-20261027-r1`. Reinstall the complete current package to receive the repaired files. It fixes PDF dependency gaps, enforces TLS verification and receipt-time response limits across Maigret transports, and restores ordinary combined note search without optional semantic setup. Existing saved work and the skill roster stay intact.
+This edition includes the earlier PDF, network transport and note search repairs. Updating the package leaves separately configured environments in place. Use only the sections for tools you have enabled.
 
 ## Repair an existing Observatory environment
 
@@ -35,6 +35,6 @@ Commonplace combined search now starts with lexical retrieval, which works in an
 
 ## Confirm and recover
 
-Open LOADOUT-MANIFEST.json at the installed plugin root and compare its build_id field with the exact build identifier at the top of this guide. The version number alone does not distinguish this repair. Then use the affected capability through its installed route. For Giles, read a known small PDF; for Commonplace, find a note you already saved. Do not create a new data estate to test an update. Existing local files, playback and supplied-file work remain available while an optional network environment is being repaired.
+Check that `LOADOUT-MANIFEST.json` at the installed root reports `product_version` 7.0.0 and matches the build you extracted. Then use the affected capability through its installed route. For Giles, read a known small PDF; for Commonplace, find a note you already saved. Do not create a new data estate to test an update. Existing local files, playback and supplied-file work remain available while an optional network environment is being repaired.
 
 Your data homes remain outside the installation. This repair adds no mandatory application encryption, retention policy or background service. Keep the access and backup arrangements appropriate to your own data. Uninstalling Nova preserves those user-owned records; deleting them is a separate deliberate action.

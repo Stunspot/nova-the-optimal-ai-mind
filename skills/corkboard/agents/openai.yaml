@@ -1,0 +1,7 @@
+interface:
+  display_name: "Corkboard"
+  short_description: "📌 User's personal low-priority reminder board (explicit pin, recall, and unpin)."
+  default_prompt: "Use $corkboard to pin, list, or unpin an explicit personal reminder on my corkboard."
+
+policy:
+  allow_implicit_invocation: false

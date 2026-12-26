@@ -1,14 +1,12 @@
 # Maintainer guide
 
-This reference describes the Free 4.3.2 source repository. The extracted customer package carries it for transparency and does not contain a buildable source checkout.
+Nova Free 7.0.0 ships as one extracted plugin. Its root is shared by all supported host routes. The ZIP contains the files customers use. Building a new version requires the maintained source workbench.
 
 ## Keep source ownership explicit
 
-The canonical distributable plugin is `plugins/nova-the-optimal-ai`. Its loadout names28 roots: Nova and27 sibling capabilities. MIND's17 Faculty Cores remain nested under `skills/nova/references/mind/faculty-cores`.
+Compare `LOADOUT-MANIFEST.json` with the 28 folders under `skills/`. Nova is the front door to 27 sibling skills. The 19 Faculty Cores live under `skills/nova/references/mind/faculty-cores/`. Keep the canonical persona byte-exact. Reconcile component versions and file inventories after applying every edition-specific change.
 
-Select maintained owner files explicitly. Record current imported paths and tree identities in `design/source-map.json`, name edition adaptations and bind the actual bytes with `design/source-lock.json`. Retain full construction custody and prior coordinates as history. A historical source commit does not claim that a later repaired tree reached that commit. A composed development tree can carry accepted owner bytes only when its selection and provenance are verified; an opaque generated parent package is not a replacement for owner custody.
-
-Keep the rights bundle together. Root and plugin copies of LICENSE, ATTRIBUTION, NOTICE, TRADEMARKS, PROVENANCE and THIRD-PARTY-NOTICES remain byte-identical. Every detached Claude skill gets its product-rights envelope and applicable component notices. Preserve original component grants, user records, personas and protected payloads.
+Preserve the license, attribution, notice, trademark policy, provenance, third-party notices, `notices/` and vendor licenses together. Keep a recoverable copy of the sources and describe any edition-specific adaptations. Use historical source coordinates only for lineage.
 
 ## Finish before readiness
 

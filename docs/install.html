@@ -1,109 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Install Nova the Optimal AI Free 6.0.2 from one unified 96.13 MiB ZIP on Codex, Claude Code, Cowork, Antigravity, or Cursor.">
-<title>Get Nova Free 6.0.2 · Installation</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="nav-shell">
-    <a class="brand" href="index.html" aria-label="Nova the Optimal AI Free home"><span class="brand-mark" aria-hidden="true">N</span><span>Nova <em>the Optimal AI</em></span></a>
-    <nav aria-label="Primary">
-      <ul>
-        <li><a href="index.html">Meet Nova</a></li>
-        <li><a href="capabilities.html">What she can do</a></li>
-        <li><a aria-current="page" href="install.html">Get Nova</a></li>
-        <li><a href="upgrade.html">Upgrade</a></li>
-        <li><a href="trust.html">Trust</a></li>
-        <li><a href="support.html">Help</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-<main id="main">
-<p class="eyebrow">Get Nova Free 6.0.2</p>
-<h1>One ZIP. Three steps.</h1>
-<p class="lede">Nova Free 6.0.2 ships as a single unified multi-host archive (<code>Nova.the.Optimal.AI.Free.v6.0.2.zip</code>, 96.13 MiB) for Codex, Claude Code / Cowork, Antigravity, and Cursor. Ordinary use needs no local model, database, daemon, embedding service, prompt hook, or separate account.</p>
-
-<section class="install-steps" aria-label="Installation overview">
-  <article>
-    <span>1</span>
-    <h2>Download</h2>
-    <p>Download <code>Nova.the.Optimal.AI.Free.v6.0.2.zip</code> (96.13 MiB) from GitHub Releases v6.0.2 and extract it to one stable folder.</p>
-    <a class="button" href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2">Download Free 6.0.2</a>
-  </article>
-  <article>
-    <span>2</span>
-    <h2>Install</h2>
-    <p>Point Codex, Claude Code / Cowork, Antigravity, or Cursor at that exact extracted root. Every manifest lives at the top level with zero duplicate payload.</p>
-  </article>
-  <article>
-    <span>3</span>
-    <h2>Meet Nova</h2>
-    <p>Start a fresh task and say: "Nova, help me turn this mess into something useful." Confirm version <code>6.0.2</code> is enabled and answers cleanly.</p>
-  </article>
-</section>
-
-<p class="microcopy cost-note"><strong>Cost and integrity boundary:</strong> Nova Free costs nothing. Your compatible AI host, model, or connected services have their own terms. Package integrity is verified directly from the bundled <code>SHA256SUMS.txt</code> inside the ZIP (SHA-256 of the archive: <code>427ec2d716feb86bc154e5309c12b728238bf39a29358e954219c50b4a5782c7</code>; any external <code>.sha256</code> file is optional).</p>
-
-<section aria-labelledby="codex">
-  <p class="eyebrow">Codex</p>
-  <h2 id="codex">Install from the unified root</h2>
-  <p>The extracted v6.0.2 root already contains <code>.agents/plugins/marketplace.json</code> (<code>path: "./"</code>), <code>.codex-plugin/plugin.json</code>, and <code>skills/</code> - there is no nested <code>codex</code> subfolder to hunt for. Register that folder and add Nova:</p>
-  <pre><code>codex plugin marketplace add "/path/to/extracted-nova-free-6.0.2" --json
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Create your Nova AI agent with one free package and three clear installation steps."><title>Get Nova Free · Installation</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip-link" href="#main">Skip to main content</a><header class="site-header"><div class="nav-shell"><a class="brand" href="index.html" aria-label="Nova the Optimal AI Free home"><span class="brand-mark" aria-hidden="true">N</span><span>Nova <em>the Optimal AI</em></span></a><nav aria-label="Primary"><ul><li><a href="index.html">Meet Nova</a></li><li><a href="capabilities.html">What she can do</a></li><li><a aria-current="page" href="install.html">Get Nova</a></li><li><a href="trust.html">Trust</a></li><li><a href="support.html">Help</a></li></ul></nav></div></header>
+<main id="main"><p class="eyebrow">Get Nova Free</p><h1>Three steps to your agent.</h1><p class="lede">Nova is one complete package for Agent Skills-compatible hosts. Ordinary use needs no local model, database, daemon, embedding service, prompt hook, or separate Nova account.</p>
+<section class="install-steps" aria-label="Installation overview"><article><span>1</span><h2>Download</h2><p>Check the release version, then extract <code>Nova the Optimal AI Free v7.0.0.zip</code> into its own stable folder. Keep the hidden directories.</p><a class="button" href="https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/latest">Check the public release version</a></article><article><span>2</span><h2>Install</h2><p>Give the folder and the installer prompt in <code>START-HERE.md</code> to your local agent. The same root serves Codex, Claude-compatible hosts and Antigravity. Back up existing rules before merging.</p></article><article><span>3</span><h2>Meet Nova</h2><p>Start a fresh task and say: “Nova, help me turn this mess into something useful.” Confirm the host lists Free 7.0.0 as installed and enabled, then verify a useful Nova invocation.</p></article></section>
+<p class="microcopy cost-note"><strong>Cost boundary:</strong> the Nova package costs nothing. Your compatible host, model, network tools, or connected services may have their own terms or charges.</p>
+<section aria-labelledby="codex"><p class="eyebrow">Codex</p><h2 id="codex">Register the extracted folder</h2><p>If registering manually, replace the placeholder with the folder containing <code>.agents/plugins/marketplace.json</code>. Check for an existing installation first. If you find one, follow the <a href="upgrade.html">upgrade guide</a>.</p><pre><code>codex plugin marketplace add "&lt;extracted package&gt;" --json
 codex plugin add nova-the-optimal-ai@collaborative-dynamics-nova-free --json
-codex plugin list --json</code></pre>
-  <p>Confirm version <code>6.0.2</code> and enabled state, restart or open a new task as Codex requires, and invoke <code>$nova</code> once. Files on disk alone do not prove discovery or active invocation.</p>
-</section>
-
-<section aria-labelledby="claude">
-  <p class="eyebrow">Claude Code, Cowork, Antigravity &amp; Cursor</p>
-  <h2 id="claude">Use the complete extracted root</h2>
-  <p>The same extracted root supplies <code>.claude-plugin/plugin.json</code>, turn-zero <code>rules/AGENTS.md</code>, all 28 native skills under <code>skills/</code>, and the full root rights packet. Use your host's supported local-plugin or rules-and-skills route and keep the root folder intact.</p>
-  <p>If a host (such as Claude Desktop or Chat) accepts only individual Agent Skills, upload individual folders from <code>skills/&lt;skill-name&gt;/</code> and keep the license and notices attached. A single-skill subset does not establish complete-edition behavior.</p>
-</section>
-
-<section class="prompt-panel" aria-labelledby="prompt">
-  <div>
-    <p class="eyebrow">Handing it to an installing agent?</p>
-    <h2 id="prompt">Use this installer instruction</h2>
-  </div>
-  <pre><code>Install Nova the Optimal AI Free 6.0.2 as one complete plugin.
-Preserve my existing plugins, skills, tools, connectors, and data.
-Ask before replacing another governing Nova installation.
-Do not configure persistent data unless I separately request it.</code></pre>
-</section>
-
-<section aria-labelledby="state">
-  <h2 id="state">Optional memory and First Wake</h2>
-  <p>Nova works immediately from the active conversation and files you share. When you are ready for persistent memory (<strong>Self</strong> proprioception, model-free SQLite FTS5 <strong>Knowledge</strong> search, bounded <strong>Trance</strong> consolidation, <strong>Worldline</strong> continuity, projects, notes, or people context), run First Wake from the extracted v6.0.2 folder (requires Python 3.10+):</p>
-  <pre><code>python -B -X utf8 skills/nova-operations/scripts/nova_estate.py wake --root "&lt;your estate folder&gt;"</code></pre>
-  <p>Or launch the optional browser <strong>First-Wake &amp; Stretch</strong> stage:</p>
-  <pre><code>python -B -X utf8 skills/nova-operations/scripts/wake_stage.py --root "&lt;your estate folder&gt;"</code></pre>
-  <p>Nova Operations never stores Nova-owned state under <code>.codex</code>, and personal repo or note folders stay strictly opt-in.</p>
-</section>
-
-<section aria-labelledby="upgrade">
-  <h2 id="upgrade">Upgrading from an older Nova (v1-v5)</h2>
-  <p>Earlier editions and 6.0.2 share the <code>nova-the-optimal-ai</code> plugin ID, so installing 6.0.2 replaces that active binding while keeping your external data estate untouched. Use the <a href="upgrade.html">v6.0.2 upgrade and rollback guide</a> (which includes the ready-to-paste <code>Upgrade Nova &amp; Attenda to v6.0.2</code> phial).</p>
-</section>
-
-<section aria-labelledby="security-update">
-  <h2 id="security-update">Existing optional OSINT, PDF, or media Python environments</h2>
-  <p>Updating Nova plugin files does not update separately installed external Python environments. If you use Observatory's optional OSINT workbench or optional PDF/media parsers, follow the <a href="https://github.com/Stunspot/nova-the-optimal-ai-mind/blob/main/docs/SECURITY-UPDATE.md">security update guide</a> before your next affected network query.</p>
-</section>
-
-<div class="callout"><strong>Keep the rights packet attached.</strong> The unified root carries <code>LICENSE.md</code>, <code>ATTRIBUTION.md</code>, <code>NOTICE.md</code>, <code>TRADEMARKS.md</code>, <code>PROVENANCE.md</code>, <code>THIRD-PARTY-NOTICES.md</code>, and <code>notices/</code>. Preserve them when copying or redistributing the authentic package.</div>
-</main>
-<footer class="site-footer">
-  <div class="footer-shell">
-    <p><strong>Nova the Optimal AI Free 6.0.2</strong> · Collaborative Dynamics</p>
-    <p class="small"><a href="troubleshooting.html">Installation trouble?</a> · <a href="trust.html">Read the trust boundary</a> · <a href="notices.html">Licenses &amp; notices</a></p>
-  </div>
-</footer>
-</body>
-</html>
+codex plugin list --json</code></pre><p>Have the installing agent merge <code>rules/AGENTS.md</code> with your existing instructions using the onboarding guide. Start a fresh task and check that Nova answers immediately and can use a skill.</p></section>
+<section aria-labelledby="claude"><p class="eyebrow">Claude-compatible hosts and Antigravity</p><h2 id="claude">Use the same folder</h2><p>The root contains <code>.claude-plugin/plugin.json</code>, <code>plugin.json</code>, <code>rules/AGENTS.md</code> and all 28 skills under <code>skills/</code>. Let the installer inspect how this host loads rules. Preserve your instructions and keep one active copy of Nova.</p></section>
+<section class="prompt-panel" aria-labelledby="prompt"><div><p class="eyebrow">Installing with your agent</p><h2 id="prompt">Start in the extracted folder</h2></div><pre><code>Read START-HERE.md and follow the installer prompt for this host.
+Check the package and back up my current setup before making changes.
+Preserve my rules and data. Ask before enabling persistent services.</code></pre></section>
+<section aria-labelledby="state"><h2 id="state">Memory and continuity stay optional</h2><p>Nova can work from the current conversation and your files. With Python 3.10 or later, optional First Wake prepares Our Wiki and its 68-tool Prompt Library. If you later ask for durable projects, continuity, reminders, people context, or personal notes, Nova Operations proposes a customer-chosen estate outside the host’s own configuration area and asks before writing.</p></section>
+<section aria-labelledby="upgrade"><h2 id="upgrade">Upgrading an older Nova Free</h2><p>Earlier Free editions and 7.0.0 use the same <code>nova-the-optimal-ai</code> plugin ID. Extracting both is safe staging; installing 7.0.0 replaces that active binding. Preserve the previous package and any Continuity data first, then follow the <a href="upgrade.html">upgrade and rollback guide</a>.</p></section>
+<div class="callout"><strong>Keep the rights envelope.</strong> The complete bundle carries its public license and provenance at the root. Keep the files in <code>notices/</code> with the root documents when copying or redistributing the authentic package.</div></main>
+<footer class="site-footer"><div class="footer-shell"><p><strong>Nova the Optimal AI Free 7.0.0</strong> · Collaborative Dynamics</p><p class="small"><a href="troubleshooting.html">Installation trouble?</a> · <a href="trust.html">Read the trust boundary</a></p></div></footer></body></html>

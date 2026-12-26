@@ -8,7 +8,7 @@
       "name": "nova-the-optimal-ai",
       "source": {
         "source": "local",
-        "path": "./plugins/nova-the-optimal-ai"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",

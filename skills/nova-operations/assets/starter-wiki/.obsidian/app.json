@@ -1,0 +1,16 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "Notes",
+  "attachmentFolderPath": "Attachments",
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "showLineNumber": false,
+  "spellcheck": true,
+  "readableLineLength": true,
+  "defaultViewMode": "source",
+  "livePreview": true,
+  "propertiesInDocument": "hidden",
+  "promptDelete": true,
+  "trashOption": "system"
+}

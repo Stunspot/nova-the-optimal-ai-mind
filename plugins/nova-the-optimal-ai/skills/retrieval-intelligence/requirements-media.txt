@@ -1,2 +1,0 @@
-# Caption/audio capture. Local transcription has its own optional environment.
--r requirements-capture.txt

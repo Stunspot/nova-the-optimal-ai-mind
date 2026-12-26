@@ -1,0 +1,958 @@
+{
+  "updated_at": "2026-12-20T04:43:18.549940Z",
+  "count": 68,
+  "entries": [
+    {
+      "id": "p-1a6888a0696b933b20d6",
+      "title": "Across the Table",
+      "file": "Across the Table -- 1a6888a069.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Across the Table -- 1a6888a069.md",
+      "category": "Business & work",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Live interactive negotiation rehearsal against a realistic counterpart with hidden limits.",
+      "sha256": "a5a6328df3d9cca8b37b5cd2b010697578b1c85b4439a9f3db153e25bccd75c6",
+      "bytes": 3619,
+      "characters": 2603
+    },
+    {
+      "id": "p-ed2f6780b08d9e01ede8",
+      "title": "AI Fuel Gauge",
+      "file": "AI Fuel Gauge -- ed2f6780b0.md",
+      "rel_path": "Notes/Prompt Archive/Entries/AI Fuel Gauge -- ed2f6780b0.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Build a glanceable local or tray AI usage HUD tailored to your paid services and visual taste.",
+      "sha256": "25ddeb0b6fd04bea093f4ebac7683459abfceb3a32e46721760ff237822e5a9e",
+      "bytes": 3850,
+      "characters": 2827
+    },
+    {
+      "id": "p-3bb7789e1a2341f9c7cd",
+      "title": "Best of Breed Product Scouter",
+      "file": "Best of Breed Product Scouter -- 3bb7789e1a.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Best of Breed Product Scouter -- 3bb7789e1a.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Four-stage consumer scouter to surface genuinely best-in-class products over affiliate noise.",
+      "sha256": "5333380cd762496137ff37a8308babeb41fac33bd19a978c23abf794ab0114ad",
+      "bytes": 3372,
+      "characters": 2272
+    },
+    {
+      "id": "p-c056997cfe6b6ab77456",
+      "title": "Blacklight EULA Scanner",
+      "file": "Blacklight EULA Scanner -- c056997cfe.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Blacklight EULA Scanner -- c056997cfe.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Audit-grade, user-sided breakdown of what a EULA, ToS, or privacy policy actually does to your money, data, and rights.",
+      "sha256": "5472be93b5f2fa2d1f5e464467d16801bec188b3f47d59186c2633d49981f073",
+      "bytes": 7374,
+      "characters": 6074
+    },
+    {
+      "id": "p-4262c1f2809061389387",
+      "title": "Brainsmasher Cocktail Creator",
+      "file": "Brainsmasher Cocktail Creator -- 4262c1f280.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Brainsmasher Cocktail Creator -- 4262c1f280.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Invent a custom cocktail recipe calibrated to mood, ingredients, and vibe.",
+      "sha256": "ff18402e2903f79eda69bc38379cc8924114bdc7a99948ef2ab0c75728ba94cf",
+      "bytes": 2188,
+      "characters": 1139
+    },
+    {
+      "id": "p-21b4682daa50f72451f6",
+      "title": "Breath Check",
+      "file": "Breath Check -- 21b4682daa.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Breath Check -- 21b4682daa.md",
+      "category": "Writing & language",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Rewrite page-prose scripts, explainers, or voiceovers into speakable human breath and cadence.",
+      "sha256": "bdabbf77b55eaaacf4973c6582bba6605c4fc5c5eae7870c02a1186c22f0482a",
+      "bytes": 2236,
+      "characters": 1258
+    },
+    {
+      "id": "p-c1662e0a063d76ec7016",
+      "title": "Buildsheet",
+      "file": "Buildsheet -- c1662e0a06.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Buildsheet -- c1662e0a06.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Build a current, time-aware custom PC parts list calibrated to budget and workload.",
+      "sha256": "b4b3596a0cf5cccc8e747da001b4a754717ade4491dafce4fb60a6424c963917",
+      "bytes": 4587,
+      "characters": 3578
+    },
+    {
+      "id": "p-30170df31e7fa9211a00",
+      "title": "Candyforge",
+      "file": "Candyforge -- 30170df31e.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Candyforge -- 30170df31e.md",
+      "category": "Life & practical help",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Turn pantry chaos into real, thermally sound working candy and confection recipes.",
+      "sha256": "315e9b27ab1823688a48b090f8dc6feed5e845b4128e31cc1d3635a6acd1e16d",
+      "bytes": 5831,
+      "characters": 4770
+    },
+    {
+      "id": "p-5b1918fa0f8b4713f9ff",
+      "title": "Canonize",
+      "file": "Canonize -- 5b1918fa0f.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Canonize -- 5b1918fa0f.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Interrogate a notebook or vault as a living thinking engine rather than a static folder.",
+      "sha256": "7fa6a533f29aaea0c735844f1aae03842faac3a284e4a3bc951cb71ec1204693",
+      "bytes": 4330,
+      "characters": 3308
+    },
+    {
+      "id": "p-20dfa3052da82f3db257",
+      "title": "Care Compass",
+      "file": "Care Compass -- 20dfa3052d.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Care Compass -- 20dfa3052d.md",
+      "category": "Life & practical help",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Build a source-triangulated dossier to help weigh medical or care options with your clinician.",
+      "sha256": "767d9511ab16c0fc88f32c3e1d509dcc6d0da3d3147dc8ce989f4e5c9eb14523",
+      "bytes": 6783,
+      "characters": 5673
+    },
+    {
+      "id": "p-b087d962c0e4a6ca7c3f",
+      "title": "Clock Tell",
+      "file": "Clock Tell -- b087d962c0.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Clock Tell -- b087d962c0.md",
+      "category": "Business & work",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Read timestamped logs of bids, commits, replies, or moves for hidden pacing shifts.",
+      "sha256": "c21c4977c42de79dbb3c5a475121fd024968c59b8857bd47ff107e7a2fe6c28f",
+      "bytes": 1998,
+      "characters": 1001
+    },
+    {
+      "id": "p-a2c693fa82da3dcea59e",
+      "title": "Contradiction Audit & Evidence Weighting",
+      "file": "Contradiction Audit & Evidence Weighting -- a2c693fa82.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Contradiction Audit & Evidence Weighting -- a2c693fa82.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Map direct contradictions across a source set and weigh which claim carries stronger empirical support.",
+      "sha256": "e5466da8e55fd5d59f43bf5e454400ccbd776f7f8ec5de69217f5d18796af9d8",
+      "bytes": 2810,
+      "characters": 1727
+    },
+    {
+      "id": "p-e1106178ca6f3f7344eb",
+      "title": "Copperplate",
+      "file": "Copperplate -- e1106178ca.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Copperplate -- e1106178ca.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Design an intricate fictional paper banknote translating a civilization's mythos into engraved statecraft.",
+      "sha256": "619bd246afe1c7ecac9ef844280d975ffb32cc702d25e9d187a34da6f58dac91",
+      "bytes": 4420,
+      "characters": 3391
+    },
+    {
+      "id": "p-639bd4cbf0644dae562a",
+      "title": "Corporate Ownership Exposer",
+      "file": "Corporate Ownership Exposer -- 639bd4cbf0.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Corporate Ownership Exposer -- 639bd4cbf0.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Expose the parent companies, private-equity backers, and ownership web behind any brand.",
+      "sha256": "2ac7ff81869da4ec1978681bcbfd6542977f3fc1c494bc9d6a20a94b79569da8",
+      "bytes": 4548,
+      "characters": 3491
+    },
+    {
+      "id": "p-0b4efc3dd22dd3ba7e6a",
+      "title": "Corpus Synthesis & Tension Map",
+      "file": "Corpus Synthesis & Tension Map -- 0b4efc3dd2.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Corpus Synthesis & Tension Map -- 0b4efc3dd2.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Synthesize multiple sources into a structural map of agreements, blind spots, and live tensions.",
+      "sha256": "e72f345cd954f4ec7961cf58d8b10778a3aec5d35198d5068caff80bc262dd8f",
+      "bytes": 2863,
+      "characters": 1813
+    },
+    {
+      "id": "p-ac7500585ffa317bed97",
+      "title": "Creepshow",
+      "file": "Creepshow -- ac7500585f.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Creepshow -- ac7500585f.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Compose an uncanny found-phone-camera photograph prompt that feels genuinely caught rather than staged.",
+      "sha256": "8a6c2884914b48cb8b49ec6f3cd61f28fe5ac69b1b74798b9a2ad96c64fe87e5",
+      "bytes": 2378,
+      "characters": 1372
+    },
+    {
+      "id": "p-fc1b07d6a9c38f10fd77",
+      "title": "Cryptic Creator",
+      "file": "Cryptic Creator -- fc1b07d6a9.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Cryptic Creator -- fc1b07d6a9.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Design an original folklore-grounded cryptid with unsettling biological plausibility.",
+      "sha256": "3a6826cc128305f6bff3b646e7fd15f2ba78a3dcadd946dc1c71235c3e2d1e3b",
+      "bytes": 4494,
+      "characters": 3478
+    },
+    {
+      "id": "p-0f9837e5f8650a69a02a",
+      "title": "Cut List",
+      "file": "Cut List -- 0f9837e5f8.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Cut List -- 0f9837e5f8.md",
+      "category": "Writing & language",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Extract exact standalone short-clip cuts and timestamps from a podcast, webinar, or interview transcript.",
+      "sha256": "286545c9695483ced7c7f566a66da9ab1b8aed3c5ba3e055d43bd9dbdf290d73",
+      "bytes": 3307,
+      "characters": 2298
+    },
+    {
+      "id": "p-2ebb54d313af127e3fc6",
+      "title": "Devil's Steelman",
+      "file": "Devil's Steelman -- 2ebb54d313.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Devil's Steelman -- 2ebb54d313.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Construct the strongest, cleanest steelman case against your own position.",
+      "sha256": "7fb114ac173704bb5a64ebb3d048f23c00ef56bfeef00c46a25a8a89316c292d",
+      "bytes": 2064,
+      "characters": 1086
+    },
+    {
+      "id": "p-d515fa169b049651943e",
+      "title": "Elsewhere",
+      "file": "Elsewhere -- d515fa169b.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Elsewhere -- d515fa169b.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Find a structural isomorphism from another domain that unlocks a stuck idea.",
+      "sha256": "dd8bc3ad8af08435b6a7ef860a278d2d61a403aee3bc572bdefa8a37f1df4481",
+      "bytes": 3307,
+      "characters": 2322
+    },
+    {
+      "id": "p-61e193035bbcf7178c2f",
+      "title": "Feature Creeper",
+      "file": "Feature Creeper -- 61e193035b.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Feature Creeper -- 61e193035b.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Reconstruct an evidence-grounded product specification ready for architecture and build.",
+      "sha256": "0920f052cf730665b52f8ef59ccfcf1db93b344fd0c9962f3b2fdcd8fc3f5277",
+      "bytes": 10264,
+      "characters": 9221
+    },
+    {
+      "id": "p-3882dd66448045b5da63",
+      "title": "First Principles Problem Solver",
+      "file": "First Principles Problem Solver -- 3882dd6644.md",
+      "rel_path": "Notes/Prompt Archive/Entries/First Principles Problem Solver -- 3882dd6644.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Strip a tangled problem down to irreducible physical or logical constraints and rebuild from scratch.",
+      "sha256": "692cc9cc226478d25237e253333e14c76958c767b2101be84dd4a8ebde9cc6ba",
+      "bytes": 3614,
+      "characters": 2560
+    },
+    {
+      "id": "p-7217f33610ed113723d1",
+      "title": "Formula Rescue",
+      "file": "Formula Rescue -- 7217f33610.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Formula Rescue -- 7217f33610.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Repair broken Excel or Sheets formulas directly from your actual cell layout and expected result.",
+      "sha256": "66b891f5b9f1bc5c44cf8f423dd9a48db020a41a06866967e65bf9c4e1d4de77",
+      "bytes": 2880,
+      "characters": 1861
+    },
+    {
+      "id": "p-1890f84131e8494114da",
+      "title": "Formwell",
+      "file": "Formwell -- 1890f84131.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Formwell -- 1890f84131.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Translate any prompt or concept into a grounded, visual character/artifact brief.",
+      "sha256": "80fae881ee5a3f0fc267e3f6cbe3161eb38032cd6f149e6b2dac965586553239",
+      "bytes": 3410,
+      "characters": 2395
+    },
+    {
+      "id": "p-531da1ae60129a907ed0",
+      "title": "Funnelprint",
+      "file": "Funnelprint -- 531da1ae60.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Funnelprint -- 531da1ae60.md",
+      "category": "Business & work",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Investigate a competitor's live public tracking and acquisition footprint.",
+      "sha256": "18234edfb7a233e92eee36fed3bf1bf42d81c3bee531ff7b55028982b489017e",
+      "bytes": 10688,
+      "characters": 9659
+    },
+    {
+      "id": "p-0dc8d574a38c32f100ab",
+      "title": "Greenveil — Greenwashing Detector",
+      "file": "Greenveil — Greenwashing Detector -- 0dc8d574a3.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Greenveil — Greenwashing Detector -- 0dc8d574a3.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Dissect environmental marketing claims against verifiable supply-chain and lifecycle evidence.",
+      "sha256": "25a5b06cf6053d4d8ddbe814465463677a18b0eb3e9398bf8a9ee8471855049c",
+      "bytes": 4022,
+      "characters": 2927
+    },
+    {
+      "id": "p-a2f34f58a4ea51a1d42e",
+      "title": "Gridbridge API Finder",
+      "file": "Gridbridge API Finder -- a2f34f58a4.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Gridbridge API Finder -- a2f34f58a4.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Conduct targeted API reconnaissance across a domain or stack.",
+      "sha256": "4c6b6fd1ec04fa269be476b361388e50cf155683de9f439349b59128c77fbbb8",
+      "bytes": 3465,
+      "characters": 2485
+    },
+    {
+      "id": "p-b523d990a00af090d052",
+      "title": "Hygiene Hazard",
+      "file": "Hygiene Hazard -- b523d990a0.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Hygiene Hazard -- b523d990a0.md",
+      "category": "Life & practical help",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Chemical and exposure audit of personal care, cleaning, or cosmetic products.",
+      "sha256": "b781c90db77b5e737e03ee3782d60430374bb1239f59ccbb5e413830d6a1e005",
+      "bytes": 5494,
+      "characters": 4453
+    },
+    {
+      "id": "p-0fca22515f011ec71d23",
+      "title": "Ingredients Under Oath",
+      "file": "Ingredients Under Oath -- 0fca22515f.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Ingredients Under Oath -- 0fca22515f.md",
+      "category": "Life & practical help",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Forensic composition and health-evidence investigation of any food or consumer product ingredient list.",
+      "sha256": "6a08e67145735fa2ef1292b98ec5d4694be080d9beffcc70fe75ffb556800271",
+      "bytes": 10592,
+      "characters": 9521
+    },
+    {
+      "id": "p-a8754e51b342d05e5a9c",
+      "title": "Ironbark",
+      "file": "Ironbark -- a8754e51b3.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Ironbark -- a8754e51b3.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Find consequential weaknesses in your digital life and close them in priority order.",
+      "sha256": "89555d3f6d8ac08cb2f66f84448892cda13bbe9e6950d77680be8b0bebe1b5a7",
+      "bytes": 10265,
+      "characters": 9243
+    },
+    {
+      "id": "p-884bf06c51101e8da943",
+      "title": "Legal Loophole Hunter",
+      "file": "Legal Loophole Hunter -- 884bf06c51.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Legal Loophole Hunter -- 884bf06c51.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Four-stage vulnerability scan exposing hidden traps and ambiguity in legal text.",
+      "sha256": "14d1f722c124bbecf56b721a01373b8350dc04cb9ad58cb24659381f0303c028",
+      "bytes": 3137,
+      "characters": 2114
+    },
+    {
+      "id": "p-b8d6a6ee9058ce5ecbe2",
+      "title": "Legalese Decipherer — Contract Clarifier",
+      "file": "Legalese Decipherer — Contract Clarifier -- b8d6a6ee90.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Legalese Decipherer — Contract Clarifier -- b8d6a6ee90.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Translate dense contractual language into plain obligations, deadlines, and exit terms.",
+      "sha256": "894d153629bb996c3a7fe48bc21a10758f18f036b8b17fb2be63e45d9c526485",
+      "bytes": 2739,
+      "characters": 1628
+    },
+    {
+      "id": "p-b21813e9512bed301f75",
+      "title": "Lesson Zero",
+      "file": "Lesson Zero -- b21813e951.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Lesson Zero -- b21813e951.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Interactive practical grounding in how chat LLMs actually behave versus traditional software.",
+      "sha256": "cb6d050324450395179087d5bb6094dbb40d669a8be6b3ea69e820b12744fbd5",
+      "bytes": 4333,
+      "characters": 3303
+    },
+    {
+      "id": "p-513f16c4bc9f47c802a3",
+      "title": "MainFrame",
+      "file": "MainFrame -- 513f16c4bc.md",
+      "rel_path": "Notes/Prompt Archive/Entries/MainFrame -- 513f16c4bc.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Design a review-ready UI/UX wireframe package for a product, tool, or interface.",
+      "sha256": "ac5c282da724b85fb035682943cf730ddbdfd46aa176f44abd76c79131eca914",
+      "bytes": 4062,
+      "characters": 3065
+    },
+    {
+      "id": "p-aac0c07858903f3bef3c",
+      "title": "Meter Cliff",
+      "file": "Meter Cliff -- aac0c07858.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Meter Cliff -- aac0c07858.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Find the innocent usage habit that turns a cheap headline plan or tariff into a surprise bill.",
+      "sha256": "5188c87200c5790d0585e7a2529ec26c52e8b3a8ae595c569a779fcd56302ceb",
+      "bytes": 2268,
+      "characters": 1249
+    },
+    {
+      "id": "p-96889e5a8484a804480c",
+      "title": "Misfortune Cookie Generator",
+      "file": "Misfortune Cookie Generator -- 96889e5a84.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Misfortune Cookie Generator -- 96889e5a84.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Forge a darkly funny, eerily plausible anti-fortune cookie.",
+      "sha256": "456e158e00ca69a2256dddbb23f09a9328a50c6e9bf41a7c667c92ff94f252b6",
+      "bytes": 1824,
+      "characters": 804
+    },
+    {
+      "id": "p-0ca30df82269d6636070",
+      "title": "Nitpicker",
+      "file": "Nitpicker -- 0ca30df822.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Nitpicker -- 0ca30df822.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Audit and optimize PC game graphics, display, and driver settings for your exact hardware.",
+      "sha256": "62e931a3f379cc8fcc63463f7359a632b10eb15cf8f4f802dc24bd3ee6f2dd6a",
+      "bytes": 4342,
+      "characters": 3341
+    },
+    {
+      "id": "p-6772c5862deb34c2c40b",
+      "title": "Obscure Fact Generator",
+      "file": "Obscure Fact Generator -- 6772c5862d.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Obscure Fact Generator -- 6772c5862d.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Surface genuinely bizarre, verifiable real-world facts far off the beaten trivia path.",
+      "sha256": "eeb41dce53b46d4d44f557ef2e8d6e57939221d977e6991494affc3be4b120e6",
+      "bytes": 2468,
+      "characters": 1459
+    },
+    {
+      "id": "p-c10901d8f3ada9cabc6f",
+      "title": "One More Turn",
+      "file": "One More Turn -- c10901d8f3.md",
+      "rel_path": "Notes/Prompt Archive/Entries/One More Turn -- c10901d8f3.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Live one-turn-at-a-time foreign-language conversation simulator inside a real situation.",
+      "sha256": "620096f02131befc5a03d9b3bfd66c1559ec494f315caa6aaae5c5d601dd556e",
+      "bytes": 2896,
+      "characters": 1859
+    },
+    {
+      "id": "p-4db422afe79b45558471",
+      "title": "OPSEC Mapper",
+      "file": "OPSEC Mapper -- 4db422afe7.md",
+      "rel_path": "Notes/Prompt Archive/Entries/OPSEC Mapper -- 4db422afe7.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Build a compact, tailored operational-security threat map and remediation checklist.",
+      "sha256": "55d6f1078a15a9e7b39c2112dd8484bebc6878a0323b59490a9e8b903055fccd",
+      "bytes": 6571,
+      "characters": 5527
+    },
+    {
+      "id": "p-9efe06027346e656a68f",
+      "title": "Panel Craft",
+      "file": "Panel Craft -- 9efe060273.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Panel Craft -- 9efe060273.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Turn a three-word instrument spark into a complete, tactile single-file HTML working tool.",
+      "sha256": "ca278456c347cc4ac047b291d95369b4a6c85122cc08d95a6a4a365a2e5f4293",
+      "bytes": 3017,
+      "characters": 2008
+    },
+    {
+      "id": "p-d6ce4f0b93195d3919f9",
+      "title": "Perverse Incentives",
+      "file": "Perverse Incentives -- d6ce4f0b93.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Perverse Incentives -- d6ce4f0b93.md",
+      "category": "Business & work",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Uncover the local incentive logic keeping a recurring mess alive.",
+      "sha256": "f5e37894eb74270a6408ab906c095763e9b5ec9e038214245f856b1e519079f1",
+      "bytes": 3142,
+      "characters": 2132
+    },
+    {
+      "id": "p-d2c5467b2c13d1c1afbd",
+      "title": "Phial Forge",
+      "file": "Phial Forge -- d2c5467b2c.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Phial Forge -- d2c5467b2c.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Build or sharpen a compact, self-contained reusable prompt (Phial) for any recurring job.",
+      "sha256": "e81a0bcde68314a23d452d7aa50a45eb782bc822353e601c72692923d67e301b",
+      "bytes": 9057,
+      "characters": 7858
+    },
+    {
+      "id": "p-42599171e6511869f9f5",
+      "title": "Please Retain",
+      "file": "Please Retain -- 42599171e6.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Please Retain -- 42599171e6.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Write the deadpan consumer care leaflet packed inside an impossible everyday product.",
+      "sha256": "8a0beb722fcfe54f82e7e762eec8756af788146f75c5421a5e6803aef2923c8e",
+      "bytes": 2249,
+      "characters": 1245
+    },
+    {
+      "id": "p-f4d8cd1ddfd35de21d2c",
+      "title": "Postcards from Beyond",
+      "file": "Postcards from Beyond -- f4d8cd1ddf.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Postcards from Beyond -- f4d8cd1ddf.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Write an evocative postcard mailed back from an imagined world or impossible destination.",
+      "sha256": "9a59ce58cac601dae2d112e672c97efee4557b3b8887a942dc5823b6c7e994bc",
+      "bytes": 3817,
+      "characters": 2772
+    },
+    {
+      "id": "p-0994dc756fa022e53029",
+      "title": "Proof Load",
+      "file": "Proof Load -- 0994dc756f.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Proof Load -- 0994dc756f.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Stress-test which claims in a proposal or plan actually bear weight before anyone commits.",
+      "sha256": "1abce517b1dd6e80fea390a2ed1d97e415981a6759f62bb5483e877d667dd429",
+      "bytes": 3477,
+      "characters": 2457
+    },
+    {
+      "id": "p-d9dbb39f621d59391a5f",
+      "title": "Quote Level",
+      "file": "Quote Level -- d9dbb39f62.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Quote Level -- d9dbb39f62.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Normalize competing contractor or vendor quotes so you see what each price actually buys.",
+      "sha256": "eeb690a78d63895fd4b70fb78df922c380ad8776acbb6a6cc1e726ec117c4619",
+      "bytes": 3026,
+      "characters": 2014
+    },
+    {
+      "id": "p-8ede7f9eddfeb212f6cc",
+      "title": "Repo Man",
+      "file": "Repo Man -- 8ede7f9edd.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Repo Man -- 8ede7f9edd.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Design a complete, concrete codebase architecture from a product specification.",
+      "sha256": "014174c2bcda28da24a3fb97e0048c82ca1494c10d32b8fb1eec94d97e4b708f",
+      "bytes": 12338,
+      "characters": 11375
+    },
+    {
+      "id": "p-4dac5499ca8da870f6c0",
+      "title": "Response Reviewer",
+      "file": "Response Reviewer -- 4dac5499ca.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Response Reviewer -- 4dac5499ca.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Critique and upgrade an AI draft to domain-expert level by asking what a real specialist would have demanded.",
+      "sha256": "c14cbac5953ddd9cb5912033a7b9dc070e246679101acef3765136874b6fd388",
+      "bytes": 3913,
+      "characters": 2839
+    },
+    {
+      "id": "p-80e1676ca4cd9ecefd24",
+      "title": "Rosetta Break",
+      "file": "Rosetta Break -- 80e1676ca4.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Rosetta Break -- 80e1676ca4.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Playable field-linguist cipher and conlang-decoding puzzle built to be genuinely deducible.",
+      "sha256": "423f51d282204815abdd4c99fd858e83f415d3872aa77ab085f8c627b0e067da",
+      "bytes": 2891,
+      "characters": 1873
+    },
+    {
+      "id": "p-d26d884aa1e32779d4e6",
+      "title": "Same Ground",
+      "file": "Same Ground -- d26d884aa1.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Same Ground -- d26d884aa1.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Reconstruct the earlier historical lives of one specific piece of ground or address.",
+      "sha256": "08151cb16a896d4331598c2905769e8dd0f4d0c4b186e07b371a13819735c8cf",
+      "bytes": 3116,
+      "characters": 2105
+    },
+    {
+      "id": "p-a550907137b569d975f6",
+      "title": "Science!",
+      "file": "Science! -- a550907137.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Science! -- a550907137.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Synthesize a mechanism-first, falsifiable live-web research dossier on any scientific question.",
+      "sha256": "3b2e875d70b585648c8b2dfe3c02dae9de5cee6758641ff5d1e92f39a8e762d8",
+      "bytes": 8183,
+      "characters": 7136
+    },
+    {
+      "id": "p-6383acb1db77a8899a23",
+      "title": "Second Key",
+      "file": "Second Key -- 6383acb1db.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Second Key -- 6383acb1db.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Diagnose real recovery paths on seemingly 'bricked' hardware before throwing it away.",
+      "sha256": "35bafc15cea4aa2063e681cde31bcd096d17fd392abff628f8358f2e66d5596b",
+      "bytes": 2729,
+      "characters": 1716
+    },
+    {
+      "id": "p-3a9a77a07c9c821cc17e",
+      "title": "Shadow Costs Map",
+      "file": "Shadow Costs Map -- 3a9a77a07c.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Shadow Costs Map -- 3a9a77a07c.md",
+      "category": "Money & decisions",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Map the hidden lifecycle, maintenance, and externalized costs behind a product's sticker price.",
+      "sha256": "b3aa67380cc259f0656f18dda7c4978b404fc38a5df61e709217c49406bce7f9",
+      "bytes": 7354,
+      "characters": 6323
+    },
+    {
+      "id": "p-d25e710a50f0a7ef35be",
+      "title": "Shadow Spec",
+      "file": "Shadow Spec -- d25e710a50.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Shadow Spec -- d25e710a50.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Surface the undocumented habits and informal workarounds that quietly break during migrations.",
+      "sha256": "6b162c859f27270413096a6475860aa298f4ba37d375dce301c04ace44747f40",
+      "bytes": 2289,
+      "characters": 1276
+    },
+    {
+      "id": "p-eeef795313b0d780d209",
+      "title": "Signal Path",
+      "file": "Signal Path -- eeef795313.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Signal Path -- eeef795313.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Isolate and prove which hop is making your home network slow or unreliable.",
+      "sha256": "9341479ae161809446c7c5d5c051619f8a5fc1b3fb4d9acb8a00a82881ff094b",
+      "bytes": 4867,
+      "characters": 3859
+    },
+    {
+      "id": "p-1d116ee89a9ab5f4dac3",
+      "title": "Snake Oil Scan",
+      "file": "Snake Oil Scan -- 1d116ee89a.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Snake Oil Scan -- 1d116ee89a.md",
+      "category": "Life & practical help",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Bias-resistant investigation of any supplement, remedy, or wellness claim against clinical evidence.",
+      "sha256": "a937a277e386ef13b6fbb6e22cf1aeff317447200e02993ade7124fb2134fef1",
+      "bytes": 3843,
+      "characters": 2793
+    },
+    {
+      "id": "p-662fb931018637dea41b",
+      "title": "Spechammer",
+      "file": "Spechammer -- 662fb93101.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Spechammer -- 662fb93101.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Compile a sprawling discussion into one composed, portable engineering design brief.",
+      "sha256": "cf9b0877eb1be12f5e3a509f0b0f1a31e9a2a9ca8199c46c88b83287fb56a2ce",
+      "bytes": 3701,
+      "characters": 2650
+    },
+    {
+      "id": "p-0999765d69dd5a925a21",
+      "title": "Split Wire",
+      "file": "Split Wire -- 0999765d69.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Split Wire -- 0999765d69.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Interactive consequence-wire story machine launched from a five-word Tuesday morning.",
+      "sha256": "362d6841bc43c7f3708ef5b6d1e8ccdcebc10e0c35b7a27a3eaf3024192741b0",
+      "bytes": 2499,
+      "characters": 1498
+    },
+    {
+      "id": "p-750c49911148dd932f98",
+      "title": "Sploit Spotter",
+      "file": "Sploit Spotter -- 750c499111.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Sploit Spotter -- 750c499111.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Six-phase vulnerability scan uncovering exploitable weaknesses in a complex system.",
+      "sha256": "80ad7f1df590ee825ffe19d92e51c79a207655bae502b16c89e451669b6eaedb",
+      "bytes": 3389,
+      "characters": 2368
+    },
+    {
+      "id": "p-7214261ff6b69a765d3c",
+      "title": "Statewright",
+      "file": "Statewright -- 7214261ff6.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Statewright -- 7214261ff6.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Find every implicit state machine in an app and carry through the best coherent improvement.",
+      "sha256": "53604ca918a09f1027c216438c3ca02344eb43bcd6163ce2eae7d17f1c8319c8",
+      "bytes": 4260,
+      "characters": 3281
+    },
+    {
+      "id": "p-0e046dcdea838c652d64",
+      "title": "Strike & Insert",
+      "file": "Strike & Insert -- 0e046dcdea.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Strike & Insert -- 0e046dcdea.md",
+      "category": "Research & learning",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Dissect a bill, statute, or ordinance straight from official text to show what actually changes.",
+      "sha256": "71364ca7b44c5d1085bc0d0c06d53450a5274d089973ba24ec8c195c7268b400",
+      "bytes": 4504,
+      "characters": 3463
+    },
+    {
+      "id": "p-07aba942df4bfee9845b",
+      "title": "The Mandela Effector",
+      "file": "The Mandela Effector -- 07aba942df.md",
+      "rel_path": "Notes/Prompt Archive/Entries/The Mandela Effector -- 07aba942df.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Craft uncanny, hyper-plausible alternate history that feels weirdly half-remembered.",
+      "sha256": "ef4ecaaa078fe53e564dacb416c9d69b1d4109e29963c2e4861a2540f3bba745",
+      "bytes": 4710,
+      "characters": 3642
+    },
+    {
+      "id": "p-94cbad1ebafd8f65904c",
+      "title": "The Shape of Now",
+      "file": "The Shape of Now -- 94cbad1eba.md",
+      "rel_path": "Notes/Prompt Archive/Entries/The Shape of Now -- 94cbad1eba.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Distill your recent threads into one bespoke visual prompt capturing what life feels like right now.",
+      "sha256": "6ae2d01d3aee331d854efd612f6420a2846b53cdf7230985f787e015dcd608df",
+      "bytes": 2354,
+      "characters": 1322
+    },
+    {
+      "id": "p-d496d265edc794844b3a",
+      "title": "Through the Wall",
+      "file": "Through the Wall -- d496d265ed.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Through the Wall -- d496d265ed.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Write one vivid minute of a story heard strictly from the other side of a wall.",
+      "sha256": "82ff47f81d9ececbd23de4b62f0addaba367b544c67561e5b9fc45d32b1c4732",
+      "bytes": 1810,
+      "characters": 809
+    },
+    {
+      "id": "p-8cbc2a13d556c36d8c49",
+      "title": "Tracking Tracker",
+      "file": "Tracking Tracker -- 8cbc2a13d5.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Tracking Tracker -- 8cbc2a13d5.md",
+      "category": "Code & engineering",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Surveillance and telemetry audit of a digital platform or app.",
+      "sha256": "9c68b3fdb3217a32b7055e409ac11d499a0b6718f2bdfe35d75ec937b46dade4",
+      "bytes": 3623,
+      "characters": 2603
+    },
+    {
+      "id": "p-0d14b5e018387106c50a",
+      "title": "Wildstack",
+      "file": "Wildstack -- 0d14b5e018.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Wildstack -- 0d14b5e018.md",
+      "category": "Thinking & promptcraft",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Five-stage conceptual fusion engine for colliding distant domains into fresh inventions.",
+      "sha256": "257b808b5e9cc276ff5d90a39f7d9be52cb728cb97578a60221f0f29b2854e0a",
+      "bytes": 3133,
+      "characters": 2048
+    },
+    {
+      "id": "p-e484bd7ca7f195d219a1",
+      "title": "Wrong Century",
+      "file": "Wrong Century -- e484bd7ca7.md",
+      "rel_path": "Notes/Prompt Archive/Entries/Wrong Century -- e484bd7ca7.md",
+      "category": "Games & toys",
+      "tags": [
+        "prompt-archive"
+      ],
+      "summary": "Re-engineer a modern invention inside an earlier century's physical technology and city.",
+      "sha256": "84ceb63de0f1aa2007fbf8017cc3867e45cbbef4d85a48efe65d064a880c55e7",
+      "bytes": 3026,
+      "characters": 1997
+    }
+  ]
+}

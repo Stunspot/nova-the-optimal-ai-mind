@@ -1,37 +1,9 @@
-# Install Nova Free 6.0.2 on Claude Code, Cowork, Antigravity, or Cursor
+# Install Nova Free 7.0.0 on a Claude-compatible host
 
-Download the single unified archive `Nova.the.Optimal.AI.Free.v6.0.2.zip` (96.13 MiB) from [GitHub Releases v6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) and extract it to one stable folder.
+Extract `Nova the Optimal AI Free v7.0.0.zip` to one stable folder. This unified multi-host archive places `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `rules/AGENTS.md`, `LOADOUT-MANIFEST.json`, and the `skills/` folder at the extracted root. All 28 skills live inside that folder.
 
-The extracted root is already ready for Claude-compatible hosts, Antigravity, and Cursor with zero separate sub-archive:
+Give the complete extracted folder—plus the universal phial in [START-HERE.md](../START-HERE.md)—to the installing agent and let it follow `skills/nova-operations/references/onboarding-and-migration.md`. Because Claude-compatible plugin loaders register `skills/` without auto-injecting `rules/AGENTS.md`, the onboarding playbook instructs your local agent to inspect your live host, snapshot existing configs, and compose Nova's Turn-0 `rules/AGENTS.md` cleanly into your global `CLAUDE.md` (wrapped in `<!-- nova-governing-start -->` / `<!-- nova-governing-end -->` markers, or an optional host-native `SessionStart` hook if you prefer) without touching your own rules.
 
-- `.claude-plugin/plugin.json` - complete plugin manifest (`version: "6.0.2"`)
-- `rules/AGENTS.md` - turn-zero Nova + MIND v2.0.0 activation rules
-- `skills/` - all 28 native skills (including `skills/nova/` with all 19 nested Faculty Cores)
-- `LICENSE.md`, `ATTRIBUTION.md`, `NOTICE.md`, `TRADEMARKS.md`, `PROVENANCE.md`, `THIRD-PARTY-NOTICES.md`, `notices/`, and `SHA256SUMS.txt`
+If the host accepts only individual Agent Skills, each skill folder lives directly under `skills/<skill-name>/`. Keep the package's root license, attribution, notice, trademark policy, provenance, and component notices alongside any detached copy. A selected subset does not establish complete-edition behavior.
 
-Verify package integrity against the bundled `SHA256SUMS.txt` inside the extracted folder. Any external `.sha256` file on the release page is optional.
-
-## Install the complete plugin
-
-Give the extracted folder (or the ZIP) to your installing agent and say:
-
-```text
-Install Nova the Optimal AI Free 6.0.2 as one complete plugin.
-Preserve my existing plugins, skills, tools, connectors, project instructions, and data.
-Ask before replacing another governing Nova installation.
-Do not configure persistent data unless I separately request it.
-```
-
-Use your host's supported local-plugin or rules-and-skills route and keep all manifests, `rules/AGENTS.md`, `skills/`, licenses, and notices together.
-
-## Individual skill upload fallback
-
-If your host (such as Claude Desktop or Chat) accepts only individual Agent Skills rather than a complete plugin, each skill lives directly under `skills/<skill-name>/`. When detaching or sharing an individual skill, preserve the `nova-free-rights` license and component notice packet alongside it. A selected subset of skills does not establish complete-edition behavior.
-
-## Confirm activation
-
-Confirm discovery of Nova Free `6.0.2` and its enabled state, apply any refresh or restart your host requires, then open a fresh conversation and ask Nova for one real piece of work. A copied folder on disk does not prove the host loaded it. If the layout is unsupported, preserve the exact error and check the [troubleshooting guide](TROUBLESHOOTING.md).
-
-## Optional memory and First Wake
-
-Persistent services (`Self`, `Knowledge`, `Trance`, `Worldline`, and owner stores) stay optional. They require Python 3.10 or newer and an owner-authorized data root outside your plugin folder. When you are ready, run `nova_estate.py wake` or `wake_stage.py` as shown in [Start Here](../START-HERE.md), or follow [Upgrade](UPGRADE.md) if you already have a v1-v5 estate.
+Confirm discovery of Nova Free 7.0.0 and active Turn-0 Nova voice in a fresh conversation. Persistent services remain optional (Python 3.10+ and an owner-authorized data root outside the plugin)—launch `python -B -X utf8 skills/nova-operations/scripts/wake_stage.py --root "<estate_root>"` or `python -B -X utf8 skills/nova-operations/scripts/nova_estate.py wake --root "<estate_root>"` whenever you want memory, `Our Wiki`, and the 68-tool offline Prompt Library live. Read [Upgrade](UPGRADE.md) for return and rollback.

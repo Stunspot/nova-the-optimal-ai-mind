@@ -1,49 +1,45 @@
 # Troubleshooting
 
-Preserve the exact symptom before changing anything: product version (`6.0.2`), package hash, host and operating system, installation route, command or request, complete sanitized error, and whether the failure concerns package presence, discovery, enabled state, restart state, invocation, optional estate or First-Wake setup, tool availability, or behavior.
+Preserve the exact symptom before changing anything: product version, package hash, host and operating system, installation route, command or request, complete sanitized error, and whether the failure concerns package presence, discovery, enabled state, restart state, invocation, optional estate configuration, tool availability, or behavior.
 
 ## Plugin not found
 
-Confirm your Codex local marketplace path points directly to the extracted `Nova.the.Optimal.AI.Free.v6.0.2.zip` root folder (the folder containing `.agents/plugins/marketplace.json`, `.codex-plugin/plugin.json`, and `skills/`). Inspect `codex plugin marketplace list --json` and `codex plugin list --json`. Do not delete other marketplaces as a shortcut. Open a new task after catalog changes.
+Confirm the local marketplace path points to the extracted root containing `.agents/plugins/marketplace.json`. Inspect codex plugin marketplace list and codex plugin list as JSON. Do not delete other marketplaces as a shortcut. Open a new task after catalog changes.
 
-## Nova responds but a specialist is absent or outdated
+## Nova responds but a specialist is absent
 
-Inspect the installed plugin's `skills/` directory and compare it with `LOADOUT-MANIFEST.json`. If you previously installed standalone skill folders in a higher-priority workspace or global skill directory, those older copies can shadow v6.0.2's sharpened skills; retire superseded duplicates after taking a backup. A named folder on disk is not proof that the host discovered or invoked it.
+Inspect the installed plugin's skills directory and compare it with LOADOUT-MANIFEST.json. A named skill is not proof that the host discovered or invoked it. Preserve the missing handle and one minimal activation request.
 
-## Persistent services or First Wake unavailable
+## Persistent services unavailable
 
-Ordinary Nova work continues without persistent services. For stateful services (`Self`, `Knowledge`, `Trance`, `Worldline`, and owner stores), confirm Python 3.10 or newer is available, then invoke:
+Ordinary Nova work should continue. For stateful services, confirm Python 3.10 or newer is already available, then invoke:
 
-```text
-$nova-operations Show status for my existing Free Nova estate. Read only; do not initialize, repair, or move anything.
-```
+    $nova-operations Show status for my existing Free Nova estate. Read only; do not initialize, repair, or move anything.
 
-Do not silently install Python, initialize a second estate, or move a selector to make a read request pass.
+Do not silently install Python, initialize a new estate, or move a selector to make a read request pass.
 
-A missing estate is not corruption. To initialize one (or upgrade an existing v1-v5 estate additively with an automatic pre-upgrade metadata snapshot), run First Wake from the extracted package root:
+A missing estate is not corruption. To create one, name an absolute customer-controlled root and invoke:
 
-```text
-python -B -X utf8 skills/nova-operations/scripts/nova_estate.py wake --root "<absolute customer-controlled path>"
-```
+    $nova-operations Plan Free Nova estate initialization at <absolute path>. Show every proposed selector and write. Do not execute until I approve.
 
-Or open the interactive browser **First-Wake & Stretch** stage with `wake_stage.py --root "<absolute path>"`. Preserve exact status or doctor output before requesting repair.
+A registry error, unsupported mutation filesystem, and missing service entrypoint are different failures. Preserve the exact status or doctor output before requesting repair.
 
 ## Upgrade collision
 
-If another Nova or MIND is installed, stop before replacement. Record its selector, version, and data locations, back it up, and follow the [upgrade guide](UPGRADE.md) (or use the `Upgrade Nova & Attenda to v6.0.2` phial in [README.md](../README.md)). Never infer that uninstalling a plugin deletes its estate, database, hook configuration, model, or user records.
+If another Nova or MIND is installed, stop before replacement. Record its selector, version, and any data locations. Follow the [upgrade guide](UPGRADE.md). Never infer that uninstalling a plugin deletes its database, hook configuration, model, or user records.
 
-## Package verification mismatch
+## Verification mismatch
 
-Verify your extracted `Nova.the.Optimal.AI.Free.v6.0.2.zip` against the bundled `SHA256SUMS.txt` inside the archive. Any external `.sha256` file on the release page is optional and never blocks installation. If a downloaded archive fails checksum verification against the published SHA-256 (`427ec2d716feb86bc154e5309c12b728238bf39a29358e954219c50b4a5782c7`), redownload from [GitHub Releases v6.0.2](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) rather than editing a ZIP in place.
+Check the original download and the extracted files separately using [Verification](VERIFICATION.md). Keep the failing archive and diagnostic. Do not edit the ZIP or install over an older working copy to hide the mismatch.
 
 ## Scope or root conflict
 
 Keep the exact diagnostic. User and agent scope selectors are exact: `Nova` and `nova` can name different scopes. A `scope_denied` result does not establish an empty or lost store. Use the identity recorded by the owner.
 
-For `nova_root_mismatch`, inspect the estate locator, registry, and caller launch context read-only. Use the registry-backed Nova Operations route; a direct caller must be launched with the selected registry's values. Correct only the authorized caller context without globally changing environment settings or initializing another estate. A timeline occurrence and represented project state are different: a project-resumption view may accurately report `project_scope_unrepresented` while returning retained events.
+For `nova_root_mismatch`, inspect the estate locator, registry and caller launch context read-only. Use the registry-backed Nova Operations route; a direct caller must be launched with the selected registry's values. Correct only the authorized caller context, without globally changing environment settings or initializing another estate. A timeline occurrence and represented project state are different: a project-resumption view may accurately report `project_scope_unrepresented` while returning retained events. Do not turn an event into a completion or project-state claim.
 
 ## An app opens empty or cannot save
 
-Check the app title and displayed work folder. An empty view after an upgrade usually means a different folder was selected. Use its **Work folder** chooser when supplied, or the documented `--data-home` launch option, while keeping your original folder intact. Confirm the selected folder is writable before relying on a save, then reload and check that the work returns.
+Check the app title and displayed work folder. An empty view can mean a different location was selected. Use its **Work folder** chooser when supplied, or the documented `--data-home` launch option. Keep the original folder intact. Confirm the selected folder is writable before relying on a save, then reload and check that the work returns.
 
-If another window changed the saved state, preserve your working copy with backup or export before reloading and reconciling. If a document has no extractable text, keep its original and add a reading note or use an appropriate OCR tool; a scan is not an empty source. The [workspace guide](VISUAL-WORKSPACES.md) covers each companion's supported flow.
+If another window changed the saved state, preserve your working copy with backup/export before reloading and reconciling. If a document has no extractable text, keep its original and add a reading note or use an appropriate OCR tool; a scan is not an empty source. Ordinary file support differs by task. The [workspace guide](VISUAL-WORKSPACES.md) links each app's supported flow.

@@ -1,0 +1,7 @@
+/* A readable notebook using Obsidian's built-in theme. */
+body { --file-line-width: 780px; --line-height-normal: 1.65; }
+.markdown-rendered h1 { letter-spacing: -0.025em; }
+.markdown-rendered h2 { margin-top: 1.7em; }
+.wiki-home h1 { font-size: 2.6em; margin-bottom: 0.25em; }
+.wiki-home h3 { color: var(--text-muted); font-size: 1.1em; font-weight: 400; margin-top: 0; }
+.wiki-home .markdown-preview-sizer { padding-top: 1.6em; }

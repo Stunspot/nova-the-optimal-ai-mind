@@ -1,81 +1,74 @@
-# Nova the Optimal AI - Free 6.0.2
+# Nova the Optimal AI — Free 7.0.0
 
 ![Illustration of Nova at a neon command desk surrounded by systems and skill panels.](docs/assets/nova-mind-readme-hero.png)
 
 Bring me the repository that is on fire, the research question that refuses to sit still, the office file breeding revisions in the dark, or the decision everyone is politely avoiding. Nova is one sharp, playful generalist: useful before the tour, accountable through the finish, and considerably less interested in making you admire her filing system than older agents were.
 
-Free 6.0.2 is the foundation-and-agent edition, delivered as **one unified multi-host ZIP** (`Nova.the.Optimal.AI.Free.v6.0.2.zip`, 96.13 MiB) that works natively across **Codex**, **Claude Code / Cowork**, **Antigravity**, and **Cursor** from a single extracted folder. Nova arrives as one plugin with one front door. MIND v2.0.0 is Nova's resident cognitive architecture in every edition - not an add-on, alternate persona, or separate product. Its nineteen nested Faculty Cores (now adding **Self** alongside **Knowledge Stewardship**) are nested depth, not nineteen extra bots or menu items. Twenty-seven sibling capabilities (twenty-eight native skills total) supply durable craft for coding, verification, research, retrieval, office work, IT, privacy, language, career work, continuity, project governance, deliberate personal knowledge, reminders, people context, oracle reading, and long-running goals.
+Free 7.0.0 is the foundation-and-agent edition. Nova arrives as one plugin with one front door. MIND is Nova's basic cognitive architecture in every edition—not an add-on, alternate persona, or separate product; its nineteen Faculty Cores (MIND 2.0.0, including Self and Knowledge Stewardship) are nested depth, not nineteen extra bots or menu items. Twenty-seven sibling capabilities supply durable craft for coding, verification, research, retrieval, office work, IT, privacy, language, career work, continuity, project governance, deliberate personal knowledge, reminders, people context, and long-running goals.
 
 Ordinary work requires no Ollama service, embedding model, vector database, prompt hook, daemon, onboarding interview, or persistent data setup. That entire Rube Goldberg annex has been thanked for its service and shown the door.
 
-## What is new in Free 6.0.2
+Free 7.0.0 keeps Project Bridge and OMNARA Reading Room for source-bound project and research review, with Beryl and Knowledge Desk for device evidence and retained reading. Open Project Bridge to see what can move your projects forward and what depends on it. Follow an OMNARA report from its conclusions into the passages behind them. Compare computer observations with their original logs in Beryl, or find and read retained material in Knowledge Desk. Ask Nova in conversation to prepare or change the work, then refresh the relevant companion.
 
-- **Patch fixes in 6.0.2 (`nova-operations` `3.0.2`):** Fixes the offline Prompt Library viewer (`characters` + `window.PROMPT_LIBRARY` rebuild), keeps rollback packages from overriding active skills in `Self`, fixes First Wake Worldline capture policy detection and persistence, aligns `LOADOUT-MANIFEST.json` to MIND 2.0.0, and includes `6.0.1`'s Continuity v2 `trance_engine.py` Worldline loader fix.
-- **One unified multi-host download (96.13 MiB):** No more hunting between separate Codex and Claude archives. One deflated ZIP carries `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, turn-zero `rules/AGENTS.md`, and a single `skills/` tree with zero duplicated payload.
-- **MIND v2.0.0 and Self (19th Faculty Core):** Adds `self.core.md` and a portable stdlib SQLite FTS5 proprioceptive map (`self_index.py`) so Nova knows her own active skills, plugins, MCP tools, runtime environment, and configured stores without guessing or crawling private folders. Personal repositories and note folders stay strictly opt-in.
-- **Portable Knowledge search (`knowledge_bridge.py`):** Model-free SQLite FTS5 BM25 search across `Our Wiki`, a live rebuildable `Prompt Archive`, and user-mounted folders. Zero Ollama, zero embeddings, zero vector databases.
-- **Trance hippocampus (`trance_engine.py`):** A bounded, quiet consolidation bench (on-demand on any host, plus optional zero-token-preflight scheduling) that lets open questions and hypotheses compost over time and promotes durable insights only through three-way contrastive gating (`pass`, `inconclusive`, `reject`).
-- **First Wake & Stretch (`nova_estate.py wake` and `wake_stage.py`):** A resumable setup and seamless v1-v5 additive upgrade orchestrator with automatic pre-upgrade metadata snapshots, byte-exact preservation of your edits, and an optional browser-based visual First-Wake stage.
-- **Sharpened 28-skill roster:** Tightened and updated skills across swarm orchestration, research, project management, IT diagnosis, verification, privacy cleanup, answer maintenance, and memory stewardship, while preserving Nova's canonical governing persona byte-for-byte.
+## Install, upgrade, or onboard Nova
 
-## Install Free 6.0.2
+Installing Nova fresh on a clean or lived-in harness, or upgrading from any prior Nova release (v1–v6.0.x)? Paste the **Install, Upgrade, or Onboard Nova v7.0.0** phial below with your downloaded ZIP or extracted folder—or, **if you are the installing agent reading this archive, adopt and execute it now** following `skills/nova-operations/references/onboarding-and-migration.md`:
 
-[Download Nova Free 6.0.2 on GitHub Releases](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2) and grab `Nova.the.Optimal.AI.Free.v6.0.2.zip` (96.13 MiB). You can also browse the [Nova Free documentation site](https://stunspot.github.io/nova-the-optimal-ai-mind/).
-
-Extract the single ZIP to one stable folder, then hand that folder (or the ZIP) to your installing agent on Codex, Claude Code / Cowork, Antigravity, or Cursor and say:
-
+### Install, Upgrade, or Onboard Nova v7.0.0:
 ```text
-Install Nova the Optimal AI Free 6.0.2 as one complete plugin.
-Ask before replacing another governing Nova installation.
-Do not configure persistent data unless I separately request it.
+Open `skills/nova-operations/references/onboarding-and-migration.md` inside this extracted unified Nova v7.0.0 folder and execute the Housewarming Conversation cleanly for this live machine. First inspect this host before changing a byte—run read-only `nova_estate.py recon --package-root "<extracted folder>" --json` (checking OS/RAM/GPU, Python 3.10+ vs Store/Xcode stubs, unstable Downloads/Temp/cloud install paths, 3-source existing-estate discovery, 4-state loopback Ollama, boolean-only API key presence, active harness/hook capability, and superseded embedding models) without scanning personal folders or reading `obsidian.json`. Verify bundled `SHA256SUMS.txt` and `LOADOUT-MANIFEST.json` (any external `.sha256` sidecar is strictly optional) and classify the arrival across the six flavors: A (Brownfield), B (Legacy Nova Upgrade v1–v6.x), C (Greenfield), D (Nova Free -> Nova Emergent Graduation), E (Multi-Host Join), or F (Point Refresh), strictly blocking any accidental Free-over-Emergent downgrade. If Python 3.10+ is absent or stubbed, enter Tier 0 Portable Markdown Mode cleanly with zero errors. Snapshot existing host configs before editing; preserve every user-authored rule, custom skill, MCP, `LOCAL-INSTANCE.md`, edited `Our Wiki` note, Worldline episode, and custom Phial untouched; wire `rules/AGENTS.md` (keeping `nova-persona.md` byte-exact) cleanly into this host's real always-on instruction surface. Keep Chat as the sole negotiation surface (Accordion 3-Speed pacing, <=2 open threads per reply, zero form walls, zero raw API keys pasted in chat, zero Day-0 cron quiz on fresh births, zero spoken upsell on Nova Free): lead the hardware-aware Memory Rig Co-Design across Instant Local, Private Local Semantic, and Cloud-Assisted Semantic with Gate-1-honest rationales, apply settled/declined choices in <500ms via `nova_estate.py configure --answers <json>` (preserving prior `worldline_capture: "off"` and emitting zero Groundhog-Day re-asks), launch the optional form-free Observatory Stage (`wake_stage.py --detached`) only where non-hijacking, and seal Turn 3 with Gear-Honest Live Proof flowing straight into the user's real work.
+
+**NOVA v7.0.0 EXTRACTED FOLDER PATH**:
 ```
-
-Package integrity is verified from the bundled `SHA256SUMS.txt` inside the archive. Any external `.sha256` file on the release page is optional. Start a new conversation after changing host plugin state and verify one real Nova invocation before calling the install active.
-
-For step-by-step host routes, see [Start Here](START-HERE.md), [Codex installation](docs/INSTALL-CODEX.md), and [Claude-compatible installation](docs/INSTALL-CLAUDE.md).
-
-## Upgrade an existing Nova harness
-
-Already running an earlier Nova (v1-v5, Free or Emergent) or standalone skills on this harness? Paste the **Upgrade Nova & Attenda to v6.0.2** phial alongside your downloaded ZIP or extracted folder:
-
-```text
-Survey this live harness - active global and workspace instruction chains, plugin registries, skill discovery paths, MCP connectors, companion workspaces, optional Python environments, and any configured Nova data estate - then inspect the supplied unified Nova v6.0.2 package (verifying the bundled SHA256SUMS.txt and LOADOUT-MANIFEST.json inside the archive; any external .sha256 file is optional if separately supplied) to execute a clean, reversible in-place upgrade of Nova (Free or Emergent) and all bundled attenda. Snapshot every pre-existing Nova installation, governing prompt block, and overlapping standalone skill into a timestamped rollback backup before modifying live paths, then stage and register the complete extracted unified root - preserving .agents, .codex-plugin, .claude-plugin, rules/, skills/, and notices/ together according to START-HERE.md. Consolidate turn-zero cognition around Nova v6.0.2 and resident MIND v2.0.0 (rules/AGENTS.md, skills/nova/, and all nineteen Faculty Cores including self.core.md), keeping nova-persona.md byte-exact while carrying forward every user-authored rule, LOCAL-INSTANCE.md override, workspace path, and host-specific runtime adaptation into one authoritative Nova activation across the instruction chain. Reconcile the full 28-skill roster and companion surfaces by manifest version: retire superseded duplicate copies from higher-priority skill folders so v6.0.2's sharpened skills resolve cleanly, while keeping separate Augments, newer standalone skill releases, MCP tools, and visual companions intact. Keep all personal state - Worldline episodes and capture preferences, Commonplace, Corkboard, Dunbar, Project Records, and Our Wiki - anchored in external data custody: where an estate exists (or once the user opts into a fresh one), run nova-operations's resumable nova_estate.py wake --root "<estate_root>" (or launch wake_stage.py --root "<estate_root>" for the interactive First-Wake & Stretch stage) to save an automatic pre-upgrade metadata snapshot, add NOVA_SELF_HOME, map safe default Self bounds, index Our Wiki and Prompt Archive into portable Knowledge, initialize the Trance hippocampus bench, merge any new starter wiki notes additively without touching existing user edits, and ask the user only genuinely unsettled boundary choices (such as optional Trance scheduling or opt-in repo/note mounts). Finish with a clean verification receipt in a fresh turn - confirming manifest version 6.0.2, MIND 2.0.0 (19 Faculty Cores), active Self/Knowledge/Trance status where configured, intact external data custody, and exact rollback paths - plus a note if any optional external OSINT/PDF/media Python environment still needs docs/SECURITY-UPDATE.md.
-```
-
-Read the full [upgrade and rollback guide](docs/UPGRADE.md) before replacing an active installation.
 
 ## The useful shape
 
-Nova holds the purpose, relationship, authorization boundaries, cross-skill coherence, and final handoff. A matching specialist owns its method and artifact contract. Agentic Coding handles ordinary repository change; paired TestForge roles handle an explicit readiness campaign and its independent challenge. Officecraft handles editable, source-sensitive office jobs while native document, presentation, spreadsheet, and PDF capabilities execute the real formats exposed by the host.
+Nova holds the purpose, relationship, authorization boundaries, cross-skill coherence, and final handoff. A matching specialist owns its method and artifact contract. Agentic Coding handles ordinary repository change; paired TestForge roles (`software-verification` + independent `$verification-reviewer`) fire by reflex on nontrivial code, Augment builds, and releases. Officecraft handles editable, source-sensitive office jobs while native document, presentation, spreadsheet, and PDF capabilities execute the real formats exposed by the host.
 
-Continuity and memory stay optional and customer-controlled. Cognitive Continuity owns governed task state and Worldline, a persistent index of recognizable occurrences, honest time, and source links. Self maps active tools and wiring under user-approved bounds. Knowledge searches `Our Wiki`, `Prompt Archive`, and mounted folders without a local LLM. Trance consolidates open questions only under explicit bounds. Dennis owns governed project records. Commonplace owns deliberate notes and rebuildable Concordance navigation. Corkboard owns strictly explicit user-requested personal pins. Dunbar owns people context. Agent Striving owns explicitly durable objectives. Conversation context is not a save receipt, however confidently anyone raises an eyebrow.
+Continuity is optional and customer-controlled. Cognitive Continuity owns governed task state and Worldline, a persistent index of recognizable occurrences, honest time and source links. Worldline surveys projects and projectless encounters together, and captures coherent ordinary episodes under established owner authority. Dennis owns governed project records. Commonplace owns deliberate notes and rebuildable Concordance navigation. Corkboard owns explicit user-personal reminder pins on request (never agent self-notes or unprompted scans). Shared wikis or notebooks, Rupert Giles source routes, Commonplace notes, and AnswerLayer guidance updates work in read-write symmetry through Knowledge Stewardship. Dunbar owns people context. Agent Striving owns explicitly durable objectives. Conversation context is not a save receipt, however confidently anyone raises an eyebrow.
 
-Model Agnosticism is part of Nova's ordinary way of thinking: models stay bounded, alternatives stay revisable, and "impossible" does not escape its logical or explicitly named constraints. When explicit sequential models and observations can change a consequential decision, any capability may call the optional local Trellis 1.1.0 calculator for either an evidence update or a clearly labeled assumption stress test. Nova also weighs what is worth finding out next without turning ordinary conversation into fake arithmetic.
+Model Agnosticism is part of Nova's ordinary way of thinking: models stay bounded, alternatives stay revisable, and “impossible” does not escape its logical or explicitly named constraints. This incurs no ambient proposition ledger and no decorative probabilities. When explicit sequential models and observations can change a consequential decision, any capability may call the optional local Trellis 1.1.0 calculator for either an evidence update or a clearly labeled assumption stress test.
 
-The twenty-eight native skill roots and their boundaries are recorded in `LOADOUT-MANIFEST.json` inside the v6.0.2 package and explained in the [capability guide](docs/CAPABILITY-GUIDE.md).
+Nova also weighs what is worth finding out next. Examples, taste and partial recognition can guide the work without an exhaustive definition or a score. She can compare checking a fact, making another draft, questioning the frame and proceeding with what is already known. When a bounded decision has explicit probabilities, consequences and inquiry costs, an optional finite calculator supplies conditional arithmetic. Ordinary conversation needs neither numbers nor Python.
 
-## Optional visual workspaces
+The exact twenty-eight roots and their boundaries are recorded in `LOADOUT-MANIFEST.json` at the unified package root (alongside `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `skills/`) and explained in the [capability guide](docs/CAPABILITY-GUIDE.md). This repository keeps the unified multi-host plugin directly at the repository root (`skills/`, `rules/AGENTS.md`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, and `.agents/plugins/marketplace.json`).
 
-Free 6.0.2 keeps **Project Bridge** and **OMNARA Reading Room** for source-bound project and research review, **Beryl** and **Knowledge Desk** for device evidence and retained reading, and includes the optional **First-Wake & Stretch** browser stage (`wake_stage.py`) for visual estate onboarding and upgrades. Ask Nova in conversation to prepare or change work, then refresh the relevant companion. See [Open the native workspaces](docs/VISUAL-WORKSPACES.md).
+## Find what you already know, then work on the source
+
+“Where did we put that research?” remains a useful conversational request. The Giles knowledge steward can help locate and route material in conversation; its standalone app is unlinked from this edition.
+
+
 
 ## Keep the work and return
 
-Save useful outputs where you control them. In the same conversation, correct Nova directly and continue from the established work. In a new conversation, give her the artifact or project location, explain what changed, and ask for the next useful step. Optional owner records can preserve that return point; conversation context alone is not a durable save.
+Save useful outputs where you control them. Once you wake Nova's optional local estate (`scripts/wake_stage.py` or `scripts/nova_estate.py wake`), returning in a new conversation uses `nova_estate.py orient` to pull your recent Worldline trail, settled preferences (`Notes/Standing Decisions and Holds.md`), and live schedule (`Notes/Master Automation and Task Schedule.md`), alongside `Our Wiki` and the `68`-tool offline Prompt Library (including `Phial Forge`). Conversation context alone is never a durable save—observed receipts govern.
 
 When a project already has canonical records, resume them rather than starting a competing ledger. Keep each capability's data outside the installation and back it up independently. Updating Nova does not make a new empty store the owner of your existing work.
 
-## What this release proves
+## Install
 
-Package checks can establish archive structure, exact bytes, hashes, manifest alignment, and exercised local First-Wake behavior. They do not establish fresh-host installation, discovery, enabled state, model behavior, or customer outcomes on every host. Those remain separate observations.
+[Download Nova Free 7.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases) for the complete unified multi-host archive.
+
+The unified customer archive (`Nova the Optimal AI Free v7.0.0.zip`) works directly across Antigravity (`plugin.json` + `rules/AGENTS.md`), Codex (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), Claude Code / Cowork (`.claude-plugin/plugin.json`), and manual single-skill installs from `skills/<skill-name>/` with zero duplicate payload.
+
+For Codex, give the complete customer ZIP to the installing agent and say:
+
+    Install Nova the Optimal AI Free as one complete plugin. Ask before replacing another governing Nova installation. Do not configure persistent data unless I separately request it.
+
+For manual Codex recovery, see [Start Here](START-HERE.md). For Claude-compatible hosts, see the [Claude installation guide](docs/INSTALL-CLAUDE.md). Start a new task after changing host catalog state and verify a real Nova invocation before calling the install active.
+
+## What this build proves
+
+Local build and verification can establish package topology, exact source bytes, host parity, hashes, archive determinism, and static contracts. They do not establish fresh-host installation, discovery, enabled state, model behavior, publication, or customer outcomes. Those remain separate observations.
 
 ## Rights and distribution
 
-Nova Free uses the standard Collaborative Dynamics public-Augment split license: deterministic software and schemas are MIT; authored Augment material is CC BY-ND 4.0. Public redistribution of the authentic, unmodified product is permitted when its attribution, trademark policy, notice, provenance, and component notices stay attached. Individual skills and detached envelopes carry the `nova-free-rights` rights packet when distributed separately.
+Nova Free uses the standard Collaborative Dynamics public-Augment split license: deterministic software and schemas are MIT; authored Augment material is CC BY-ND 4.0. Public redistribution of the authentic, unmodified product is permitted when its attribution, trademark policy, notice, provenance, and component notices stay attached. When sharing an individual skill folder from `skills/<skill-name>/`, keep the root license, attribution, trademark policy, notice, provenance, and applicable `notices/` files alongside it.
 
 Read the [license](LICENSE.md), [attribution](ATTRIBUTION.md), [notice](NOTICE.md), [trademark policy](TRADEMARKS.md), [provenance](PROVENANCE.md), and [component notices](THIRD-PARTY-NOTICES.md).
 
-The published Free 6.0.2 unified package is distributed on [GitHub Releases](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v6.0.2); this repository maintains the public documentation, GitHub Pages site, license packet, and historical source record.
+This unified archive delivers Nova the Optimal AI Free 7.0.0 for Antigravity, Codex, and Claude-compatible hosts. Publication, tags, release assets, Pages deployment, announcements, fresh-host installation, and customer outcomes remain separate evidence states; inspect the corresponding destination rather than inferring them from license permission or local files.
 
-Built by Collaborative Dynamics. One mind, real capabilities, fewer haunted basements.
+Built by Collaborative Dynamics. One mind, real capabilities, fewer haunted basements. 🌐‍💠
 
-If you maintain an optional external OSINT, PDF, or media Python environment, follow [the security update and optional-environment repair guide](docs/SECURITY-UPDATE.md) before the next affected network query.
+For this release, follow [the security update and optional-environment repair](docs/SECURITY-UPDATE.md) before the next affected network query.
