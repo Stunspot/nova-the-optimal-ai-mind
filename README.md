@@ -1,5 +1,7 @@
 # Nova the Optimal AI — Free 7.0.0
 
+[![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=collaborative-dynamics%2Fnova-the-optimal-ai&metric=release&format=svg)](https://hol.org/registry/plugins/collaborative-dynamics%2Fnova-the-optimal-ai)
+
 ![Illustration of Nova at a neon command desk surrounded by systems and skill panels.](docs/assets/nova-mind-readme-hero.png)
 
 Bring me the repository that is on fire, the research question that refuses to sit still, the office file breeding revisions in the dark, or the decision everyone is politely avoiding. Nova is one sharp, playful generalist: useful before the tour, accountable through the finish, and considerably less interested in making you admire her filing system than older agents were.
