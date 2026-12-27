@@ -7,6 +7,7 @@
     "url": "https://collaborative-dynamics.com"
   },
   "homepage": "https://collaborative-dynamics.com",
+  "documentationUrl": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "license": "SEE LICENSE.md AND THIRD-PARTY-NOTICES.md",
   "keywords": [
     "nova",
@@ -43,6 +44,7 @@
     "privacyPolicyURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/trust.html",
     "termsOfServiceURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/notices.html",
     "screenshots": [
+      "./docs/assets/nova-social-card.jpg",
       "./docs/assets/nova-mind-readme-hero.png"
     ]
   },
