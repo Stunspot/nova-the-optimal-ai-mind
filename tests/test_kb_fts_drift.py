@@ -8,10 +8,12 @@ counts level, and a later insert can take the orphaned rowid and fail.
 from __future__ import annotations
 
 import importlib.util
+import shutil
 import sqlite3
+import tempfile
+import unittest
 from pathlib import Path
-
-import pytest
+from types import ModuleType
 
 SCRIPT = (
     Path(__file__).resolve().parents[1]
@@ -22,7 +24,7 @@ SCRIPT = (
 )
 
 
-def load_kb():
+def load_kb() -> ModuleType:
     spec = importlib.util.spec_from_file_location("knowledge_bridge", SCRIPT)
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
@@ -32,129 +34,129 @@ def load_kb():
 
 kb = load_kb()
 
+FTS_INSERT = (
+    "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
+    "VALUES (?, ?, 'wiki', 'f.md', 'h', ?)"
+)
 
-def fresh_index(tmp_path: Path) -> sqlite3.Connection:
-    return kb.open_index(tmp_path / "estate")
 
+class FtsDriftTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp(prefix="kb-drift-"))
+        self.conn = kb.open_index(self.tmp / "estate")
 
-def add_chunk(conn: sqlite3.Connection, body: str, *, fts: bool = True) -> int:
-    cur = conn.execute(
-        "INSERT INTO chunks(path, collection_id, heading, start_line, end_line, body) "
-        "VALUES ('f.md', 'wiki', 'h', 1, 1, ?)",
-        (body,),
-    )
-    cid = cur.lastrowid
-    if fts:
-        conn.execute(
-            "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-            "VALUES (?, ?, 'wiki', 'f.md', 'h', ?)",
-            (cid, cid, body),
+    def tearDown(self) -> None:
+        self.conn.close()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def add_chunk(self, body: str, *, fts: bool = True) -> int:
+        cur = self.conn.execute(
+            "INSERT INTO chunks(path, collection_id, heading, start_line, end_line, body) "
+            "VALUES ('f.md', 'wiki', 'h', 1, 1, ?)",
+            (body,),
         )
-    return cid
+        cid = cur.lastrowid
+        if fts:
+            self.conn.execute(FTS_INSERT, (cid, cid, body))
+        return cid
+
+    def add_fts(self, rowid: int, chunk_id: int | None, body: str = "x") -> None:
+        self.conn.execute(FTS_INSERT, (rowid, chunk_id, body))
+
+    def set_marker(self, value: str | None) -> None:
+        self.conn.execute("DELETE FROM meta WHERE key = 'fts_rowid_version'")
+        if value is not None:
+            self.conn.execute("INSERT INTO meta VALUES ('fts_rowid_version', ?)", (value,))
+
+    def ids(self) -> tuple[list[int], list[tuple[int, int | None]]]:
+        chunks = [r[0] for r in self.conn.execute("SELECT chunk_id FROM chunks ORDER BY 1")]
+        rows = self.conn.execute("SELECT rowid, chunk_id FROM chunks_fts ORDER BY 1")
+        fts = [(r[0], r[1]) for r in rows]
+        return chunks, fts
+
+    def mask_state(self) -> None:
+        """chunks {1,2,4}, fts {(1,1),(2,2),(5,5)}: equal counts, ids differ.
+
+        Chunk 4 has no FTS row and FTS row 5 has no chunk. sqlite_sequence sits at
+        4, so the next inserted chunk gets id 5 and would hit the orphan row.
+        """
+        for body in ("alpha", "beta", "gamma", "delta"):
+            self.add_chunk(body)
+        self.conn.execute("DELETE FROM chunks WHERE chunk_id = 3")
+        self.conn.execute("DELETE FROM chunks_fts WHERE rowid IN (3, 4)")
+        self.add_fts(5, 5, "ghost")
+        self.set_marker(kb.FTS_ROWID_VERSION)
+
+    def test_missing_marker_triggers_rebuild(self) -> None:
+        self.add_chunk("alpha")
+        self.set_marker(None)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_healthy_index_is_left_alone(self) -> None:
+        self.add_chunk("alpha")
+        self.add_chunk("beta")
+        kb._ensure_fts_rowid(self.conn)
+        self.assertIs(kb._fts_migrated(self.conn), True)
+        self.assertEqual(self.ids(), ([1, 2], [(1, 1), (2, 2)]))
+
+    def test_rowid_keyed_to_other_chunk_is_detected(self) -> None:
+        """Id sets match; only the keying is crossed, so membership alone would pass."""
+        self.add_chunk("alpha", fts=False)
+        self.add_chunk("beta", fts=False)
+        self.add_fts(1, 2, "beta")
+        self.add_fts(2, 1, "alpha")
+        self.set_marker(kb.FTS_ROWID_VERSION)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_null_chunk_id_is_detected(self) -> None:
+        self.add_chunk("alpha", fts=False)
+        self.add_fts(1, None, "alpha")
+        self.set_marker(kb.FTS_ROWID_VERSION)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_missing_fts_row_is_detected(self) -> None:
+        """Counts differ and keying is clean; only the chunk-to-row lookup can catch it."""
+        self.add_chunk("alpha")
+        self.add_chunk("beta", fts=False)
+        self.set_marker(kb.FTS_ROWID_VERSION)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_orphan_fts_row_is_detected(self) -> None:
+        """Counts differ and keying is clean; only the row-to-chunk lookup can catch it."""
+        self.add_chunk("alpha")
+        self.add_fts(2, 2, "ghost")
+        self.set_marker(kb.FTS_ROWID_VERSION)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_equal_counts_with_orphan_is_detected(self) -> None:
+        """The reported case: counts equal, no rowid <> chunk_id, yet ids differ."""
+        self.mask_state()
+        counts = self.conn.execute(
+            "SELECT (SELECT COUNT(*) FROM chunks), (SELECT COUNT(*) FROM chunks_fts)"
+        ).fetchone()
+        self.assertEqual(tuple(counts), (3, 3))
+        drift = self.conn.execute("SELECT COUNT(*) FROM chunks_fts WHERE rowid <> chunk_id")
+        self.assertEqual(drift.fetchone()[0], 0)
+        self.assertIs(kb._fts_migrated(self.conn), False)
+
+    def test_refresh_after_orphan_does_not_collide(self) -> None:
+        """The rebuild runs first, so the next insert takes rowid 5 cleanly."""
+        self.mask_state()
+        kb._ensure_fts_rowid(self.conn)
+        self.assertIs(kb._fts_migrated(self.conn), True)
+        new_id = self.add_chunk("epsilon")
+        self.assertEqual(new_id, 5)  # the id that would have hit the orphan row
+        self.assertEqual(self.ids(), ([1, 2, 4, 5], [(1, 1), (2, 2), (4, 4), (5, 5)]))
+        self.assertIs(kb._fts_migrated(self.conn), True)
+
+    def test_plain_insert_into_orphaned_rowid_raises(self) -> None:
+        """Documents why the rebuild is required: FTS5 has no OR REPLACE here."""
+        self.add_chunk("alpha")
+        self.add_fts(2, 2, "ghost")
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.conn.execute(FTS_INSERT, (2, 2, "alpha"))
 
 
-def set_marker(conn: sqlite3.Connection, value: str | None) -> None:
-    conn.execute("DELETE FROM meta WHERE key = 'fts_rowid_version'")
-    if value is not None:
-        conn.execute("INSERT INTO meta VALUES ('fts_rowid_version', ?)", (value,))
+if __name__ == "__main__":
+    unittest.main()
 
-
-def ids(conn: sqlite3.Connection) -> tuple[list[int], list[tuple[int, int]]]:
-    chunks = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks ORDER BY chunk_id")]
-    fts = [
-        (r[0], r[1])
-        for r in conn.execute("SELECT rowid, chunk_id FROM chunks_fts ORDER BY rowid")
-    ]
-    return chunks, fts
-
-
-def test_missing_marker_triggers_rebuild(tmp_path):
-    conn = fresh_index(tmp_path)
-    add_chunk(conn, "alpha")
-    set_marker(conn, None)
-    assert kb._fts_migrated(conn) is False
-
-
-def test_healthy_index_is_left_alone(tmp_path):
-    conn = fresh_index(tmp_path)
-    add_chunk(conn, "alpha")
-    add_chunk(conn, "beta")
-    kb._ensure_fts_rowid(conn)
-    assert kb._fts_migrated(conn) is True
-    assert ids(conn) == ([1, 2], [(1, 1), (2, 2)])
-
-
-def test_rowid_keyed_to_other_chunk_is_detected(tmp_path):
-    conn = fresh_index(tmp_path)
-    a = add_chunk(conn, "alpha", fts=False)
-    b = add_chunk(conn, "beta", fts=False)
-    conn.execute(
-        "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-        "VALUES (?, ?, 'wiki', 'f.md', 'h', 'alpha')",
-        (b, a),
-    )
-    set_marker(conn, kb.FTS_ROWID_VERSION)
-    assert kb._fts_migrated(conn) is False
-
-
-def mask_state(conn: sqlite3.Connection) -> None:
-    """chunks {1,2,4}, fts {(1,1),(2,2),(5,5)}: equal counts, ids differ.
-
-    Chunk 4 has no FTS row and FTS row 5 has no chunk. sqlite_sequence sits at 4,
-    so the next inserted chunk gets id 5 and would collide with the orphan.
-    """
-    for body in ("alpha", "beta", "gamma", "delta"):
-        add_chunk(conn, body)
-    conn.execute("DELETE FROM chunks WHERE chunk_id = 3")
-    conn.execute("DELETE FROM chunks_fts WHERE rowid = 3")
-    conn.execute("DELETE FROM chunks_fts WHERE rowid = 4")
-    conn.execute(
-        "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-        "VALUES (5, 5, 'wiki', 'f.md', 'h', 'ghost')"
-    )
-    set_marker(conn, kb.FTS_ROWID_VERSION)
-
-
-def test_equal_counts_with_orphan_is_detected(tmp_path):
-    """The P2 case: counts equal, no rowid <> chunk_id, yet the id sets differ."""
-    conn = fresh_index(tmp_path)
-    mask_state(conn)
-
-    counts = conn.execute(
-        "SELECT (SELECT COUNT(*) FROM chunks), (SELECT COUNT(*) FROM chunks_fts)"
-    ).fetchone()
-    assert tuple(counts) == (3, 3)
-    assert conn.execute("SELECT COUNT(*) FROM chunks_fts WHERE rowid <> chunk_id").fetchone()[0] == 0
-
-    assert kb._fts_migrated(conn) is False
-
-
-def test_refresh_after_orphan_does_not_collide(tmp_path):
-    """The rebuild runs first, so the next insert takes rowid 5 cleanly."""
-    conn = fresh_index(tmp_path)
-    mask_state(conn)
-
-    kb._ensure_fts_rowid(conn)
-    assert kb._fts_migrated(conn) is True
-
-    new_id = add_chunk(conn, "epsilon")
-    assert new_id == 5  # the id that would have collided with the orphan
-    chunks, fts = ids(conn)
-    assert chunks == [1, 2, 4, 5]
-    assert fts == [(1, 1), (2, 2), (4, 4), (5, 5)]
-    assert kb._fts_migrated(conn) is True
-
-
-def test_plain_insert_into_orphaned_rowid_raises(tmp_path):
-    """Documents why the rebuild is required: FTS5 has no OR REPLACE here."""
-    conn = fresh_index(tmp_path)
-    add_chunk(conn, "alpha")
-    conn.execute(
-        "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-        "VALUES (2, 2, 'wiki', 'f.md', 'h', 'ghost')"
-    )
-    with pytest.raises(sqlite3.IntegrityError):
-        conn.execute(
-            "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-            "VALUES (2, 2, 'wiki', 'f.md', 'h', 'alpha')"
-        )

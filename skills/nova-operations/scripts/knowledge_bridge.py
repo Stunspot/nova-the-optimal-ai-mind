@@ -388,7 +388,7 @@ def _fts_migrated(conn: sqlite3.Connection) -> bool:
         "EXISTS(SELECT 1 FROM chunks c "
         "WHERE NOT EXISTS (SELECT 1 FROM chunks_fts f WHERE f.rowid = c.chunk_id)), "
         "EXISTS(SELECT 1 FROM chunks_fts f "
-        "WHERE rowid <> chunk_id "
+        "WHERE rowid <> chunk_id OR chunk_id IS NULL "
         "OR NOT EXISTS (SELECT 1 FROM chunks c WHERE c.chunk_id = f.rowid))"
     ).fetchone()
     return not (missing or drift)
