@@ -361,7 +361,6 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
                 continue
             conn.close()
             raise
-    _migrate_fts_rowid(conn)
     return conn
 
 
@@ -386,36 +385,22 @@ def _fts_migrated(conn: sqlite3.Connection) -> bool:
     return max_chunk == max_rowid
 
 
-def _migrate_fts_rowid(conn: sqlite3.Connection) -> None:
-    """Rebuild chunks_fts so rowid == chunk_id (fast deletes). Idempotent."""
+def _ensure_fts_rowid(conn: sqlite3.Connection) -> None:
+    """Rebuild chunks_fts so rowid == chunk_id. Call only inside a write transaction.
+
+    Running under the caller's BEGIN IMMEDIATE means no 2.0.0 writer can change the
+    mapping between this check and the rowid-based deletes that follow.
+    """
     if _fts_migrated(conn):
         return
-    prev_isolation = conn.isolation_level
-    conn.isolation_level = None
-    try:
-        conn.execute("BEGIN IMMEDIATE")
-        try:
-            if _fts_migrated(conn):
-                conn.execute("ROLLBACK")  # another process finished the rebuild
-                return
-            conn.execute("DELETE FROM chunks_fts")
-            conn.execute(
-                "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-                "SELECT chunk_id, chunk_id, collection_id, path, heading, body FROM chunks"
-            )
-            conn.execute(
-                "INSERT OR REPLACE INTO meta VALUES ('fts_rowid_version', ?)", (FTS_ROWID_VERSION,)
-            )
-            conn.execute("COMMIT")
-        except BaseException:
-            if conn.in_transaction:
-                try:
-                    conn.execute("ROLLBACK")
-                except sqlite3.Error:
-                    pass
-            raise
-    finally:
-        conn.isolation_level = prev_isolation
+    conn.execute("DELETE FROM chunks_fts")
+    conn.execute(
+        "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
+        "SELECT chunk_id, chunk_id, collection_id, path, heading, body FROM chunks"
+    )
+    conn.execute(
+        "INSERT OR REPLACE INTO meta VALUES ('fts_rowid_version', ?)", (FTS_ROWID_VERSION,)
+    )
 
 
 def _is_default_search(col: dict[str, Any]) -> bool:
@@ -529,6 +514,7 @@ def refresh_collections(
         try:
             conn.isolation_level = None
             conn.execute("BEGIN IMMEDIATE")
+            _ensure_fts_rowid(conn)
             meta_map = dict(conn.execute("SELECT key, value FROM meta").fetchall())
             now_epoch = time.time()
             for col in targets:
@@ -1067,12 +1053,23 @@ def cmd_remove_source(args: argparse.Namespace, estate_root: Path, cfg_path: Pat
     if removed:
         conn = open_index(estate_root)
         try:
-            cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE collection_id = ?", (args.id,)).fetchall()]
-            if cids:
-                conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", [(x,) for x in cids])
-            conn.execute("DELETE FROM chunks WHERE collection_id = ?", (args.id,))
-            conn.execute("DELETE FROM files WHERE collection_id = ?", (args.id,))
-            conn.commit()
+            conn.isolation_level = None
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                _ensure_fts_rowid(conn)
+                cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE collection_id = ?", (args.id,)).fetchall()]
+                if cids:
+                    conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", [(x,) for x in cids])
+                conn.execute("DELETE FROM chunks WHERE collection_id = ?", (args.id,))
+                conn.execute("DELETE FROM files WHERE collection_id = ?", (args.id,))
+                conn.execute("COMMIT")
+            except BaseException:
+                if conn.in_transaction:
+                    try:
+                        conn.execute("ROLLBACK")
+                    except sqlite3.Error:
+                        pass
+                raise
         finally:
             conn.close()
     print(json.dumps({"schema": "nova-knowledge-remove-source/v1", "id": args.id, "removed": removed}, indent=2, ensure_ascii=False))
