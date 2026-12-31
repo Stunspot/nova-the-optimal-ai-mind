@@ -373,22 +373,29 @@ def _migrate_fts_rowid(conn: sqlite3.Connection) -> None:
     row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
     if row and row[0] == FTS_ROWID_VERSION:
         return
+    prev_isolation = conn.isolation_level
     conn.isolation_level = None
-    conn.execute("BEGIN IMMEDIATE")
     try:
-        conn.execute("DELETE FROM chunks_fts")
-        conn.execute(
-            "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
-            "SELECT chunk_id, chunk_id, collection_id, path, heading, body FROM chunks"
-        )
-        conn.execute(
-            "INSERT OR REPLACE INTO meta VALUES ('fts_rowid_version', ?)", (FTS_ROWID_VERSION,)
-        )
-        conn.execute("COMMIT")
-    except BaseException:
-        if conn.in_transaction:
-            conn.execute("ROLLBACK")
-        raise
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            conn.execute("DELETE FROM chunks_fts")
+            conn.execute(
+                "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
+                "SELECT chunk_id, chunk_id, collection_id, path, heading, body FROM chunks"
+            )
+            conn.execute(
+                "INSERT OR REPLACE INTO meta VALUES ('fts_rowid_version', ?)", (FTS_ROWID_VERSION,)
+            )
+            conn.execute("COMMIT")
+        except BaseException:
+            if conn.in_transaction:
+                try:
+                    conn.execute("ROLLBACK")
+                except sqlite3.Error:
+                    pass
+            raise
+    finally:
+        conn.isolation_level = prev_isolation
 
 
 def _is_default_search(col: dict[str, Any]) -> bool:
