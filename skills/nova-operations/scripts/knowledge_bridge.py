@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 SOURCES_SCHEMA = "nova-knowledge-sources/v1"
-ENGINE_VERSION = "2.0.0"
+ENGINE_VERSION = "2.0.1-fastrefresh"
 
 DEFAULT_EXTENSIONS = (".md", ".txt")
 MAX_FILE_BYTES = 2 * 1024 * 1024
@@ -350,6 +350,8 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
                     body,
                     tokenize='unicode61'
                 );
+                CREATE INDEX IF NOT EXISTS chunks_path_idx ON chunks(path);
+                CREATE INDEX IF NOT EXISTS chunks_collection_idx ON chunks(collection_id);
                 """
             )
             break
@@ -359,7 +361,34 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
                 continue
             conn.close()
             raise
+    _migrate_fts_rowid(conn)
     return conn
+
+
+FTS_ROWID_VERSION = "2"
+
+
+def _migrate_fts_rowid(conn: sqlite3.Connection) -> None:
+    """Rebuild chunks_fts so rowid == chunk_id (fast deletes). Idempotent."""
+    row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
+    if row and row[0] == FTS_ROWID_VERSION:
+        return
+    conn.isolation_level = None
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        conn.execute("DELETE FROM chunks_fts")
+        conn.execute(
+            "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
+            "SELECT chunk_id, chunk_id, collection_id, path, heading, body FROM chunks"
+        )
+        conn.execute(
+            "INSERT OR REPLACE INTO meta VALUES ('fts_rowid_version', ?)", (FTS_ROWID_VERSION,)
+        )
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:
+            conn.execute("ROLLBACK")
+        raise
 
 
 def _is_default_search(col: dict[str, Any]) -> bool:
@@ -512,7 +541,7 @@ def refresh_collections(
                 for old_path in set(existing_rows) - set(disk_map):
                     cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE path = ?", (old_path,)).fetchall()]
                     if cids:
-                        conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in cids])
+                        conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", [(x,) for x in cids])
                     conn.execute("DELETE FROM chunks WHERE path = ?", (old_path,))
                     conn.execute("DELETE FROM files WHERE path = ?", (old_path,))
                     removed += 1
@@ -545,7 +574,7 @@ def refresh_collections(
 
                     old_cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE path = ?", (norm_path,)).fetchall()]
                     if old_cids:
-                        conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in old_cids])
+                        conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", [(x,) for x in old_cids])
                     conn.execute("DELETE FROM chunks WHERE path = ?", (norm_path,))
                     conn.execute(
                         "INSERT OR REPLACE INTO files VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -557,8 +586,8 @@ def refresh_collections(
                             (norm_path, cid, ch["heading"], ch["start_line"], ch["end_line"], ch["body"]),
                         )
                         conn.execute(
-                            "INSERT INTO chunks_fts (chunk_id, collection_id, path, heading, body) VALUES (?, ?, ?, ?, ?)",
-                            (cur.lastrowid, cid, norm_path, ch["heading"], ch["body"]),
+                            "INSERT INTO chunks_fts (rowid, chunk_id, collection_id, path, heading, body) VALUES (?, ?, ?, ?, ?, ?)",
+                            (cur.lastrowid, cur.lastrowid, cid, norm_path, ch["heading"], ch["body"]),
                         )
                     indexed += 1
 
@@ -1013,7 +1042,7 @@ def cmd_remove_source(args: argparse.Namespace, estate_root: Path, cfg_path: Pat
         try:
             cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE collection_id = ?", (args.id,)).fetchall()]
             if cids:
-                conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in cids])
+                conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", [(x,) for x in cids])
             conn.execute("DELETE FROM chunks WHERE collection_id = ?", (args.id,))
             conn.execute("DELETE FROM files WHERE collection_id = ?", (args.id,))
             conn.commit()
