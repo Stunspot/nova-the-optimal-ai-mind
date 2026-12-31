@@ -59,6 +59,24 @@ For Codex, give the complete customer ZIP to the installing agent and say:
 
 For manual Codex recovery, see [Start Here](START-HERE.md). For Claude-compatible hosts, see the [Claude installation guide](docs/INSTALL-CLAUDE.md). Start a new task after changing host catalog state and verify a real Nova invocation before calling the install active.
 
+## Where things live
+
+| Folder or file | What it holds |
+|---|---|
+| `skills/` | Nova's skills, one folder per skill, including `nova-operations` |
+| `rules/` | Governing rules the host harness loads |
+| `docs/` | Guides, troubleshooting, upgrade notes, and site pages |
+| `tests/` | Standard-library unit tests, run with `unittest` |
+| `notices/` | Third-party and trademark notices |
+| `START-HERE.md`, `SUPPORT.md`, `SECURITY.md` | Entry, support, and security routes |
+
+## Check the package
+
+```bash
+python3 -m unittest discover -s tests
+python3 docs/check_site.py
+```
+
 ## What this build proves
 
 Local build and verification can establish package topology, exact source bytes, host parity, hashes, archive determinism, and static contracts. They do not establish fresh-host installation, discovery, enabled state, model behavior, publication, or customer outcomes. Those remain separate observations.
