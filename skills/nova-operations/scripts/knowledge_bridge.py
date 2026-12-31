@@ -368,16 +368,36 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
 FTS_ROWID_VERSION = "2"
 
 
+def _fts_migrated(conn: sqlite3.Connection) -> bool:
+    """True when the marker is set and the rowid mapping still lines up.
+
+    2.0.0 inserts FTS rows with an automatic rowid, which can reuse a freed rowid,
+    while its chunk_id always exceeds every existing id (AUTOINCREMENT). So after
+    any 2.0.0 write following a rollback, MAX(rowid) falls below MAX(chunk_id).
+    Both lookups are O(1) through the primary keys.
+    """
+    row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
+    if not row or row[0] != FTS_ROWID_VERSION:
+        return False
+    max_chunk, max_rowid = conn.execute(
+        "SELECT (SELECT COALESCE(MAX(chunk_id), 0) FROM chunks), "
+        "(SELECT COALESCE(MAX(rowid), 0) FROM chunks_fts)"
+    ).fetchone()
+    return max_chunk == max_rowid
+
+
 def _migrate_fts_rowid(conn: sqlite3.Connection) -> None:
     """Rebuild chunks_fts so rowid == chunk_id (fast deletes). Idempotent."""
-    row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
-    if row and row[0] == FTS_ROWID_VERSION:
+    if _fts_migrated(conn):
         return
     prev_isolation = conn.isolation_level
     conn.isolation_level = None
     try:
         conn.execute("BEGIN IMMEDIATE")
         try:
+            if _fts_migrated(conn):
+                conn.execute("ROLLBACK")  # another process finished the rebuild
+                return
             conn.execute("DELETE FROM chunks_fts")
             conn.execute(
                 "INSERT INTO chunks_fts(rowid, chunk_id, collection_id, path, heading, body) "
