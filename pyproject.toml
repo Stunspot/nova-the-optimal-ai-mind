@@ -1,0 +1,3 @@
+# Tool configuration only; Nova Free 7.0.0 ships as a plugin archive, not a Python package.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
