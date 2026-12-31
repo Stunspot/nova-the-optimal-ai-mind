@@ -3,7 +3,7 @@
   "product": "Project Bridge",
   "component": "dennis-stratton-project-management",
   "version": "0.6.2",
-  "build": "dennis-project-bridge-0.6.2-nova-7.0.0",
+  "build": "dennis-project-bridge-0.6.2-nova-7.1.0",
   "baseline": "0.5.1",
   "release_decision": "Update: adds a source-linked read-only project-reading workflow, native refresh/change comparison, durable reading preferences, and a first-use community exhibition walkthrough.",
   "runtime": "Python 3.10+ standard library; local loopback only",
@@ -357,8 +357,8 @@
     },
     {
       "path": "workspace/bridge.js",
-      "bytes": 17317,
-      "sha256": "ed5282b0e4a8e2fb6f3a8df38ce3f2e636c7e80191a4d4ed408cab80dc823b16"
+      "bytes": 17425,
+      "sha256": "90995e8922217706339384f02d7f7c629bbb25120eaae8cd08daa91ee271def0"
     },
     {
       "path": "workspace/bridge_runtime.py",

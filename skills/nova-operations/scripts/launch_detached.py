@@ -153,12 +153,23 @@ def _spawn_windows_wmi(argv: list[str], cwd: str | None = None) -> tuple[int, in
         return -1, 0, f"unexpected Win32_Process.Create output: {raw[:200]} {(proc.stderr or '').strip()}".strip()
 
 
+_WIN_GUI_EXECUTABLES = frozenset({"pythonw", "pythonw.exe", "pyw", "pyw.exe", "explorer", "explorer.exe"})
+
+
+def _is_windows_gui_executable(argv: list[str]) -> bool:
+    if not argv or not argv[0]:
+        return False
+    return Path(str(argv[0])).name.lower() in _WIN_GUI_EXECUTABLES
+
+
 def _spawn_windows_createprocess_fallback(argv: list[str], cwd: str | None = None) -> tuple[int, int, str]:
-    base_flags = (
-        getattr(subprocess, "DETACHED_PROCESS", 0)
-        | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        | getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    )
+    # Never combine DETACHED_PROCESS with CREATE_NO_WINDOW: Win32 ignores CREATE_NO_WINDOW
+    # whenever DETACHED_PROCESS is set. Console executables use CREATE_NO_WINDOW |
+    # CREATE_NEW_PROCESS_GROUP so no console window flashes; GUI-subsystem executables
+    # (pythonw.exe, pyw.exe, explorer.exe) use CREATE_NEW_PROCESS_GROUP cleanly.
+    base_flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    if not _is_windows_gui_executable(argv):
+        base_flags |= getattr(subprocess, "CREATE_NO_WINDOW", 0)
     resolved_cwd = str(Path(cwd).expanduser().resolve()) if cwd else None
     cmd_line = _build_win_command_line(argv)
     last_err = ""

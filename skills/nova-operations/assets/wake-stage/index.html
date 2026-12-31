@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Nova v7.0.0 — Observatory Workshop</title>
+<title>Nova v7.1.0 — Observatory Workshop</title>
 <style>
   :root {
     --bg-deep: #060d19;
@@ -310,7 +310,7 @@
   <header class="topbar">
     <div class="brand">
       <span class="glyph" aria-hidden="true">💠</span>
-      <span id="edition-title">Nova v7.0.0 — Observatory Workshop</span>
+      <span id="edition-title">Nova v7.1.0 — Observatory Workshop</span>
     </div>
     <div class="top-right">
       <button class="icon-btn" id="btn-sound" type="button" title="Toggle gentle Web Audio chimes">🔇 Muted</button>
@@ -915,7 +915,7 @@
 
   function renderNameplate(np) {
     if (!np || typeof np !== "object") return;
-    document.getElementById("edition-title").textContent = `${np.edition || "Nova"} v${np.version || "7.0.0"} — ${np.flavor_label || "Observatory Workshop"}`;
+    document.getElementById("edition-title").textContent = `${np.edition || "Nova"} v${np.version || "7.1.0"} — ${np.flavor_label || "Observatory Workshop"}`;
     document.getElementById("np-flavor-pill").textContent = `${np.edition || "Nova"} · ${np.flavor_label || "First Wake"}`;
     if (np.masked_wiki_path) {
       document.getElementById("estate-path-badge").textContent = np.masked_wiki_path;
@@ -1129,7 +1129,7 @@
 
   // Boot immediately (zero curtain deadlock!)
   (async () => {
-    let cfg = { edition: "Nova", version: "7.0.0", prompt_count: 118, demo: false, csrf_token: "" };
+    let cfg = { edition: "Nova", version: "7.1.0", prompt_count: 118, demo: false, csrf_token: "" };
     try {
       const r = await fetch("/api/config");
       if (r.ok) cfg = await r.json();

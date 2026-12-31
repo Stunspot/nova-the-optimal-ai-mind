@@ -6,7 +6,7 @@ Include the actual installed Free product version, host and operating system, in
 
 Remove credentials, private prompts, personal data, customer material, sensitive paths, databases, and raw receipts. Use [Security](SECURITY.md) instead of a public issue for vulnerabilities or privacy exposure.
 
-Nova the Optimal AI Free 7.0.0 provides no hosted Nova service, service-level agreement, response-time guarantee, account entitlement, or promise of custom implementation.
+Nova the Optimal AI Free 7.1.0 provides no hosted Nova service, service-level agreement, response-time guarantee, account entitlement, or promise of custom implementation.
 
 ## Worldline 2 recovery
 

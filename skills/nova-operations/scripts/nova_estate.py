@@ -13,6 +13,7 @@ import os
 import platform
 import re
 import secrets
+import shlex
 import shutil
 import stat
 import subprocess
@@ -25,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator, Sequence
 
-PRODUCT_VERSION = "7.0.0"
+PRODUCT_VERSION = "7.1.0"
 REGISTRY_FORMAT = "nova-path-selectors/v1"
 MANIFEST_FORMAT = "nova-estate-manifest/v1"
 LEGACY_MANIFEST_FORMAT = "nova-data-estate/v1"
@@ -97,6 +98,7 @@ ADDITIVE_WIKI_NOTES = (
     "Notes/Harness Rationale and Watch Triggers.md",
     "Notes/Fieldcraft Map.md",
     "Notes/How Nova Works.md",
+    "Notes/Living Memory and Archive Policies.md",
     "Notes/Master Automation and Task Schedule.md",
     "Notes/Suggested Automations and Maintenance.md",
     "Notes/Standing Decisions and Holds.md",
@@ -2436,12 +2438,197 @@ def _has_owned_option(arguments: Sequence[str], flags: Sequence[str]) -> bool:
     return False
 
 
+_NATIVE_NOVARAG_SUBCOMMANDS = frozenset(
+    {
+        "sync",
+        "dock",
+        "react",
+        "drill",
+        "open",
+        "browse",
+        "slice",
+        "status",
+        "eval",
+        "telemetry-score",
+        "compost",
+        "trance-knit",
+        "hook",
+        "plug",
+        "mount",
+        "unplug",
+        "unmount",
+        "mounts",
+        "organ-check",
+        "engage",
+        "focus",
+    }
+)
+
+
+def _first_positional_subcommand(arguments: Sequence[str]) -> str | None:
+    skip_next = False
+    for token in arguments:
+        if skip_next:
+            skip_next = False
+            continue
+        if token == "--":
+            continue
+        if token.startswith("-"):
+            if "=" not in token and token in {
+                "--derived-dir",
+                "--novarag-home",
+                "--registry",
+                "--loom-rag",
+                "--watershed",
+                "--watershed-derived",
+                "--ollama-url",
+            }:
+                skip_next = True
+            continue
+        return token.strip().lower()
+    return None
+
+
+def _native_archive_loom_disabled(root: Path) -> bool:
+    reg = _read_json_optional(root / "memory" / "novarag" / "registry.json") or {}
+    disabled = {
+        str(x).strip().lower().replace("-", "_")
+        for x in (reg.get("disabled_auto_mounts") or [])
+        if str(x).strip()
+    }
+    if "archive_loom" not in disabled:
+        return False
+    for entry_list in (reg.get("organs") or [], reg.get("mounts") or []):
+        for mnt in entry_list:
+            if not isinstance(mnt, dict) or mnt.get("enabled", True) is False:
+                continue
+            mid = str(mnt.get("organ_id") or mnt.get("id") or "").strip().lower().replace("-", "_")
+            if mid == "archive_loom" or str(mnt.get("kind") or "").strip().lower() == "archive_loom":
+                return False
+    return True
+
+
+def _translate_native_novarag_args(
+    subcmd: str,
+    forwarded: Sequence[str],
+    root: Path,
+) -> tuple[list[str], str | None]:
+    """Normalize portable CLI flags for real sovereign `integrations/novarag/novarag.py`:
+      - Hoists `--ollama-url` before the subcommand (top-level argparse option on native CLI)
+      - Translates `sync --rig instant|ollama` -> `--provider lexical|ollama` (fails closed on `byo_api`)
+      - Appends `sync --no-vault` when `archive_loom` is in `disabled_auto_mounts`
+      - Translates `slice --topic` -> `--query`
+      - Translates `browse --doorway <id>` -> positional `<id>`
+    """
+    top_args: list[str] = []
+    sub_args: list[str] = []
+    i = 0
+    tokens = list(forwarded)
+    while i < len(tokens):
+        tok = tokens[i]
+        # Hoist `--ollama-url` to top-level parser position
+        if tok == "--ollama-url" and i + 1 < len(tokens):
+            top_args.extend(["--ollama-url", tokens[i + 1]])
+            i += 2
+            continue
+        if tok.startswith("--ollama-url="):
+            top_args.append(tok)
+            i += 1
+            continue
+
+        if subcmd == "sync" and (tok == "--rig" or tok.startswith("--rig=")):
+            if tok == "--rig":
+                if i + 1 >= len(tokens) or tokens[i + 1].startswith("-"):
+                    return [], "'--rig' requires a value ('instant' or 'ollama')."
+                rig_val = tokens[i + 1].strip().lower()
+                i += 2
+            else:
+                rig_val = tok.split("=", 1)[1].strip().lower()
+                i += 1
+                if not rig_val:
+                    return [], "'--rig=' requires a value ('instant' or 'ollama')."
+            if rig_val in ("instant", "gear2"):
+                sub_args.extend(["--provider", "lexical"])
+            elif rig_val == "ollama":
+                sub_args.extend(["--provider", "ollama"])
+            else:
+                return [], (
+                    "Native estate engine (integrations/novarag/novarag.py) supports 'ollama' and "
+                    "'instant'/'lexical' only; '--rig byo_api' is unsupported without --force-portable."
+                )
+            continue
+
+        if subcmd == "slice":
+            if tok == "--topic":
+                sub_args.append("--query")
+                i += 1
+                continue
+            if tok.startswith("--topic="):
+                sub_args.append("--query=" + tok.split("=", 1)[1])
+                i += 1
+                continue
+
+        if subcmd == "browse":
+            if tok == "--doorway" and i + 1 < len(tokens):
+                sub_args.append(tokens[i + 1])
+                i += 2
+                continue
+            if tok.startswith("--doorway="):
+                sub_args.append(tok.split("=", 1)[1])
+                i += 1
+                continue
+
+        sub_args.append(tok)
+        i += 1
+
+    if subcmd == "sync":
+        has_provider = any(t == "--provider" or t.startswith("--provider=") for t in sub_args)
+        if not has_provider:
+            rig_doc = _read_json_optional(root / "estate" / "memory-rig.json") or {}
+            if str(rig_doc.get("active_rig") or "").strip().lower() in ("instant", "gear2"):
+                sub_args.extend(["--provider", "lexical"])
+        if "--no-vault" not in sub_args and _native_archive_loom_disabled(root):
+            sub_args.append("--no-vault")
+
+    return [*top_args, *sub_args], None
+
+
 def command_run(args: argparse.Namespace) -> int:
     root, values, _ = load_configured_root(args.root)
     forwarded = list(args.service_args)
     if forwarded and forwarded[0] == "--":
         forwarded = forwarded[1:]
-    if args.service in {"commonplace", "self", "knowledge", "trance", "novarag"}:
+    if args.service == "novarag":
+        if _has_owned_option(forwarded, ("--estate-root",)):
+            raise NovaEstateError(
+                "novarag estate root is supplied by Nova Operations and must not be overridden"
+            )
+        native_cli = root / "integrations" / "novarag" / "novarag.py"
+        subcmd = _first_positional_subcommand(forwarded)
+        if (
+            native_cli.is_file()
+            and subcmd in _NATIVE_NOVARAG_SUBCOMMANDS
+            and "--force-portable" not in forwarded
+        ):
+            _assert_no_link_or_reparse(native_cli, "Native NovaRAG entrypoint")
+            translated, err_msg = _translate_native_novarag_args(subcmd, forwarded, root)
+            if err_msg is not None:
+                print(
+                    json.dumps({"ok": False, "code": "NATIVE_RIG_UNSUPPORTED", "error": err_msg}, ensure_ascii=False),
+                    file=sys.stderr,
+                )
+                return 2
+            completed = subprocess.run(
+                [sys.executable, "-B", "-X", "utf8", str(native_cli), *translated],
+                env=process_environment(values),
+                check=False,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            return int(completed.returncode)
+        forwarded = ["--estate-root", str(root), *forwarded]
+    elif args.service in {"commonplace", "self", "knowledge", "trance"}:
         if _has_owned_option(forwarded, ("--estate-root",)):
             raise NovaEstateError(
                 f"{args.service} estate root is supplied by Nova Operations and must not be overridden"
@@ -2524,9 +2711,480 @@ def _build_doctor_payload(root: Path, values: dict[str, str]) -> tuple[dict[str,
     return payload, healthy
 
 
+def _active_ordinary_novarag_db(root: Path) -> Path | None:
+    """Resolve the newest active ordinary NovaRAG SQLite shard (native estate or portable layout)."""
+    derived = root / "derived" / "novarag"
+    state_p = derived / "novarag_state.json"
+    if state_p.is_file():
+        st = _read_json_optional(state_p) or {}
+        db_s = str(((st.get("shards") or {}).get("ordinary") or {}).get("db_path") or "").strip()
+        if db_s and Path(db_s).is_file():
+            return Path(db_s)
+    if derived.is_dir():
+        cands = sorted(
+            [p for p in derived.glob("novarag_ordinary*.sqlite3") if p.is_file() and p.stat().st_size > 0],
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        if cands:
+            return cands[0]
+    return None
+
+
+def _resolve_hook_script_for_estate(root: Path) -> Path:
+    native = root / "integrations" / "novarag" / "novarag_hook.py"
+    if native.is_file():
+        return native
+    return Path(__file__).resolve().parent / "novarag_hook.py"
+
+
+def _extract_hook_script_path(cmd_str: str) -> str | None:
+    """Extract the `novarag_hook.py` path from a hook command string safely even when paths contain spaces."""
+    if not cmd_str or "novarag_hook.py" not in cmd_str:
+        return None
+    try:
+        tokens = shlex.split(cmd_str, posix=False)
+    except ValueError:
+        tokens = cmd_str.split()
+    for raw_tok in tokens:
+        tok = raw_tok.strip().strip('"').strip("'")
+        if tok.lower().endswith("novarag_hook.py"):
+            return tok
+    return None
+
+
+def _run_hook_smoke(root: Path, prompt: str, *, harness: str = "cli") -> dict[str, Any]:
+    hook_script = _resolve_hook_script_for_estate(root)
+    if not hook_script.is_file():
+        return {"ok": False, "error": f"hook script missing: {hook_script}", "silent": False, "chars": 0}
+    env = _bootstrap_environment()
+    env["NOVA_DATA_ROOT"] = str(root)
+    env["NOVA_NOVARAG_DISABLE_PREWARM"] = "1"
+    is_native = hook_script == (root / "integrations" / "novarag" / "novarag_hook.py")
+    eff_harness = (harness or "cli").strip().lower()
+    if is_native:
+        native_harness = eff_harness if eff_harness in ("antigravity", "codex", "claude-code", "gemini-cli") else "antigravity"
+        cmd = [
+            sys.executable,
+            "-B",
+            "-X",
+            "utf8",
+            str(hook_script),
+            "--harness",
+            native_harness,
+            "--audience",
+            "off_prem",
+            "--derived-dir",
+            str(root / "derived" / "novarag"),
+            "--no-state",
+        ]
+        if native_harness == "antigravity":
+            stdin_txt = json.dumps({"invocationNum": 0, "lastUserInput": prompt, "conversationId": "doctor-smoke"})
+        else:
+            stdin_txt = json.dumps({"prompt": prompt, "session_id": "doctor-smoke"})
+    else:
+        if eff_harness in ("antigravity", "codex", "claude-code", "gemini-cli"):
+            cmd = [
+                sys.executable,
+                "-B",
+                "-X",
+                "utf8",
+                str(hook_script),
+                "--estate-root",
+                str(root),
+                "--harness",
+                eff_harness,
+                "--audience",
+                "off_prem",
+                "--no-state",
+            ]
+            if eff_harness == "antigravity":
+                stdin_txt = json.dumps({"invocationNum": 0, "lastUserInput": prompt, "conversationId": "doctor-smoke"})
+            else:
+                stdin_txt = json.dumps({"prompt": prompt, "session_id": "doctor-smoke"})
+        else:
+            cmd = [
+                sys.executable,
+                "-B",
+                "-X",
+                "utf8",
+                str(hook_script),
+                "--estate-root",
+                str(root),
+                "--harness",
+                "cli",
+                "--audience",
+                "off_prem",
+                "--no-state",
+                "--prompt",
+                prompt,
+            ]
+            stdin_txt = None
+    t0 = time.perf_counter()
+    proc = subprocess.run(cmd, input=stdin_txt, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=15)
+    ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    raw = (proc.stdout or "").strip()
+    parsed: Any = None
+    try:
+        parsed = json.loads(raw) if raw else {}
+    except ValueError:
+        parsed = None
+    whisper = ""
+    if isinstance(parsed, dict):
+        if "whisper" in parsed:
+            whisper = str(parsed.get("whisper") or "")
+        elif "injectSteps" in parsed and isinstance(parsed["injectSteps"], list) and parsed["injectSteps"]:
+            sm = parsed["injectSteps"][0].get("systemMessage") or {}
+            whisper = str(sm.get("systemMessage") or "")
+        elif isinstance(parsed.get("hookSpecificOutput"), dict):
+            whisper = str(parsed["hookSpecificOutput"].get("additionalContext") or "")
+        elif "systemMessage" in parsed and isinstance(parsed["systemMessage"], str):
+            whisper = str(parsed.get("systemMessage") or "")
+    return {
+        "ok": proc.returncode == 0 and isinstance(parsed, dict),
+        "returncode": proc.returncode,
+        "harness": eff_harness,
+        "hook_script": str(hook_script),
+        "elapsed_ms": ms,
+        "silent": len(whisper.strip()) == 0,
+        "chars": len(whisper),
+        "whisper_preview": whisper[:240],
+        "stderr": (proc.stderr or "").strip()[:240],
+    }
+
+
+def _run_cognitive_doctor_checks(root: Path) -> dict[str, Any]:
+    """Run 5 fast pure-local cognitive architecture checks (restraint, tripwire purity, privacy fence, pointers, organs)."""
+    checks: dict[str, Any] = {}
+    issues: list[str] = []
+
+    # 1. Restraint check (banter MUST stay SILENT!)
+    restraint = _run_hook_smoke(root, "hey, good morning!")
+    restraint_ok = bool(restraint.get("ok")) and bool(restraint.get("silent"))
+    checks["restraint_banter"] = {"passed": restraint_ok, **restraint}
+    if not restraint_ok:
+        issues.append(f"Restraint check failed on banter turn (chars={restraint.get('chars')}, rc={restraint.get('returncode')})")
+
+    # 2 & 3. Tripwire purity & privacy fence directly on active ordinary SQLite shard
+    ord_db = _active_ordinary_novarag_db(root)
+    tripwire_violations: list[dict[str, Any]] = []
+    privacy_violations = 0
+    role_counts: dict[str, int] = {}
+    if ord_db is not None and ord_db.is_file():
+        import sqlite3
+
+        con = sqlite3.connect(f"{ord_db.resolve().as_uri()}?mode=ro", uri=True, timeout=2.0)
+        try:
+            cur = con.cursor()
+            cur.execute("PRAGMA query_only = ON;")
+            cur.execute("PRAGMA trusted_schema = OFF;")
+            for er, cnt in cur.execute("SELECT epistemic_role, COUNT(*) FROM crystal_meta GROUP BY epistemic_role").fetchall():
+                role_counts[str(er)] = int(cnt)
+            # No non-P2/P0 media/canopy/tool item may wear tripwire roles (standing_hold/watch_trigger/contrary),
+            # and no classification-key/retired/superseded boilerplate may wear standing_hold/watch_trigger.
+            for cid, title, pl, er in cur.execute(
+                "SELECT c.cluster_id, c.title, m.plane, m.epistemic_role "
+                "FROM clusters c JOIN crystal_meta m ON c.cluster_id = m.cluster_id "
+                "WHERE ("
+                "  m.epistemic_role IN ('standing_hold', 'watch_trigger', 'contrary') "
+                "  AND m.plane NOT IN ('P2', 'P0')"
+                ") OR ("
+                "  m.epistemic_role IN ('standing_hold', 'watch_trigger') "
+                "  AND (LOWER(c.title) LIKE '%classification key%' "
+                "       OR LOWER(c.title) LIKE '%superseded%' "
+                "       OR LOWER(c.title) LIKE '%retired rules%' "
+                "       OR LOWER(c.title) LIKE '%archived rules%')"
+                ")"
+            ).fetchall():
+                tripwire_violations.append({"cluster_id": cid, "title": title, "plane": pl, "epistemic_role": er})
+            privacy_violations = int(cur.execute("SELECT COUNT(*) FROM clusters WHERE compartment_rk > 0").fetchone()[0])
+        finally:
+            con.close()
+    else:
+        issues.append("No active ordinary NovaRAG SQLite shard found under derived/novarag")
+
+    tp_ok = (ord_db is not None) and (len(tripwire_violations) == 0)
+    pf_ok = (ord_db is not None) and (privacy_violations == 0)
+    checks["tripwire_purity"] = {
+        "passed": tp_ok,
+        "ordinary_db": str(ord_db) if ord_db else None,
+        "epistemic_role_counts": role_counts,
+        "violations": tripwire_violations[:10],
+    }
+    checks["privacy_fence"] = {"passed": pf_ok, "non_ordinary_rows_in_ordinary_shard": privacy_violations}
+    if not tp_ok:
+        issues.append(f"Tripwire purity violated ({len(tripwire_violations)} non-P2/boilerplate items marked standing_hold/watch_trigger)")
+    if not pf_ok:
+        issues.append(f"Privacy fence violated ({privacy_violations} local_only/restricted rows in ordinary shard)")
+
+    # 4. Pointer & registry hygiene check
+    rig_doc = _read_json_optional(root / "estate" / "memory-rig.json") or {}
+    rig_idx = str(rig_doc.get("derived_index_path") or "").strip()
+    rig_idx_exists = bool(rig_idx and (Path(rig_idx).is_file() or (root / rig_idx).is_file()))
+    reg_doc = _read_json_optional(root / "memory" / "novarag" / "registry.json") or {}
+    phials_dir = str(reg_doc.get("curated_phials_dir") or "").strip()
+    phials_missing = bool(phials_dir and not Path(phials_dir).is_dir())
+    ptr_ok = (not rig_idx or rig_idx_exists) and (not phials_missing)
+    checks["pointer_and_registry_hygiene"] = {
+        "passed": ptr_ok,
+        "memory_rig_index_path": rig_idx or None,
+        "memory_rig_index_exists": rig_idx_exists if rig_idx else None,
+        "registry_schema": reg_doc.get("schema"),
+        "curated_phials_dir_missing": phials_missing,
+    }
+    if not ptr_ok:
+        issues.append("Stale memory-rig.json derived_index_path or missing curated_phials_dir in registry.json")
+
+    # 5. Organ handshake check
+    org_res: dict[str, Any] = {"passed": True, "checked": 0, "drifted_organs": [], "detached_organs": []}
+    try:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import novarag_organs as nro  # noqa: WPS433
+
+        fr = nro.check_organs_freshness(root, wall_budget_ms=100.0)
+        org_res["checked"] = int(fr.get("checked") or 0)
+        org_res["drifted_organs"] = list(fr.get("drifted_organs") or [])
+        org_res["detached_organs"] = list(fr.get("detached_organs") or [])
+        org_res["passed"] = True
+    except Exception as exc:
+        org_res["passed"] = False
+        org_res["error"] = str(exc)
+        issues.append(f"Organ handshake error: {exc}")
+    checks["organ_handshake"] = org_res
+
+    return {
+        "schema": "nova-cognitive-doctor/v1",
+        "passed": len(issues) == 0,
+        "issues": issues,
+        "checks": checks,
+    }
+
+
+def _host_hooks_config_path(harness: str) -> Path:
+    home = Path.home()
+    if harness == "antigravity":
+        return home / ".gemini" / "config" / "hooks.json"
+    if harness == "claude-code":
+        return home / ".claude" / "settings.json"
+    if harness == "gemini-cli":
+        return home / ".gemini" / "settings.json"
+    if harness == "codex":
+        return home / ".codex" / "hooks.json"
+    raise NovaEstateError(f"Unsupported hook harness: {harness}")
+
+
+def command_hook(args: argparse.Namespace) -> int:
+    """Inspect, explicitly install (opt-in with backup), or smoke-test the Soft-Eyes PreInvocation hook."""
+    root = normalize_root(args.root)
+    action = str(args.hook_action)
+    harness = str(args.harness)
+    hook_script = _resolve_hook_script_for_estate(root)
+
+    if action == "test":
+        banter = _run_hook_smoke(root, "hey, good morning!", harness=harness)
+        work = _run_hook_smoke(root, "Review our memory architecture and promptcraft tools", harness=harness)
+        work_fired = bool(work.get("ok")) and (not bool(work.get("silent"))) and int(work.get("chars") or 0) > 0
+        ok = bool(banter.get("ok")) and bool(banter.get("silent")) and work_fired
+        emit(
+            {
+                "format": "nova-estate-hook-test/v1",
+                "root": str(root),
+                "harness": harness,
+                "hook_script": str(hook_script),
+                "passed": ok,
+                "banter_restraint": banter,
+                "work_probe": work,
+            }
+        )
+        return 0 if ok else 2
+
+    cfg_path = _host_hooks_config_path(harness)
+    if action == "status":
+        configured = False
+        target_cmd = ""
+        target_path: str | None = None
+        target_exists = False
+        parse_error: str | None = None
+        manual_wiring = harness in ("claude-code", "gemini-cli")
+        if cfg_path.is_file():
+            try:
+                raw_cfg = cfg_path.read_text(encoding="utf-8-sig")
+                doc = json.loads(raw_cfg) if raw_cfg.strip() else {}
+                if not isinstance(doc, dict):
+                    parse_error = "top-level JSON value is not an object"
+                    doc = {}
+            except (OSError, ValueError) as exc:
+                parse_error = str(exc)
+                doc = {}
+            if harness in ("codex", "claude-code", "gemini-cli"):
+                hooks_obj = doc.get("hooks") if isinstance(doc, dict) else None
+                hook_events = ("UserPromptSubmit", "BeforeAgent") if harness == "gemini-cli" else ("UserPromptSubmit",)
+                if isinstance(hooks_obj, dict):
+                    for ev_name in hook_events:
+                        ups = hooks_obj.get(ev_name)
+                        if not isinstance(ups, list):
+                            continue
+                        for grp in ups:
+                            if not isinstance(grp, dict):
+                                continue
+                            sub_hooks = grp.get("hooks") if isinstance(grp.get("hooks"), list) else [grp]
+                            for hk in sub_hooks:
+                                if not isinstance(hk, dict):
+                                    continue
+                                cmd_c = str(hk.get("command") or "")
+                                if "novarag_hook.py" in cmd_c:
+                                    target_cmd = cmd_c
+                                    configured = True
+                                    break
+                            if configured:
+                                break
+                        if configured:
+                            break
+            else:
+                entry = doc.get("novarag-ambient-periphery") if isinstance(doc, dict) else None
+                if isinstance(entry, dict):
+                    pre = entry.get("PreInvocation") or []
+                    if isinstance(pre, list):
+                        for hk in pre:
+                            if isinstance(hk, dict) and "novarag_hook.py" in str(hk.get("command") or ""):
+                                target_cmd = str(hk.get("command") or "")
+                                configured = bool(entry.get("enabled", True))
+                                break
+            if target_cmd:
+                target_path = _extract_hook_script_path(target_cmd)
+                if target_path:
+                    target_exists = Path(target_path).is_file()
+        emit(
+            {
+                "format": "nova-estate-hook-status/v1",
+                "root": str(root),
+                "harness": harness,
+                "manual_wiring": manual_wiring,
+                "config_path": str(cfg_path),
+                "config_exists": cfg_path.is_file(),
+                "config_parse_error": parse_error,
+                "configured": configured,
+                "configured_command": target_cmd or None,
+                "configured_script_path": target_path,
+                "configured_script_exists": target_exists,
+                "recommended_script": str(hook_script),
+                "note": (
+                    f"Automatic hook install supports antigravity and codex; wire `{hook_script}` manually in {cfg_path.name} for {harness}."
+                    if manual_wiring
+                    else None
+                ),
+            }
+        )
+        return 0
+
+    if action == "install":
+        if harness not in ("antigravity", "codex"):
+            raise NovaEstateError(
+                f"Automatic hook wiring supports antigravity and codex hooks.json; for {harness}, wire `{hook_script}` manually.",
+                code="hook_harness_manual",
+            )
+        if not hook_script.is_file():
+            raise NovaEstateError(f"Hook script not found: {hook_script}", code="hook_script_missing")
+        backup_path: str | None = None
+        doc: dict[str, Any] = {}
+        if cfg_path.is_file():
+            try:
+                raw_cfg = cfg_path.read_text(encoding="utf-8-sig")
+                existing = json.loads(raw_cfg) if raw_cfg.strip() else {}
+            except (OSError, ValueError) as exc:
+                raise NovaEstateError(
+                    f"Refusing to overwrite malformed JSON in {cfg_path}: {exc}",
+                    code="hook_config_malformed",
+                ) from exc
+            if not isinstance(existing, dict):
+                raise NovaEstateError(
+                    f"Refusing to overwrite non-object JSON in {cfg_path}",
+                    code="hook_config_malformed",
+                )
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            bpath = cfg_path.with_name(f"{cfg_path.name}.bak-{stamp}")
+            shutil.copy2(cfg_path, bpath)
+            backup_path = str(bpath)
+            doc = dict(existing)
+
+        is_native = hook_script == (root / "integrations" / "novarag" / "novarag_hook.py")
+        aud = str(args.audience or "off_prem")
+        py_exe = "python" if os.name == "nt" else "python3"
+        if is_native:
+            cmd_str = (
+                f'{py_exe} -B -X utf8 "{hook_script.as_posix()}" '
+                f'--derived-dir "{(root / "derived" / "novarag").as_posix()}" '
+                f"--harness {harness} --audience {aud}"
+            )
+        else:
+            cmd_str = (
+                f'{py_exe} -B -X utf8 "{hook_script.as_posix()}" '
+                f'--estate-root "{root.as_posix()}" --harness {harness} --audience {aud}'
+            )
+
+        if harness == "codex":
+            hooks_section = doc.get("hooks")
+            if not isinstance(hooks_section, dict):
+                hooks_section = {}
+            else:
+                hooks_section = dict(hooks_section)
+            ups_raw = hooks_section.get("UserPromptSubmit")
+            ups_list = list(ups_raw) if isinstance(ups_raw, list) else []
+            updated = False
+            new_ups: list[Any] = []
+            for grp in ups_list:
+                if isinstance(grp, dict) and isinstance(grp.get("hooks"), list):
+                    sub_new = []
+                    grp_copy = dict(grp)
+                    for hk in grp["hooks"]:
+                        if isinstance(hk, dict) and "novarag_hook.py" in str(hk.get("command") or ""):
+                            sub_new.append({"type": "command", "command": cmd_str, "timeout": 5})
+                            updated = True
+                        else:
+                            sub_new.append(hk)
+                    grp_copy["hooks"] = sub_new
+                    new_ups.append(grp_copy)
+                else:
+                    new_ups.append(grp)
+            if not updated:
+                new_ups.append({"hooks": [{"type": "command", "command": cmd_str, "timeout": 5}]})
+            hooks_section["UserPromptSubmit"] = new_ups
+            doc["hooks"] = hooks_section
+        else:
+            doc["novarag-ambient-periphery"] = {
+                "enabled": True,
+                "PreInvocation": [{"type": "command", "command": cmd_str, "timeout": 5}],
+            }
+
+        atomic_json(cfg_path, doc)
+        smoke = _run_hook_smoke(root, "hey, good morning!")
+        emit(
+            {
+                "format": "nova-estate-hook-install/v1",
+                "root": str(root),
+                "harness": harness,
+                "config_path": str(cfg_path),
+                "backup_path": backup_path,
+                "command": cmd_str,
+                "restraint_smoke": smoke,
+                "passed": bool(smoke.get("ok")) and bool(smoke.get("silent")),
+            }
+        )
+        return 0 if (smoke.get("ok") and smoke.get("silent")) else 2
+
+    raise NovaEstateError(f"Unknown hook action: {action}")
+
+
 def command_doctor(args: argparse.Namespace) -> int:
     root, values, _ = load_configured_root(args.root)
     payload, healthy = _build_doctor_payload(root, values)
+    if getattr(args, "cognitive", False):
+        cog = _run_cognitive_doctor_checks(root)
+        payload["cognitive_doctor"] = cog
+        healthy = bool(healthy and cog.get("passed"))
+        payload["healthy"] = healthy
     emit(payload)
     return 0 if healthy else 2
 
@@ -3501,9 +4159,14 @@ def _apply_wake_answers(
         try:
             nr_mod = _load_novarag_module()
             rig = nr_mod.load_memory_rig(root)
-            for forbidden in ("api_key", "secret", "token", "raw_key", "key_value"):
-                if forbidden in rig_patch:
+            _forbidden_exact = {"api_key", "secret", "token", "raw_key", "key_value", "apikey", "password", "passwd", "credential"}
+            _forbidden_suffixes = ("_api_key", "_apikey", "_secret", "_token", "_password", "_passwd", "_key_value", "_raw_key")
+            for k_raw, v_raw in rig_patch.items():
+                k_low = str(k_raw).strip().lower()
+                if k_low in _forbidden_exact or k_low.endswith(_forbidden_suffixes):
                     raise NovaEstateError("Raw secrets are strictly forbidden in configure --answers memory_rig")
+                if isinstance(v_raw, str) and hasattr(nr_mod, "HARD_SECRET_RE") and nr_mod.HARD_SECRET_RE.search(v_raw):
+                    raise NovaEstateError("Raw secret values are strictly forbidden in configure --answers memory_rig")
             if "active_gear" in rig_patch or "active_rig" in rig_patch:
                 ag = str(rig_patch.get("active_gear") or rig_patch.get("active_rig")).strip().lower()
                 if ag == "gear2":
@@ -3636,10 +4299,8 @@ def _render_wake_terminal(payload: dict[str, Any]) -> str:
         lines.append(box_line(f"Continuity   : {seal}"))
     lines.extend(
         [
-            ml + (b_h * (width - 2)) + mr,
-            box_line("Permanent Prompt Library (file://):"),
-            box_line(f"  {pl_uri}"),
             bl + (b_h * (width - 2)) + br,
+            f"Permanent Prompt Library: {pl_uri}",
         ]
     )
     rendered = "\n".join(lines) + "\n"
@@ -3647,7 +4308,7 @@ def _render_wake_terminal(payload: dict[str, Any]) -> str:
 
 
 def command_configure(args: argparse.Namespace) -> int:
-    """Fast (<500ms) transactional partial-patch updater for settled/declined onboarding choices."""
+    """Fast transactional partial-patch updater for settled/declined onboarding choices."""
     t0 = time.perf_counter()
     root, values, paths = load_configured_root(args.root)
     raw_ans = args.answers.strip()
@@ -4210,6 +4871,46 @@ def command_orient(args: argparse.Namespace) -> int:
         elif wl_mode == "off" and edited_wiki_count >= 3:
             milestone_ready = "wiki_backup_only"
 
+    # Bounded <=30 ms fail-open organ freshness check (`Q-10`, `ARCH2-07`), strictly respecting `_detect_native_novarag`
+    organ_freshness: dict[str, Any] = {
+        "checked": 0,
+        "drifted_organs": [],
+        "detached_organs": [],
+        "auto_refreshed": False,
+        "notice": None,
+        "elapsed_ms": 0.0,
+    }
+    try:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import novarag_organs as nro  # noqa: WPS433
+
+        fr = nro.check_organs_freshness(root, wall_budget_ms=30.0)
+        drifted_o = list(fr.get("drifted_organs") or [])
+        detached_o = list(fr.get("detached_organs") or [])
+        organ_freshness["checked"] = int(fr.get("checked") or 0)
+        organ_freshness["drifted_organs"] = drifted_o
+        organ_freshness["detached_organs"] = detached_o
+        organ_freshness["budget_exhausted"] = bool(fr.get("budget_exhausted", False))
+        organ_freshness["elapsed_ms"] = float(fr.get("elapsed_ms") or 0.0)
+
+        has_native_cli = (root / "integrations" / "novarag" / "novarag.py").is_file()
+        rig_doc = _read_json_optional(root / "estate" / "memory-rig.json") or {}
+        active_rig = str(rig_doc.get("active_rig") or "instant").strip().lower()
+        if drifted_o:
+            if (not has_native_cli) and active_rig in ("instant", "gear2"):
+                # Portable `<1 s` instant rig ONLY: auto-refresh incrementally! NEVER run portable sync on a sovereign native estate!
+                import novarag_engine as nre  # noqa: WPS433
+
+                nre.sync_estate(root)
+                organ_freshness["auto_refreshed"] = True
+                organ_freshness["notice"] = f"[auto-refreshed drifted organs: {', '.join(drifted_o)}]"
+            else:
+                organ_freshness["notice"] = f"[drifted: {', '.join(drifted_o)} — run novarag sync]"
+    except Exception:
+        pass
+
     payload = {
         "format": "nova-estate-orient/v1",
         "root": str(root),
@@ -4218,6 +4919,7 @@ def command_orient(args: argparse.Namespace) -> int:
         "self": self_summary,
         "standing_holds": _extract_standing_holds(wiki_notes / "Standing Decisions and Holds.md"),
         "master_schedule": _extract_master_schedule(wiki_notes / "Master Automation and Task Schedule.md"),
+        "novarag_organs": organ_freshness,
         "milestone_ready": milestone_ready,
         "day7_milestone": {
             "status": day7_status,
@@ -4437,7 +5139,15 @@ def parser() -> argparse.ArgumentParser:
 
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--root")
+    doctor.add_argument("--cognitive", action="store_true", help="Also run 5 fast local cognitive courtroom health checks")
     doctor.set_defaults(function=command_doctor)
+
+    hook = commands.add_parser("hook", help="Inspect, opt-in install (with backup), or smoke-test the Soft-Eyes PreInvocation hook")
+    hook.add_argument("hook_action", choices=("status", "install", "test"))
+    hook.add_argument("--root")
+    hook.add_argument("--harness", choices=("antigravity", "codex", "claude-code", "gemini-cli"), default="antigravity")
+    hook.add_argument("--audience", choices=("off_prem", "local"), default="off_prem")
+    hook.set_defaults(function=command_hook)
 
     wake = commands.add_parser(
         "wake",
@@ -4455,7 +5165,7 @@ def parser() -> argparse.ArgumentParser:
 
     configure = commands.add_parser(
         "configure",
-        help="Fast (<500ms) partial-patch updater for onboarding preferences, memory rig, and boundary mounts",
+        help="Fast transactional partial-patch updater for onboarding preferences, memory rig, and boundary mounts",
     )
     configure.add_argument("--root")
     configure.add_argument("--answers", required=True, help="JSON string or file path with explicit partial-patch fields")

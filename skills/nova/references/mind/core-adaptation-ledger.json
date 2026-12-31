@@ -411,8 +411,8 @@
       "core": {
         "component_version": "2.0.0",
         "path": "references/mind/faculty-cores/cognitive-continuity.core.md",
-        "sha256": "0422C73B760194887F7FD4D6F589F5FFF76DB3F51F9518A634FB8CE05D634C22",
-        "bytes": 3760
+        "sha256": "FBF7204AC1BA2403B3EB2969AB1AB126FDD67BA92D1802DF95AC8CE3C6E176A6",
+        "bytes": 4127
       },
       "intentional_adaptations": [
         "Preserved governed task context while adding recognition-first autobiographical orientation.",
@@ -511,8 +511,8 @@
       "core": {
         "component_version": "2.0.0",
         "path": "references/mind/faculty-cores/knowledge-stewardship.core.md",
-        "sha256": "5E571BA0184F908C99DCBCCB2166DA60DABBAADEF2F6609C8E44264D58128AE8",
-        "bytes": 3758
+        "sha256": "C7F734E0B238552DB2FFB573F4A59B161EC7C30E28559F37CDADD244CCFB3AA5",
+        "bytes": 4323
       },
       "intentional_adaptations": [
         "Authored native 18th Faculty Core for semantic domain wisdom, inhabited-world orientation, source-collection routing, read-write symmetry, and stale-guidance fault-line revision.",

@@ -14,8 +14,9 @@ Working explanations, operational shelves, and synthesis notes in `Our Wiki`.
 
 ## Memory, Promptcraft & Thinking
 
-- [How Nova's memory and knowledge fit together](How%20Nova%27s%20memory%20and%20knowledge%20fit%20together.md) — how `Self`, `Our Wiki`, `Knowledge`, `Prompt Archive`, `Trance`, `Worldline`, `Commonplace`, `Rupert Giles`, `AnswerLayer`, and `Corkboard` divide labor.
-- [Trance and Open Reveries](Trance%20and%20Open%20Reveries.md) — bounded 8-Seed / 4-Hypothesis fermentation bench ([Dormant Archive](Trance%20Dormant%20Archive.md)).
+- [How Nova's memory and knowledge fit together](How%20Nova%27s%20memory%20and%20knowledge%20fit%20together.md) — how `Self`, `Our Wiki`, `NovaRAG + Soft Eyes`, Sovereign Organs, `Trance`, `Worldline`, `Commonplace`, `Rupert Giles`, `AnswerLayer`, and `Corkboard` divide labor.
+- [Living Memory and Archive Policies](Living%20Memory%20and%20Archive%20Policies.md) — charge-based admission, six epistemic vessels, living links, `N=1` Liminal Alcove poise, and cadence composting.
+- [Trance and Open Reveries](Trance%20and%20Open%20Reveries.md) — bounded 8-Seed / 4-Hypothesis + Liminal Alcove fermentation bench ([Dormant Archive](Trance%20Dormant%20Archive.md)).
 - [Why this notebook exists](Why%20this%20notebook%20exists.md) — shared Markdown custody for you and Nova.
 - [Promptcraft and Homoiconic Design](Promptcraft%20and%20Homoiconic%20Design.md) — density of desired idea per token and performance-seeded prompts.
 - [Keeping understanding beside evidence](Keeping%20understanding%20beside%20evidence.md) — separating source claims from our hypotheses and decisions.

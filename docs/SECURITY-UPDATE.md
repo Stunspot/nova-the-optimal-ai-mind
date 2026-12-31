@@ -1,4 +1,4 @@
-# Optional environment maintenance for Nova Free 7.0.0
+# Optional environment maintenance for Nova Free 7.1.0
 
 This edition includes the earlier PDF, network transport and note search repairs. Updating the package leaves separately configured environments in place. Use only the sections for tools you have enabled.
 
@@ -35,6 +35,6 @@ Commonplace combined search now starts with lexical retrieval, which works in an
 
 ## Confirm and recover
 
-Check that `LOADOUT-MANIFEST.json` at the installed root reports `product_version` 7.0.0 and matches the build you extracted. Then use the affected capability through its installed route. For Giles, read a known small PDF; for Commonplace, find a note you already saved. Do not create a new data estate to test an update. Existing local files, playback and supplied-file work remain available while an optional network environment is being repaired.
+Check that `LOADOUT-MANIFEST.json` at the installed root reports `product_version` 7.1.0 and matches the build you extracted. Then use the affected capability through its installed route. For Giles, read a known small PDF; for Commonplace, find a note you already saved. Do not create a new data estate to test an update. Existing local files, playback and supplied-file work remain available while an optional network environment is being repaired.
 
 Your data homes remain outside the installation. This repair adds no mandatory application encryption, retention policy or background service. Keep the access and backup arrangements appropriate to your own data. Uninstalling Nova preserves those user-owned records; deleting them is a separate deliberate action.

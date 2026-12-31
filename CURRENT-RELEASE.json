@@ -1,11 +1,11 @@
 {
   "schema": "nova-current-release-pointer/v2",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "repository": "Stunspot/nova-the-optimal-ai-mind",
-  "build_id": "nova-free-7.0.0-mind-2.0.0-20261225",
-  "release_tag": "v7.0.0",
-  "release_date": "2026-12-25",
-  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v7.0.0",
+  "build_id": "nova-free-7.1.0-mind-2.0.0-20261231",
+  "release_tag": "v7.1.0",
+  "release_date": "2026-12-31",
+  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v7.1.0",
   "pages_url": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "packaging": "unified-multi-host-zip",
   "supported_hosts": [
@@ -20,25 +20,25 @@
     "native_skill_count": 28,
     "prompt_archive_tool_count": 68,
     "portable_engines": [
-      "NovaRAG 4-plane associative memory (novarag_engine.py / novarag_hook.py)",
+      "NovaRAG v2.1 5-plane Soft-Eyes associative memory & sovereign organ interchange (novarag_organs.py / novarag_soft_eyes.py / novarag_engine.py / novarag_hook.py)",
       "Self proprioceptive index (self_index.py)",
-      "Knowledge & Prompt Archive search (knowledge_bridge.py)",
-      "Trance consolidation bench (trance_engine.py)",
-      "Housewarming Conversation & Observatory Workshop (nova_estate.py / wake_stage.py)"
+      "Knowledge & Prompt Archive search v2.1 with SQLite indexes & 300s TTL (knowledge_bridge.py)",
+      "Organ-aware Trance consolidation bench with N=1 Liminal Alcove poise (trance_engine.py)",
+      "Housewarming Conversation, deterministic hook/doctor rails & Observatory Workshop (nova_estate.py / wake_stage.py)"
     ]
   },
   "github_release_assets": {
     "state": "published",
     "unified_archive": {
-      "filename": "Nova.the.Optimal.AI.Free.v7.0.0.zip",
-      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v7.0.0/Nova.the.Optimal.AI.Free.v7.0.0.zip",
-      "sha256": "57975083814bcd0d4547c97ea247ae55af6a05366da9d3fdc172f50b3b4a5540",
-      "bytes": 82029622,
+      "filename": "Nova.the.Optimal.AI.Free.v7.1.0.zip",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v7.1.0/Nova.the.Optimal.AI.Free.v7.1.0.zip",
+      "sha256": "659af21ee96bb4524c7ef694875e9f08f6958b5701861f12d97d55d9034c8a31",
+      "bytes": 82161212,
       "integrity_verification": "Bundled SHA256SUMS.txt inside the ZIP; optional external .sha256 release attachment."
     }
   },
   "baseline_release": {
-    "version": "6.1.1",
-    "previous_repo_pointer": "6.0.2"
+    "version": "7.0.0",
+    "previous_repo_pointer": "7.0.0"
   }
 }

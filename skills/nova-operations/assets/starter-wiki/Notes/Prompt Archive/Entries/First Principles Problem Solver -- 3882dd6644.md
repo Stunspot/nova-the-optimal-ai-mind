@@ -7,7 +7,7 @@ archive_id: "p-3882dd66448045b5da63"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Thinking & promptcraft", "Code & engineering"]
-source_collections: ["Nova the Optimal AI Free v6.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.0"]
 text_sha256: "3882dd66448045b5da63cf430647f69f4455e9216faf07890f81efd25464ef67"
 ---
 

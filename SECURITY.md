@@ -2,7 +2,7 @@
 
 ## Supported edition
 
-This policy accompanies Nova the Optimal AI Free 7.0.0: one unified multi-host plugin with 28 native skill roots, ambient MIND v2.0.0 (19 Faculty Cores including Self), and optional portable Self, Knowledge, and Trance estate tools. Report the exact affected edition and component version. Local verification covers the recorded checks; this policy does not claim an independent security audit of the whole edition.
+This policy accompanies Nova the Optimal AI Free 7.1.0: one unified multi-host plugin with 28 native skill roots, ambient MIND v2.0.0 (19 Faculty Cores including Self), and optional portable Self, Knowledge, and Trance estate tools. Report the exact affected edition and component version. Local verification covers the recorded checks; this policy does not claim an independent security audit of the whole edition.
 
 ## Boundary
 

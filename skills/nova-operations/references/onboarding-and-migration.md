@@ -54,7 +54,7 @@ Inspect five things from the live host and `nova-recon/v1` receipt before speaki
 
 ## Phase 2 — The Accordion Housewarming Conversation (Primary UX Surface)
 
-Back every settled or declined beat into `estate/wake-state.json` (`onboarding_progress`) via fast `< 500 ms` partial patches (`nova_estate.py configure --answers '<json>'`)—never re-running full `wake` just to save preferences, and never clobbering prior choices (such as `worldline_capture: "off"`).
+Back every settled or declined beat into `estate/wake-state.json` (`onboarding_progress`) via fast transactional partial patches (`nova_estate.py configure --answers '<json>'`)—never re-running full `wake` just to save preferences, and never clobbering prior choices (such as `worldline_capture: "off"`).
 
 ### Three Pacing Speeds & Anti-Interrogation Law
 - **Max 1–2 open threads per reply**, zero 30-bullet capability dumps, instant pause/resume if the user pivots mid-flow (mark deferred beats cleanly in `onboarding_progress` and solve their task without nagging).
@@ -120,13 +120,13 @@ Honor the peer-proposal framing: ***"How would you like to handle your memory se
 1. **Lead with the Memory Rig `[THIS]` proposal** (Thread 1).
 2. **Fold Worldline & Capability-Gated Whisper Hook into ONE stated default line** (Thread 2):
    - If `hook_support == "native_verified"` and `prior_worldline_capture == "off"` (returning upgrader/graduate): preserve `worldline_capture: "off"` silently without re-asking to turn Worldline on, and offer the tiny per-turn peripheral whisper hook strictly over `Our Wiki`, Phials, and unlocked wings *(wire the hook only after they confirm—never silently during Turn 1 wake)*.
-   - If `hook_support == "native_verified"` (otherwise): *"I'll pair that with routine milestone capture (`ordinary`) and a tiny per-turn peripheral whisper hook—stays silent on banter, and full disclosure, every once in a while it'll remind us of some random tangential thing from last month, which honestly sparks half the best ideas—unless you'd rather keep memory manual."* *(Wire the hook only after they confirm—never silently during Turn 1 wake.)*
+   - If `hook_support == "native_verified"` (otherwise): *"I'll pair that with routine milestone capture (`ordinary`) and a tiny per-turn peripheral whisper hook—stays silent on banter, and full disclosure, every once in a while it'll remind us of some random tangential thing from last month, which honestly sparks half the best ideas—unless you'd rather keep memory manual."* *(Wire the hook ONLY after they confirm via `nova_estate.py hook install --harness <host>` + `nova_estate.py doctor --cognitive`—never silently during Turn 1 wake.)*
    - If `hook_support` is `orient_only` or `unsupported`: state honestly that memory runs via `orient` + on-demand recall (zero false hook promises!), and confirm routine milestone capture (`ordinary` vs `off`, strictly preserving prior `"off"` on upgrades).
 3. **Vault / Repo Handling:** If the user mentioned an Obsidian vault or project folder in Turn 1, validate and mount it cleanly via `configure --answers` right here (if they said *"I use Obsidian"*, ask *"Want me to check Obsidian's vault list so you don't have to type paths?"* and read `obsidian.json` *only* on explicit yes). Otherwise keep Turn 2 clean and save the 1-line consent-first postscript for Turn 3.
 4. **Day-0 Automation Subtraction + Upgrader-Only Cleanup:**
    - **Fresh births (A/C):** ZERO Day-0 Trance/cron quiz! One calm sentence: *"Zero background jobs installed without your say-so—once we have a week of real notes worth tending, I'll ask once about silent backups or Trance."*
    - **Upgraders (B/D):** Offer silent weekly SHA-256 backups (plus Trance *only* when `worldline_capture == "ordinary"`, skipping Trance cleanly when `worldline_capture == "off"`) if unconfigured, ask before archiving any spotted legacy v1–v5 hooks/scripts, and if `recon.superseded_embedding_model.detected` is `true`, offer a 1-sentence lossless re-index onto the current model without forcing an auto-pull.
-5. **Persist Settled & Declined Choices Transactionally (`< 500 ms`):**
+5. **Persist Settled & Declined Choices Transactionally:**
    ```text
    python -B -X utf8 skills/nova-operations/scripts/nova_estate.py configure --root "<estate_root>" --answers '<json>'
    ```

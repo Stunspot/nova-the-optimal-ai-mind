@@ -7,7 +7,7 @@ archive_id: "p-d26d884aa1e32779d4e6"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Research & learning", "Life & practical help", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v6.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.0"]
 text_sha256: "d26d884aa1e32779d4e6fc74aa6352dae921ffb54b85bd8bd936dd0436a40801"
 ---
 

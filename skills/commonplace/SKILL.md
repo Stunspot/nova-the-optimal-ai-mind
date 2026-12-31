@@ -34,7 +34,7 @@ Begin with model-free lexical search for names, phrases, IDs, and known-item rec
 
 Concordance is derived and bound to canonical workspace, generation, snapshot, and index digests; report stale, unavailable, scope-denied, or degraded states plainly. Use `context` only when bounded synthesis materially helps (marked `canonical:false`).
 
-Use `federated-search` when a question spans structured owners (**Commonplace, Dunbar, Corkboard, Dennis, Continuity**, or route-only **Striving**). For living Markdown notes, `Our Wiki`, exact prompts (`Prompt Archive`), or user-mounted text folders, use **`nova_estate.py run knowledge -- search "<query>"`** instead. For chronological or projectless recall, use **`nova_estate.py worldline browse --search "<topic>"`**. Keep each owner's status and sensitivity distinct; missing, partial, degraded, stale, and empty-current are different outcomes.
+Use `federated-search` when a question spans structured owners (**Commonplace, Dunbar, Corkboard, Dennis, Continuity**, or route-only **Striving**). Active, non-restricted Commonplace records and their native `relations` also project strictly into NovaRAG's `local_only` `P2` shard (never off-prem `ordinary` shards) so local associative recall stays fresh without leaking private clippings. For living Markdown notes, `Our Wiki`, exact prompts (`Prompt Archive`), or user-mounted text folders, use **`nova_estate.py run knowledge -- search "<query>"`** instead. For chronological or projectless recall, use **`nova_estate.py worldline browse --search "<topic>"`**. Keep each owner's status and sensitivity distinct; missing, partial, degraded, stale, and empty-current are different outcomes.
 
 ## Inspect time, propose promotions, and forget safely
 

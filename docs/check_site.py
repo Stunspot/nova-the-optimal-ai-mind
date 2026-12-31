@@ -41,7 +41,7 @@ def check_page(path: Path) -> list[str]:
     failures: list[str] = []
     text = path.read_text(encoding="utf-8")
     parser = PageParser(); parser.feed(text)
-    if "Nova the Optimal AI Free 7.0.0" not in text:
+    if "Nova the Optimal AI Free 7.1.0" not in text:
         failures.append("missing current edition footer")
     if parser.html_lang != "en": failures.append("missing html lang=en")
     if parser.h1_count != 1: failures.append(f"expected one h1, found {parser.h1_count}")

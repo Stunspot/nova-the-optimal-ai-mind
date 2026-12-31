@@ -1,13 +1,12 @@
 {
   "name": "nova-the-optimal-ai",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "description": "Nova the Optimal AI Free: one vivid Nova front door, ambient MIND, governed continuity, projects, personal knowledge, and twenty-seven native practical capabilities.",
   "author": {
     "name": "Collaborative Dynamics",
     "url": "https://collaborative-dynamics.com"
   },
   "homepage": "https://collaborative-dynamics.com",
-  "documentationUrl": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "license": "SEE LICENSE.md AND THIRD-PARTY-NOTICES.md",
   "keywords": [
     "nova",
@@ -23,7 +22,7 @@
   "interface": {
     "displayName": "Nova the Optimal AI",
     "shortDescription": "💠 Adaptive generalist: problem-solving, wit, and craft.",
-    "longDescription": "Give Nova the real thing you need done. Free 7.0.0 combines the governing Nova persona, ambient MIND v2.0.0 (19 Faculties including Self), portable Knowledge & Trance memory, optional governed continuity, coding and paired verification, research and retrieval, editable office work and review, IT diagnosis, privacy, language, career workflows, reminders, and people context without a required local model, hook, daemon, embeddings, or vector database.",
+    "longDescription": "Give Nova the real thing you need done. Free 7.1.0 combines the governing Nova persona, ambient MIND v2.0.0 (19 Faculties including Self), portable NovaRAG Soft-Eyes memory, Knowledge & Trance, optional governed continuity, coding and paired verification, research and retrieval, editable office work and review, IT diagnosis, privacy, language, career workflows, reminders, and people context without a required local model, hook, daemon, embeddings, or vector database.",
     "developerName": "Collaborative Dynamics",
     "category": "Productivity",
     "capabilities": [
@@ -41,14 +40,13 @@
       "Ask Nova to help me decide what actually matters here.",
       "Ask Nova to take me on the optional ninety-second tour."
     ],
-    "privacyPolicyURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/trust.html",
-    "termsOfServiceURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/notices.html",
     "screenshots": [
-      "./docs/assets/nova-social-card.jpg",
-      "./docs/assets/nova-mind-readme-hero.png"
-    ]
+      "./docs/assets/nova-social-card.jpg"
+    ],
+    "privacyPolicyURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/trust.html",
+    "termsOfServiceURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/notices.html"
   },
-  "build_id": "nova-free-7.0.0-mind-2.0.0-20261225",
+  "build_id": "nova-free-7.1.0-mind-2.0.0-20261231",
   "interaction_repair": {
     "kind": "edit",
     "effect": "restored_behavior",
@@ -61,21 +59,22 @@
   "mind_architecture_update": {
     "kind": "update",
     "effect": "new_capability",
-    "baseline_version": "6.1.1",
-    "target_version": "7.0.0",
+    "baseline_version": "7.0.0",
+    "target_version": "7.1.0",
     "mind_version": "2.0.0",
     "faculty_core_count": 19,
     "added_faculty_core": "self",
     "packaging": "unified-multi-host-zip",
     "highlights": [
-      "Portable NovaRAG 4-plane associative peripheral memory (novarag_engine.py + novarag_hook.py) with physically separated ordinary/local SQLite shards and three hardware-aware memory setups: Instant Local (0 MB default), optional Private Local Semantic (loopback Ollama num_ctx=2048), and optional Cloud-Assisted Semantic (BYO API key with hard local_only on-device privacy fence)",
-      "Housewarming Conversation onboarding & upgrading (onboarding-and-migration.md) with <250ms read-only recon across 6 Arrival Flavors (Greenfield, Brownfield, Legacy v1-v6.x Upgrade, Lossless In-Place Free->Emergent Graduation with downgrade protection, Multi-Host Join under concurrent SQLite WAL mode, and Point Refresh) plus <500ms transactional configure --answers and earned Day-7 milestones in orient",
-      "Zero-Form live-syncing Observatory Workshop stage (wake_stage.py) with edge-to-edge cover framing, obsidian/brass scrollbars, durable file:// Prompt Library launcher, and headless wake --ui terminal",
-      "Hardened knowledge_bridge.py large-vault controls (default_search: false opt-out, --all/--scope, optional refresh_min_interval_s TTL debouncing with lock-free read-only pre-check, incremental --refresh, --no-refresh) and cross-edition starter-hashes.json continuity",
-      "Full Free-edition Active Shelf parity sweep across all 28 bundled skills: TestForge 2.0.5, Beryl 0.6.3, CIO 0.4.3, OMNARA 1.5.2, Dennis 0.6.2, AnswerLayer 0.5.2, Privacy Redline 0.2.2, Agent Swarm Orchestration 0.3.4, and Oracle Reading 0.2.1 with pypdf 6.21.2 + typing_extensions 4.15.0",
-      "Scoped Turn-0 visual craft defaults in rules/AGENTS.md and How Nova Works.md + expanded persona-free working Prompt Library tool rack (68 tools in Free including Phial Forge; 118 tools in Emergent)",
-      "Portable nova-operations v4.0.0 ergonomics (recon, wake, configure, memory, orient, mark, SHA-256 backup-wiki excluding local-secrets, launch_detached.py) + mandatory TestForge reflex"
+      "Portable NovaRAG v2.1 Soft-Eyes Metropolis 5-plane associative peripheral memory (novarag_engine.py, novarag_organs.py, novarag_soft_eyes.py, novarag_hook.py) with auto-discovered sovereign organs (Archive Loom P3, Lucerna, Omnara Research, Praxis Ledger, plus local-only Dunbar, Project Records, Pursuits), 12 epistemic roles, strict tripwire purity, N=1 Liminal Alcove poise, and physically separated ordinary/local SQLite shards",
+      "Portable living-memory P2 parity: rolling Worldline (memory/continuity-v2/) raw_trace compilation, strictly local_only Commonplace (memory/commonplace/) compilation, and compartment-pure native intra-organ structural edge projection (wiki_links, worldline_chronology, lucerna_forest, praxis_ledger, omnara_lineage, commonplace_relations, dunbar_relations, project_records, pursuits_ledger)",
+      "Housewarming Conversation onboarding & upgrading (onboarding-and-migration.md) with <250ms read-only recon across 6 Arrival Flavors, fast transactional configure --answers (with broadened secret-key rejection), opt-in nova_estate.py hook {status,install,test}, pure-local 5-check doctor --cognitive, and additive Living Memory and Archive Policies.md",
+      "Zero-Form live-syncing Observatory Workshop stage (wake_stage.py) with durable file:// Prompt Library launcher and unclipped headless wake --ui terminal",
+      "Hardened Knowledge Bridge v2.1 (chunks(path)/collection indexes, single-pass os.scandir(), lock-free unchanged search outside BEGIN IMMEDIATE, O(log N) rowid FTS5 deletes, 300s prompt-archive TTL), FTS-first NovaRAG CTE excluding retired crystals, WAL-safe organ reads, and Windows CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW fixes in launch_detached.py and omnara-deep-research",
+      "Full Free-edition Active Shelf parity sweep across all 28 bundled skills: TestForge 2.0.5, Beryl 0.6.3, CIO 0.4.3, OMNARA 1.5.2 (with Windows CREATE_NO_WINDOW fix), Dennis 0.6.2, AnswerLayer 0.5.2, Privacy Redline 0.2.2, Agent Swarm Orchestration 0.3.4, and Oracle Reading 0.2.1 with pypdf 6.21.2 + typing_extensions 4.15.0",
+      "Portable nova-operations v4.1.0 ergonomics (recon, wake, configure, memory, hook, doctor --cognitive, orient, mark, SHA-256 backup-wiki excluding local-secrets, launch_detached.py) + mandatory TestForge reflex"
     ]
   },
+  "documentationUrl": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "repository": "https://github.com/Stunspot/nova-the-optimal-ai-mind"
 }

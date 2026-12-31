@@ -31,7 +31,7 @@ python -B -X utf8 scripts/wake_stage.py --detached [--root "<absolute root>"] [-
 
 `wake` runs transactionally through `waking` → `snapshotting` (for upgrades) → `incorporating` (preserving every existing note, prompt, Worldline episode, custom Phial, and custom boundary additively while merging new Emergent `giles`/`sources.json` collections on Free → Emergent graduation and blocking accidental Free-over-Emergent downgrade) → `stretching` (`Self` safe auto-discovery under WAL concurrency) → `indexing` (`Knowledge` FTS5 + `Prompt Archive` rebuild + `Trance` bootstrap + portable `NovaRAG` compile & zero-network `instant` dual-shard sync) → `verifying` (`doctor` + `self audit`) → `asking` (returning only genuinely unsettled/undismissed choices in `open_questions`) → `ready` (`nova-wake-state/v2`).
 
-Apply settled or explicitly declined user choices transactionally in `< 500 ms` **without** re-running full `wake` or clobbering omitted preferences (such as `worldline_capture: "off"`):
+Apply settled or explicitly declined user choices transactionally **without** re-running full `wake` or clobbering omitted preferences (such as `worldline_capture: "off"`):
 
 ```text
 python -B -X utf8 scripts/nova_estate.py configure [--root "<absolute root>"] --answers '<json or file>'
@@ -45,10 +45,10 @@ Run the read-only status path first:
 
 ```text
 python -B -X utf8 scripts/nova_estate.py status
-python -B -X utf8 scripts/nova_estate.py doctor
+python -B -X utf8 scripts/nova_estate.py doctor [--cognitive]
 ```
 
-`status` reports Cognitive Continuity read and mutation support, canonical Commonplace verification, Concordance freshness, and whether additive selectors (such as `NOVA_SELF_HOME`) require `upgrade`. Never reset the harness, delete unrelated plugins, or erase state as a diagnostic shortcut.
+`status` reports Cognitive Continuity read and mutation support, canonical Commonplace verification, Concordance freshness, and whether additive selectors (such as `NOVA_SELF_HOME`) require `upgrade`. Add `--cognitive` to `doctor` for a `< 2 s` pure-local cognitive self-check (banter restraint, tripwire purity, privacy fence, shard/registry pointers, and organ freshness). Never reset the harness, delete unrelated plugins, or erase state as a diagnostic shortcut.
 
 ## Everyday Ergonomics (`orient`, `mark`, `backup-wiki`, `launch_detached`)
 
@@ -69,9 +69,9 @@ python -B -X utf8 scripts/launch_detached.py --wait-port <PORT> --cmd <executabl
 python -B -X utf8 scripts/launch_detached.py --reveal "<path>"
 ```
 
-## Portable NovaRAG & Hardware-Aware Memory Rig (`recon`, `memory`, `run novarag`)
+## Portable NovaRAG Soft-Eyes Metropolis & Hardware-Aware Memory Rig (`recon`, `memory`, `run novarag`, `hook`)
 
-Portable 4-plane compiled-cognition memory (`P0` doorways & static privacy stubs, `P1` active skills / 19 MIND Faculty Cores / Prompt Archive tools, `P2` Our Wiki / Watch Triggers / Trance / Standing Holds / user crystals, `P3` declarative `memory/novarag/registry.json` mounts) built into physically split immutable SQLite shards (`novarag_ordinary` vs `novarag_local`, zero restricted/secret rows):
+Portable 5-plane compiled-cognition memory (`P0` doorways & static privacy stubs, `P1` active skills / 19 MIND Faculty Cores / Prompt Archive tools, `P2` Our Wiki / Living Memory & Archive Policies / Watch Triggers / Trance + Liminal Alcove + negative-evidence scars / Standing Holds / rolling Worldline episodes / local-only Commonplace records / user crystals, `P_canopy` auto-discovered sovereign organs [Lucerna, Omnara Research, Praxis Ledger, plus local-only Dunbar, Project Records, Pursuits] and plugged Yammerknit organs, `P3` inline archive pools such as Archive Loom) with 12 explicit epistemic roles, native intra-organ structural edge projection, and physically split immutable SQLite shards (`novarag_ordinary` vs `novarag_local`, zero restricted/secret rows):
 
 ```text
 # Passive cross-OS hardware & memory-rig probe (<250ms, read-only, boolean-only API key check)
@@ -87,16 +87,27 @@ python -B -X utf8 scripts/nova_estate.py memory [--root "<absolute root>"] test 
 # Store an optional BYO API key outside Our Wiki/, memory/, and estate/ (excluded from backups; pipe on stdin)
 python -B -X utf8 scripts/nova_estate.py memory [--root "<absolute root>"] set-key --provider gemini --key-stdin
 
-# Compile, sync, query, browse, drill, slice, or check drift across dual shards
+# Compile, sync, plug in archive organs, query, browse, drill, slice, or check drift across dual shards
+# Archive Loom vaults are auto-discovered into P3 by default (active multi-cluster Yammerknit meshes + concept bridges);
+# plug any additional Yammerknit archive organ (movies, papers, custom vaults) into P2/P3 with `mount`.
 python -B -X utf8 scripts/nova_estate.py run novarag -- compile --json
 python -B -X utf8 scripts/nova_estate.py run novarag -- sync --json
-python -B -X utf8 scripts/nova_estate.py run novarag -- dock "<query>" [--audience off_prem|local] [--plane P0|P1|P2|P3] [--limit 6] --json
-python -B -X utf8 scripts/nova_estate.py run novarag -- browse [--plane P0|P1|P2|P3] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- mount "<archive folder or sqlite shard>" [--id <name>] [--plane P3|P2] [--compartment ordinary|local_only] [--sync] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- unmount <id-or-path> [--sync] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- plug "<organ folder or manifest>" [--sync] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- unplug <organ_id> [--sync] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- engage <organ_id> "<query>" [--audience off_prem|local] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- mounts --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- dock "<query>" [--audience off_prem|local] [--plane P0|P1|P2|P_canopy|P3] [--limit 6] --json
+python -B -X utf8 scripts/nova_estate.py run novarag -- browse [--plane P0|P1|P2|P_canopy|P3] --json
 python -B -X utf8 scripts/nova_estate.py run novarag -- drill <cluster_id> [--audience off_prem|local] --json
 python -B -X utf8 scripts/nova_estate.py run novarag -- slice --topic "<query>" --out "<path.sqlite3>" [--limit 40] --json
 python -B -X utf8 scripts/nova_estate.py run novarag -- status --drift --json
 
-# Optional per-turn peripheral whisper hook (antigravity | claude-code | codex | gemini-cli)
+# Optional opt-in per-turn Soft-Eyes peripheral hook (antigravity | codex | claude-code | gemini-cli)
+python -B -X utf8 scripts/nova_estate.py hook status --harness antigravity
+python -B -X utf8 scripts/nova_estate.py hook install --harness antigravity --audience off_prem
+python -B -X utf8 scripts/nova_estate.py hook test
 python -B -X utf8 scripts/novarag_hook.py --estate-root "<absolute root>" --harness antigravity --audience off_prem
 ```
 

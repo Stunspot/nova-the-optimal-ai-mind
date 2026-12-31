@@ -49,6 +49,7 @@ IMPORTANCE_KEYWORDS = {
 TOKEN_RE = re.compile(r"[a-z0-9]{4,}")
 SEED_HEADING_RE = re.compile(r"^###\s+(S-(\d{4}-\d{2}-\d{2})[a-z0-9-]*)\s*[·:\-–—]?\s*(.*)$")
 HYP_HEADING_RE = re.compile(r"^###\s+(H-(\d{4}-\d{2}-\d{2})[a-z0-9-]*)\s*[·:\-–—]?\s*(.*)$")
+LIMINAL_HEADING_RE = re.compile(r"^###\s+(L-(\d{4}-\d{2}-\d{2})[a-z0-9-]*)\s*[·:\-–—]?\s*(.*)$")
 DATE_TRIGGER_RE = re.compile(r"\b(?:recheck|check due|due|review by)[:\s`]+(\d{4}-\d{2}-\d{2})\b", re.IGNORECASE)
 
 
@@ -387,17 +388,48 @@ def parse_reveries_bench(estate_root: Path, now: datetime) -> dict[str, Any]:
             "path": bench_path.as_posix(),
             "open_seeds": [],
             "working_hypotheses": [],
+            "liminal_tells": [],
+            "liminal_count": 0,
             "seeds_due_compost": [],
             "due_checks": [],
         }
     text = bench_path.read_text(encoding="utf-8", errors="replace")
     seeds: list[dict[str, Any]] = []
     hyps: list[dict[str, Any]] = []
+    liminals: list[dict[str, Any]] = []
     due_compost: list[dict[str, Any]] = []
     due_checks: list[dict[str, Any]] = []
+    in_liminal_section = False
 
     for line_no, line in enumerate(text.splitlines(), start=1):
-        sm = SEED_HEADING_RE.match(line.strip())
+        st_ln = line.strip()
+        if st_ln.startswith("## "):
+            in_liminal_section = "liminal alcove" in st_ln.lower()
+            continue
+        lm = LIMINAL_HEADING_RE.match(st_ln)
+        if lm:
+            liminals.append(
+                {
+                    "id": lm.group(1),
+                    "date": lm.group(2),
+                    "title": lm.group(3).strip(),
+                    "line": line_no,
+                    "action_voting_weight": 0,
+                }
+            )
+            continue
+        if in_liminal_section and st_ln.startswith("### "):
+            liminals.append(
+                {
+                    "id": f"L-line-{line_no}",
+                    "date": "",
+                    "title": st_ln[4:].strip(),
+                    "line": line_no,
+                    "action_voting_weight": 0,
+                }
+            )
+            continue
+        sm = SEED_HEADING_RE.match(st_ln)
         if sm:
             sid, dstr, title = sm.group(1), sm.group(2), sm.group(3).strip()
             dt = parse_iso(dstr)
@@ -407,7 +439,7 @@ def parse_reveries_bench(estate_root: Path, now: datetime) -> dict[str, Any]:
             if age_days >= SEED_COMPOST_DAYS:
                 due_compost.append(item)
             continue
-        hm = HYP_HEADING_RE.match(line.strip())
+        hm = HYP_HEADING_RE.match(st_ln)
         if hm:
             hyps.append({"id": hm.group(1), "date": hm.group(2), "title": hm.group(3).strip(), "line": line_no})
             continue
@@ -415,7 +447,7 @@ def parse_reveries_bench(estate_root: Path, now: datetime) -> dict[str, Any]:
         if dm:
             due_dt = parse_iso(dm.group(1))
             if due_dt and due_dt <= now:
-                due_checks.append({"due_date": dm.group(1), "line": line_no, "excerpt": line.strip()[:160]})
+                due_checks.append({"due_date": dm.group(1), "line": line_no, "excerpt": st_ln[:160]})
 
     return {
         "present": True,
@@ -424,11 +456,45 @@ def parse_reveries_bench(estate_root: Path, now: datetime) -> dict[str, Any]:
         "max_open_seeds": MAX_OPEN_SEEDS,
         "hypothesis_count": len(hyps),
         "max_hypotheses": MAX_WORKING_HYPOTHESES,
+        "liminal_count": len(liminals),
         "open_seeds": seeds,
         "working_hypotheses": hyps,
+        "liminal_tells": liminals,
         "seeds_due_compost": due_compost,
         "due_checks": due_checks,
     }
+
+
+def scan_organs_for_trance(estate_root: Path) -> dict[str, Any]:
+    """Fail-open zero-token check of sovereign memory organs for Trance preflight & intra-organ tending."""
+    out: dict[str, Any] = {
+        "available": False,
+        "checked": 0,
+        "drifted_organs": [],
+        "detached_organs": [],
+        "tending_guidance": [
+            "Maintain native intra-organ links (2-3 sharp links at intake when genuine peers exist; 0 for N=1 loners).",
+            "Park lone N=1 tells in Liminal Alcove at action_voting_weight=0 until independent parallax arrives.",
+            "Preserve authored synthesis notes; queue drifted crystals for deliberate re-knitting instead of blind overwrites.",
+        ],
+    }
+    try:
+        import sys as _sys
+
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in _sys.path:
+            _sys.path.insert(0, scripts_dir)
+        import novarag_organs as nro  # noqa: WPS433
+
+        fr = nro.check_organs_freshness(estate_root, wall_budget_ms=50.0)
+        out["available"] = True
+        out["checked"] = int(fr.get("checked") or 0)
+        out["drifted_organs"] = list(fr.get("drifted_organs") or [])
+        out["detached_organs"] = list(fr.get("detached_organs") or [])
+        out["elapsed_ms"] = float(fr.get("elapsed_ms") or 0.0)
+    except Exception:
+        pass
+    return out
 
 
 def scan_recent_wiki_arrivals(estate_root: Path, since: datetime) -> list[dict[str, Any]]:
@@ -522,6 +588,7 @@ def cmd_preflight(args: argparse.Namespace, estate_root: Path) -> int:
     arrivals = scan_recent_wiki_arrivals(estate_root, last_dt)
     bench = parse_reveries_bench(estate_root, now)
     triggers = scan_watch_triggers(estate_root, now)
+    organs = scan_organs_for_trance(estate_root)
 
     reasons: list[str] = []
     if len(new_episodes) >= args.min_episodes:
@@ -529,11 +596,13 @@ def cmd_preflight(args: argparse.Namespace, estate_root: Path) -> int:
     if arrivals:
         reasons.append(f"{len(arrivals)} recent Wiki/Lucerna arrival(s)")
     if bench.get("seeds_due_compost"):
-        reasons.append(f"{len(bench['seeds_due_compost'])} Seed(s) past 21-day compost threshold")
+        reasons.append(f"{len(bench['seeds_due_compost'])} Seed(s) past compost threshold")
     if bench.get("due_checks"):
         reasons.append(f"{len(bench['due_checks'])} prediction check(s) due")
     if triggers.get("tripped"):
         reasons.append(f"{len(triggers['tripped'])} Watch Trigger(s) due for re-probe")
+    if organs.get("drifted_organs"):
+        reasons.append(f"{len(organs['drifted_organs'])} drifted memory organ(s): {', '.join(organs['drifted_organs'])}")
 
     should_wake = len(reasons) > 0
     payload = {
@@ -544,8 +613,10 @@ def cmd_preflight(args: argparse.Namespace, estate_root: Path) -> int:
         "new_episode_count": len(new_episodes),
         "recent_arrival_count": len(arrivals),
         "seeds_due_compost": len(bench.get("seeds_due_compost", [])),
+        "liminal_tell_count": int(bench.get("liminal_count", 0)),
         "due_prediction_checks": len(bench.get("due_checks", [])),
         "tripped_watch_triggers": len(triggers.get("tripped", [])),
+        "drifted_organs": list(organs.get("drifted_organs", [])),
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     return 0
@@ -593,6 +664,7 @@ def cmd_deal(args: argparse.Namespace, estate_root: Path) -> int:
     arrivals = scan_recent_wiki_arrivals(estate_root, now - timedelta(hours=48))
     bench = parse_reveries_bench(estate_root, now)
     triggers = scan_watch_triggers(estate_root, now)
+    organs = scan_organs_for_trance(estate_root)
 
     # Longest-uninspected rotated workflow (if any registered)
     rotated_workflow = None
@@ -610,6 +682,7 @@ def cmd_deal(args: argparse.Namespace, estate_root: Path) -> int:
         "recent_arrivals_48h": arrivals,
         "reveries_bench": bench,
         "watch_triggers": triggers,
+        "organs_status": organs,
         "rotated_workflow": rotated_workflow,
     }
     print(json.dumps(payload, indent=2, ensure_ascii=False))

@@ -1,4 +1,4 @@
-# Nova the Optimal AI — Free 7.0.0
+# Nova the Optimal AI — Free 7.1.0
 
 [![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=collaborative-dynamics%2Fnova-the-optimal-ai&metric=release&format=svg)](https://hol.org/registry/plugins/collaborative-dynamics%2Fnova-the-optimal-ai)
 
@@ -6,21 +6,21 @@
 
 Bring me the repository that is on fire, the research question that refuses to sit still, the office file breeding revisions in the dark, or the decision everyone is politely avoiding. Nova is one sharp, playful generalist: useful before the tour, accountable through the finish, and considerably less interested in making you admire her filing system than older agents were.
 
-Free 7.0.0 is the foundation-and-agent edition. Nova arrives as one plugin with one front door. MIND is Nova's basic cognitive architecture in every edition—not an add-on, alternate persona, or separate product; its nineteen Faculty Cores (MIND 2.0.0, including Self and Knowledge Stewardship) are nested depth, not nineteen extra bots or menu items. Twenty-seven sibling capabilities supply durable craft for coding, verification, research, retrieval, office work, IT, privacy, language, career work, continuity, project governance, deliberate personal knowledge, reminders, people context, and long-running goals.
+Free 7.1.0 is the foundation-and-agent edition. Nova arrives as one plugin with one front door. MIND is Nova's basic cognitive architecture in every edition—not an add-on, alternate persona, or separate product; its nineteen Faculty Cores (MIND 2.0.0, including Self and Knowledge Stewardship) are nested depth, not nineteen extra bots or menu items. Twenty-seven sibling capabilities supply durable craft for coding, verification, research, retrieval, office work, IT, privacy, language, career work, continuity, project governance, deliberate personal knowledge, reminders, people context, and long-running goals.
 
 Ordinary work requires no Ollama service, embedding model, vector database, prompt hook, daemon, onboarding interview, or persistent data setup. That entire Rube Goldberg annex has been thanked for its service and shown the door.
 
-Free 7.0.0 keeps Project Bridge and OMNARA Reading Room for source-bound project and research review, with Beryl and Knowledge Desk for device evidence and retained reading. Open Project Bridge to see what can move your projects forward and what depends on it. Follow an OMNARA report from its conclusions into the passages behind them. Compare computer observations with their original logs in Beryl, or find and read retained material in Knowledge Desk. Ask Nova in conversation to prepare or change the work, then refresh the relevant companion.
+Free 7.1.0 keeps Project Bridge and OMNARA Reading Room for source-bound project and research review, with Beryl and Knowledge Desk for device evidence and retained reading. Open Project Bridge to see what can move your projects forward and what depends on it. Follow an OMNARA report from its conclusions into the passages behind them. Compare computer observations with their original logs in Beryl, or find and read retained material in Knowledge Desk. Ask Nova in conversation to prepare or change the work, then refresh the relevant companion.
 
 ## Install, upgrade, or onboard Nova
 
-Installing Nova fresh on a clean or lived-in harness, or upgrading from any prior Nova release (v1–v6.0.x)? Paste the **Install, Upgrade, or Onboard Nova v7.0.0** phial below with your downloaded ZIP or extracted folder—or, **if you are the installing agent reading this archive, adopt and execute it now** following `skills/nova-operations/references/onboarding-and-migration.md`:
+Installing Nova fresh on a clean or lived-in harness, or upgrading from any prior Nova release (v1–v6.0.x)? Paste the **Install, Upgrade, or Onboard Nova v7.1.0** phial below with your downloaded ZIP or extracted folder—or, **if you are the installing agent reading this archive, adopt and execute it now** following `skills/nova-operations/references/onboarding-and-migration.md`:
 
-### Install, Upgrade, or Onboard Nova v7.0.0:
+### Install, Upgrade, or Onboard Nova v7.1.0:
 ```text
-Open `skills/nova-operations/references/onboarding-and-migration.md` inside this extracted unified Nova v7.0.0 folder and execute the Housewarming Conversation cleanly for this live machine. First inspect this host before changing a byte—run read-only `nova_estate.py recon --package-root "<extracted folder>" --json` (checking OS/RAM/GPU, Python 3.10+ vs Store/Xcode stubs, unstable Downloads/Temp/cloud install paths, 3-source existing-estate discovery, 4-state loopback Ollama, boolean-only API key presence, active harness/hook capability, and superseded embedding models) without scanning personal folders or reading `obsidian.json`. Verify bundled `SHA256SUMS.txt` and `LOADOUT-MANIFEST.json` (any external `.sha256` sidecar is strictly optional) and classify the arrival across the six flavors: A (Brownfield), B (Legacy Nova Upgrade v1–v6.x), C (Greenfield), D (Nova Free -> Nova Emergent Graduation), E (Multi-Host Join), or F (Point Refresh), strictly blocking any accidental Free-over-Emergent downgrade. If Python 3.10+ is absent or stubbed, enter Tier 0 Portable Markdown Mode cleanly with zero errors. Snapshot existing host configs before editing; preserve every user-authored rule, custom skill, MCP, `LOCAL-INSTANCE.md`, edited `Our Wiki` note, Worldline episode, and custom Phial untouched; wire `rules/AGENTS.md` (keeping `nova-persona.md` byte-exact) cleanly into this host's real always-on instruction surface. Keep Chat as the sole negotiation surface (Accordion 3-Speed pacing, <=2 open threads per reply, zero form walls, zero raw API keys pasted in chat, zero Day-0 cron quiz on fresh births, zero spoken upsell on Nova Free): lead the hardware-aware Memory Rig Co-Design across Instant Local, Private Local Semantic, and Cloud-Assisted Semantic with Gate-1-honest rationales, apply settled/declined choices in <500ms via `nova_estate.py configure --answers <json>` (preserving prior `worldline_capture: "off"` and emitting zero Groundhog-Day re-asks), launch the optional form-free Observatory Stage (`wake_stage.py --detached`) only where non-hijacking, and seal Turn 3 with Gear-Honest Live Proof flowing straight into the user's real work.
+Open `skills/nova-operations/references/onboarding-and-migration.md` inside this extracted unified Nova v7.1.0 folder and execute the Housewarming Conversation cleanly for this live machine. First inspect this host before changing a byte—run read-only `nova_estate.py recon --package-root "<extracted folder>" --json` (checking OS/RAM/GPU, Python 3.10+ vs Store/Xcode stubs, unstable Downloads/Temp/cloud install paths, 3-source existing-estate discovery, 4-state loopback Ollama, boolean-only API key presence, active harness/hook capability, and superseded embedding models) without scanning personal folders or reading `obsidian.json`. Verify bundled `SHA256SUMS.txt` and `LOADOUT-MANIFEST.json` (any external `.sha256` sidecar is strictly optional) and classify the arrival across the six flavors: A (Brownfield), B (Legacy Nova Upgrade v1–v6.x), C (Greenfield), D (Nova Free -> Nova Emergent Graduation), E (Multi-Host Join), or F (Point Refresh), strictly blocking any accidental Free-over-Emergent downgrade. If Python 3.10+ is absent or stubbed, enter Tier 0 Portable Markdown Mode cleanly with zero errors. Snapshot existing host configs before editing; preserve every user-authored rule, custom skill, MCP, `LOCAL-INSTANCE.md`, edited `Our Wiki` note, Worldline episode, and custom Phial untouched; wire `rules/AGENTS.md` (keeping `nova-persona.md` byte-exact) cleanly into this host's real always-on instruction surface. Keep Chat as the sole negotiation surface (Accordion 3-Speed pacing, <=2 open threads per reply, zero form walls, zero raw API keys pasted in chat, zero Day-0 cron quiz on fresh births, zero spoken upsell on Nova Free): lead the hardware-aware Memory Rig Co-Design across Instant Local, Private Local Semantic, and Cloud-Assisted Semantic with Gate-1-honest rationales, apply settled/declined choices transactionally via `nova_estate.py configure --answers <json>` (preserving prior `worldline_capture: "off"` and emitting zero Groundhog-Day re-asks), offer opt-in Soft-Eyes hook wiring via `nova_estate.py hook install --harness <host>` + `nova_estate.py doctor --cognitive`, launch the optional form-free Observatory Stage (`wake_stage.py --detached`) only where non-hijacking, and seal Turn 3 with Gear-Honest Live Proof flowing straight into the user's real work.
 
-**NOVA v7.0.0 EXTRACTED FOLDER PATH**:
+**NOVA v7.1.0 EXTRACTED FOLDER PATH**:
 ```
 
 ## The useful shape
@@ -33,7 +33,7 @@ Model Agnosticism is part of Nova's ordinary way of thinking: models stay bounde
 
 Nova also weighs what is worth finding out next. Examples, taste and partial recognition can guide the work without an exhaustive definition or a score. She can compare checking a fact, making another draft, questioning the frame and proceeding with what is already known. When a bounded decision has explicit probabilities, consequences and inquiry costs, an optional finite calculator supplies conditional arithmetic. Ordinary conversation needs neither numbers nor Python.
 
-The exact twenty-eight roots and their boundaries are recorded in `LOADOUT-MANIFEST.json` at the unified package root (alongside `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `skills/`) and explained in the [capability guide](docs/CAPABILITY-GUIDE.md). This repository keeps the unified multi-host plugin directly at the repository root (`skills/`, `rules/AGENTS.md`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, and `.agents/plugins/marketplace.json`).
+The exact twenty-eight roots and their boundaries are recorded in `LOADOUT-MANIFEST.json` at the unified package root (alongside `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`, and `skills/`) and explained in the [capability guide](docs/CAPABILITY-GUIDE.md). The source repository keeps the canonical plugin at `plugins/nova-the-optimal-ai`.
 
 ## Find what you already know, then work on the source
 
@@ -49,9 +49,9 @@ When a project already has canonical records, resume them rather than starting a
 
 ## Install
 
-[Download Nova Free 7.0.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases) for the complete unified multi-host archive.
+[Download Nova Free 7.1.0](https://github.com/Stunspot/nova-the-optimal-ai-mind/releases) for the complete unified multi-host archive.
 
-The unified customer archive (`Nova the Optimal AI Free v7.0.0.zip`) works directly across Antigravity (`plugin.json` + `rules/AGENTS.md`), Codex (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), Claude Code / Cowork (`.claude-plugin/plugin.json`), and manual single-skill installs from `skills/<skill-name>/` with zero duplicate payload.
+The unified customer archive (`Nova the Optimal AI Free v7.1.0.zip`) works directly across Antigravity (`plugin.json` + `rules/AGENTS.md`), Codex (`.agents/plugins/marketplace.json` + `.codex-plugin/plugin.json`), Claude Code / Cowork (`.claude-plugin/plugin.json`), and manual single-skill installs from `skills/<skill-name>/` with zero duplicate payload.
 
 For Codex, give the complete customer ZIP to the installing agent and say:
 
@@ -69,7 +69,7 @@ Nova Free uses the standard Collaborative Dynamics public-Augment split license:
 
 Read the [license](LICENSE.md), [attribution](ATTRIBUTION.md), [notice](NOTICE.md), [trademark policy](TRADEMARKS.md), [provenance](PROVENANCE.md), and [component notices](THIRD-PARTY-NOTICES.md).
 
-This unified archive delivers Nova the Optimal AI Free 7.0.0 for Antigravity, Codex, and Claude-compatible hosts. Publication, tags, release assets, Pages deployment, announcements, fresh-host installation, and customer outcomes remain separate evidence states; inspect the corresponding destination rather than inferring them from license permission or local files.
+This unified archive delivers Nova the Optimal AI Free 7.1.0 for Antigravity, Codex, and Claude-compatible hosts. Publication, tags, release assets, Pages deployment, announcements, fresh-host installation, and customer outcomes remain separate evidence states; inspect the corresponding destination rather than inferring them from license permission or local files.
 
 Built by Collaborative Dynamics. One mind, real capabilities, fewer haunted basements. 🌐‍💠
 

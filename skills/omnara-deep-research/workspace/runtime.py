@@ -1,6 +1,6 @@
 """Private loopback workspace transport and portable Open launcher (stdlib only)."""
 from __future__ import annotations
-import argparse, hashlib, json, os, secrets, subprocess, sys, threading, time, urllib.parse, urllib.request, webbrowser
+import argparse, hashlib, json, os, secrets, subprocess, sys, threading, time, urllib.request, webbrowser
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -72,7 +72,7 @@ def launch(product, default_name, adapter, static):
                 startup_log=workspace_state/'last-startup.log'
                 command=[sys.executable,'-B',str(source/'open.py'),'--serve','--data-root',str(root),'--port',str(args.port)]
                 options=dict(stdin=subprocess.DEVNULL,stderr=subprocess.STDOUT)
-                if os.name=='nt':options['creationflags']=subprocess.CREATE_NO_WINDOW|subprocess.DETACHED_PROCESS
+                if os.name=='nt':options['creationflags']=subprocess.CREATE_NEW_PROCESS_GROUP|subprocess.CREATE_NO_WINDOW
                 else:options['start_new_session']=True
                 try:
                     with startup_log.open('w',encoding='utf-8') as output:
@@ -100,7 +100,7 @@ def launch(product, default_name, adapter, static):
                         if detail:message+='\n\n'+detail
                         raise SystemExit(message)
                     time.sleep(.1)
-            url=record['url']+'/#'+urllib.parse.urlencode({'token':record['token']})
+            url=record['url']+'/#token='+record['token']
         if not args.no_browser:webbrowser.open(url)
         print(url);return
     token = secrets.token_urlsafe(32)

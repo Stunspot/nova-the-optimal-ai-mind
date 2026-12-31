@@ -2,7 +2,7 @@
 """Nova Knowledge Bridge — portable, zero-dependency lexical FTS5 search, safe wiki capture, and live Prompt Archive rebuild.
 
 Cross-platform (Windows / macOS / Linux), Python 3.10+ stdlib only.
-Works identically in both Nova Emergent v7.0.0 and Nova Free v7.0.0 without external packages
+Works identically in both Nova Emergent v7.1.0 and Nova Free v7.1.0 without external packages
 or hardcoded paths. Source files stay with their owners; indexes are disposable.
 """
 
@@ -15,6 +15,7 @@ import math
 import os
 import re
 import sqlite3
+import stat as stat_mod
 import tempfile
 import time
 from datetime import datetime, timezone
@@ -22,7 +23,7 @@ from pathlib import Path
 from typing import Any
 
 SOURCES_SCHEMA = "nova-knowledge-sources/v1"
-ENGINE_VERSION = "2.0.0"
+ENGINE_VERSION = "2.1.0"
 
 DEFAULT_EXTENSIONS = (".md", ".txt")
 MAX_FILE_BYTES = 2 * 1024 * 1024
@@ -144,6 +145,7 @@ def default_sources(estate_root: Path) -> dict[str, Any]:
             "extensions": [".md"],
             "exclude_dirs": [],
             "refresh_policy": "on-use",
+            "refresh_min_interval_s": 300,
         },
     ]
     lucerna_dir = estate_root / "knowledge" / "lucerna"
@@ -213,41 +215,89 @@ def is_link_or_reparse(path: Path) -> bool:
         return True
 
 
-def iter_collection_files(col: dict[str, Any]) -> list[Path]:
-    root = Path(col["root"]).expanduser()
-    if not root.is_dir() or is_link_or_reparse(root):
+def iter_collection_files_with_stat(col: dict[str, Any]) -> list[tuple[Path, os.stat_result]]:
+    """Single-pass os.scandir() traversal returning `(canonical_path, lstat_result)` with zero extra stat/resolve per file."""
+    raw_root = Path(col["root"]).expanduser()
+    if not raw_root.is_dir() or is_link_or_reparse(raw_root):
         return []
+    root = raw_root.resolve(strict=False)
     exts = {e.lower() for e in col.get("extensions", DEFAULT_EXTENSIONS)}
     excludes = DEFAULT_EXCLUDED_DIRS | {str(d).lower() for d in col.get("exclude_dirs", [])}
     include_files = col.get("include_files")
     if isinstance(include_files, list) and include_files:
-        out: list[Path] = []
+        out: list[tuple[Path, os.stat_result]] = []
         for fname in include_files:
             p = root / fname
-            if p.is_file() and not is_link_or_reparse(p) and not is_sensitive_filename(p.name):
-                out.append(p)
-        return sorted(out)
-
-    results: list[Path] = []
-    for cur_str, dirs, files in os.walk(root, topdown=True, followlinks=False):
-        cur = Path(cur_str)
-        dirs[:] = sorted(
-            d for d in dirs
-            if d.lower() not in excludes and not d.startswith(".") and not is_link_or_reparse(cur / d)
-        )
-        for fname in sorted(files):
-            if fname.startswith(".") or is_sensitive_filename(fname):
+            if is_sensitive_filename(p.name):
                 continue
-            p = cur / fname
-            if p.suffix.lower() not in exts or is_link_or_reparse(p):
+            # Reject symlinks/reparse points across every intermediate segment from root -> leaf and enforce containment
+            rel_parts = Path(fname).parts
+            cur_chk = root
+            blocked = False
+            for seg in rel_parts:
+                if seg in ("", ".", ".."):
+                    blocked = True
+                    break
+                cur_chk = cur_chk / seg
+                if is_link_or_reparse(cur_chk):
+                    blocked = True
+                    break
+            if blocked:
                 continue
             try:
-                if p.stat().st_size > MAX_FILE_BYTES:
-                    continue
-            except OSError:
+                p.resolve(strict=False).relative_to(root)
+                st = os.lstat(p)
+            except (OSError, ValueError):
                 continue
-            results.append(p)
+            if not stat_mod.S_ISREG(st.st_mode) or st.st_size > MAX_FILE_BYTES:
+                continue
+            out.append((p, st))
+        out.sort(key=lambda item: item[0].as_posix())
+        return out
+
+    results: list[tuple[Path, os.stat_result]] = []
+    stack: list[Path] = [root]
+    while stack:
+        cur = stack.pop()
+        subdirs: list[Path] = []
+        files: list[tuple[Path, os.stat_result]] = []
+        try:
+            with os.scandir(cur) as it:
+                for entry in it:
+                    name = entry.name
+                    if name.startswith("."):
+                        continue
+                    try:
+                        if entry.is_symlink():
+                            continue
+                        st = entry.stat(follow_symlinks=False)
+                    except OSError:
+                        continue
+                    if getattr(st, "st_file_attributes", 0) & 0x400:
+                        continue
+                    mode = st.st_mode
+                    if stat_mod.S_ISDIR(mode):
+                        if name.lower() not in excludes:
+                            subdirs.append(Path(entry.path))
+                    elif stat_mod.S_ISREG(mode):
+                        if is_sensitive_filename(name):
+                            continue
+                        dot = name.rfind(".")
+                        ext = name[dot:].lower() if dot >= 0 else ""
+                        if ext not in exts or st.st_size > MAX_FILE_BYTES:
+                            continue
+                        files.append((Path(entry.path), st))
+        except OSError:
+            continue
+        files.sort(key=lambda item: item[0].name)
+        results.extend(files)
+        subdirs.sort(key=lambda p: p.name, reverse=True)
+        stack.extend(subdirs)
     return results
+
+
+def iter_collection_files(col: dict[str, Any]) -> list[Path]:
+    return [p for p, _ in iter_collection_files_with_stat(col)]
 
 
 def chunk_document(text: str, default_title: str) -> list[dict[str, Any]]:
@@ -311,12 +361,54 @@ def _configure_sqlite_wal(conn: sqlite3.Connection) -> None:
         pass
 
 
-def open_index(estate_root: Path) -> sqlite3.Connection:
+_REQUIRED_SCHEMA_OBJECTS = (
+    "meta",
+    "files",
+    "chunks",
+    "chunks_fts",
+    "idx_files_collection",
+    "idx_chunks_path",
+    "idx_chunks_collection",
+)
+
+
+def _has_complete_schema(conn: sqlite3.Connection) -> bool:
+    placeholders = ",".join("?" for _ in _REQUIRED_SCHEMA_OBJECTS)
+    try:
+        cnt = conn.execute(
+            f"SELECT COUNT(*) FROM sqlite_master WHERE name IN ({placeholders})",
+            _REQUIRED_SCHEMA_OBJECTS,
+        ).fetchone()[0]
+        return int(cnt) == len(_REQUIRED_SCHEMA_OBJECTS)
+    except sqlite3.DatabaseError:
+        return False
+
+
+def open_index(estate_root: Path, *, readonly: bool = False) -> sqlite3.Connection:
     kdir = knowledge_dir(estate_root)
-    kdir.mkdir(parents=True, exist_ok=True)
     db_path = kdir / "knowledge.sqlite3"
+    if readonly and db_path.is_file():
+        conn = sqlite3.connect(str(db_path), timeout=5.0)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA busy_timeout=5000")
+        if _has_complete_schema(conn):
+            conn.execute("PRAGMA query_only=ON")
+            return conn
+        conn.close()
+
+    kdir.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path), timeout=5.0)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=5000")
+    if _has_complete_schema(conn):
+        if readonly:
+            conn.execute("PRAGMA query_only=ON")
+        else:
+            try:
+                conn.execute("PRAGMA synchronous=NORMAL")
+            except sqlite3.OperationalError:
+                pass
+        return conn
     _configure_sqlite_wal(conn)
     for attempt in range(8):
         try:
@@ -342,6 +434,9 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
                     end_line INTEGER NOT NULL,
                     body TEXT NOT NULL
                 );
+                CREATE INDEX IF NOT EXISTS idx_files_collection ON files(collection_id);
+                CREATE INDEX IF NOT EXISTS idx_chunks_path ON chunks(path);
+                CREATE INDEX IF NOT EXISTS idx_chunks_collection ON chunks(collection_id);
                 CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(
                     chunk_id UNINDEXED,
                     collection_id UNINDEXED,
@@ -359,7 +454,27 @@ def open_index(estate_root: Path) -> sqlite3.Connection:
                 continue
             conn.close()
             raise
+    if readonly:
+        conn.execute("PRAGMA query_only=ON")
     return conn
+
+
+def _delete_chunks_fts_by_ids(conn: sqlite3.Connection, cids: list[int]) -> None:
+    """Delete FTS5 rows in O(log N) via aligned rowid, falling back safely for legacy unaligned rows."""
+    if not cids:
+        return
+    aligned: list[tuple[int]] = []
+    legacy: list[tuple[int]] = []
+    for cid in cids:
+        row = conn.execute("SELECT chunk_id FROM chunks_fts WHERE rowid = ?", (cid,)).fetchone()
+        if row is not None and row[0] == cid:
+            aligned.append((cid,))
+        else:
+            legacy.append((cid,))
+    if aligned:
+        conn.executemany("DELETE FROM chunks_fts WHERE rowid = ?", aligned)
+    if legacy:
+        conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", legacy)
 
 
 def _is_default_search(col: dict[str, Any]) -> bool:
@@ -428,149 +543,162 @@ def refresh_collections(
             "collections": {},
         }
 
-    # Fast read-only TTL pre-check so warm cached searches avoid even opening a SQLite write lock.
-    if respect_ttl and not force:
-        conn_ro = open_index(estate_root)
-        try:
-            meta_ro = dict(conn_ro.execute("SELECT key, value FROM meta").fetchall())
-        finally:
-            conn_ro.close()
+    # Phase 1: Lock-free read-only snapshot, os.scandir() diff, and file read/chunking OUTSIDE BEGIN IMMEDIATE.
+    # Guarantees steady-state 0-change searches acquire ZERO SQLite write locks!
+    conn_ro = open_index(estate_root, readonly=True)
+    try:
+        meta_ro = dict(conn_ro.execute("SELECT key, value FROM meta").fetchall())
         now_epoch = time.time()
-        all_fresh = True
-        pre_summary: dict[str, Any] = {}
+        summary_pre: dict[str, Any] = {}
+        pending_plans: list[dict[str, Any]] = []
+
         for col in targets:
             cid = str(col["id"])
+            root = Path(col["root"]).expanduser()
             min_interval = _parse_min_interval_s(col)
-            if min_interval <= 0.0:
-                all_fresh = False
-                break
-            try:
-                last_ts = float(meta_ro.get(f"last_refresh_ts:{cid}", "0"))
-            except (ValueError, TypeError):
-                last_ts = 0.0
-            if (now_epoch - last_ts) >= min_interval:
-                all_fresh = False
-                break
-            pre_summary[cid] = {
-                "available": Path(col["root"]).expanduser().is_dir(),
-                "root": Path(col["root"]).expanduser().as_posix(),
-                "ttl_skipped": True,
-                "indexed": 0,
-                "skipped": 0,
-                "removed": 0,
-            }
-        if all_fresh:
-            return {
-                "schema": "nova-knowledge-refresh/v1",
-                "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
-                "collections": pre_summary,
-            }
+            if respect_ttl and not force and min_interval > 0.0:
+                try:
+                    last_ts = float(meta_ro.get(f"last_refresh_ts:{cid}", "0"))
+                except (ValueError, TypeError):
+                    last_ts = 0.0
+                if (now_epoch - last_ts) < min_interval:
+                    summary_pre[cid] = {
+                        "available": root.is_dir(),
+                        "root": root.as_posix(),
+                        "ttl_skipped": True,
+                        "indexed": 0,
+                        "skipped": 0,
+                        "removed": 0,
+                    }
+                    continue
+            if not root.is_dir():
+                summary_pre[cid] = {"available": False, "root": root.as_posix(), "indexed": 0, "skipped": 0, "removed": 0}
+                continue
 
+            existing_rows = {
+                r["path"]: (r["mtime_ns"], r["size_bytes"], r["sha256"])
+                for r in conn_ro.execute(
+                    "SELECT path, mtime_ns, size_bytes, sha256 FROM files WHERE collection_id = ?",
+                    (cid,),
+                ).fetchall()
+            }
+            disk_entries = iter_collection_files_with_stat(col)
+            disk_map = {p.as_posix(): (p, st) for p, st in disk_entries}
+            removed_paths = sorted(set(existing_rows) - set(disk_map))
+
+            prepared_updates: list[dict[str, Any]] = []
+            skipped = 0
+            for norm_path, (p, st) in disk_map.items():
+                prev = existing_rows.get(norm_path)
+                if not force and prev and prev[0] == st.st_mtime_ns and prev[1] == st.st_size:
+                    skipped += 1
+                    continue
+                try:
+                    raw = p.read_bytes()
+                except OSError:
+                    continue
+                digest = sha256_bytes(raw)
+                text = raw.decode("utf-8", errors="replace")
+                title = p.stem
+                for line in text.splitlines()[:25]:
+                    m = HEADING_RE.match(line)
+                    if m and m.group(1) == "#":
+                        title = m.group(2).strip()
+                        break
+                lifecycle = detect_lifecycle(p, text)
+                prepared_updates.append(
+                    {
+                        "path": norm_path,
+                        "title": title,
+                        "sha256": digest,
+                        "mtime_ns": st.st_mtime_ns,
+                        "size_bytes": st.st_size,
+                        "lifecycle": lifecycle,
+                        "chunks": chunk_document(text, title),
+                    }
+                )
+
+            has_prev_stamp = f"last_refresh:{cid}" in meta_ro and f"last_refresh_ts:{cid}" in meta_ro
+            needs_write = bool(removed_paths or prepared_updates or min_interval > 0.0 or not has_prev_stamp or force)
+            if not needs_write:
+                summary_pre[cid] = {
+                    "available": True,
+                    "root": root.as_posix(),
+                    "total_files": len(disk_map),
+                    "indexed": 0,
+                    "skipped": skipped,
+                    "removed": 0,
+                }
+            else:
+                pending_plans.append(
+                    {
+                        "cid": cid,
+                        "root": root.as_posix(),
+                        "total_files": len(disk_map),
+                        "skipped": skipped,
+                        "removed_paths": removed_paths,
+                        "updates": prepared_updates,
+                    }
+                )
+    finally:
+        conn_ro.close()
+
+    if not pending_plans:
+        return {
+            "schema": "nova-knowledge-refresh/v1",
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            "collections": summary_pre,
+        }
+
+    # Phase 2: Short, purely in-memory -> SQLite write transaction ONLY for collections with mutations or TTL stamps.
     last_exc: Exception | None = None
     for attempt in range(10):
         conn = open_index(estate_root)
-        summary: dict[str, Any] = {}
+        summary = dict(summary_pre)
         try:
             conn.isolation_level = None
             conn.execute("BEGIN IMMEDIATE")
-            meta_map = dict(conn.execute("SELECT key, value FROM meta").fetchall())
-            now_epoch = time.time()
-            for col in targets:
-                cid = str(col["id"])
-                root = Path(col["root"]).expanduser()
-                min_interval = _parse_min_interval_s(col)
-                if respect_ttl and not force and min_interval > 0.0:
-                    try:
-                        last_ts = float(meta_map.get(f"last_refresh_ts:{cid}", "0"))
-                    except (ValueError, TypeError):
-                        last_ts = 0.0
-                    if (now_epoch - last_ts) < min_interval:
-                        summary[cid] = {
-                            "available": root.is_dir(),
-                            "root": root.as_posix(),
-                            "ttl_skipped": True,
-                            "indexed": 0,
-                            "skipped": 0,
-                            "removed": 0,
-                        }
-                        continue
-                if not root.is_dir():
-                    summary[cid] = {"available": False, "root": root.as_posix(), "indexed": 0, "skipped": 0, "removed": 0}
-                    continue
-
-                disk_files = iter_collection_files(col)
-                disk_map = {p.resolve(strict=False).as_posix(): p for p in disk_files}
-                existing_rows = {
-                    r["path"]: (r["mtime_ns"], r["size_bytes"], r["sha256"])
-                    for r in conn.execute(
-                        "SELECT path, mtime_ns, size_bytes, sha256 FROM files WHERE collection_id = ?",
-                        (cid,),
-                    ).fetchall()
-                }
-
+            now = utc_now()
+            for plan in pending_plans:
+                cid = plan["cid"]
                 removed = 0
-                for old_path in set(existing_rows) - set(disk_map):
+                for old_path in plan["removed_paths"]:
                     cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE path = ?", (old_path,)).fetchall()]
-                    if cids:
-                        conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in cids])
+                    _delete_chunks_fts_by_ids(conn, cids)
                     conn.execute("DELETE FROM chunks WHERE path = ?", (old_path,))
                     conn.execute("DELETE FROM files WHERE path = ?", (old_path,))
                     removed += 1
 
                 indexed = 0
-                skipped = 0
-                now = utc_now()
-                for norm_path, p in disk_map.items():
-                    try:
-                        st = p.stat()
-                    except OSError:
-                        continue
-                    prev = existing_rows.get(norm_path)
-                    if not force and prev and prev[0] == st.st_mtime_ns and prev[1] == st.st_size:
-                        skipped += 1
-                        continue
-                    try:
-                        raw = p.read_bytes()
-                    except OSError:
-                        continue
-                    digest = sha256_bytes(raw)
-                    text = raw.decode("utf-8", errors="replace")
-                    title = p.stem
-                    for line in text.splitlines()[:25]:
-                        m = HEADING_RE.match(line)
-                        if m and m.group(1) == "#":
-                            title = m.group(2).strip()
-                            break
-                    lifecycle = detect_lifecycle(p, text)
-
+                for upd in plan["updates"]:
+                    norm_path = upd["path"]
                     old_cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE path = ?", (norm_path,)).fetchall()]
-                    if old_cids:
-                        conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in old_cids])
+                    _delete_chunks_fts_by_ids(conn, old_cids)
                     conn.execute("DELETE FROM chunks WHERE path = ?", (norm_path,))
                     conn.execute(
                         "INSERT OR REPLACE INTO files VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-                        (norm_path, cid, title, digest, st.st_mtime_ns, st.st_size, lifecycle, now),
+                        (norm_path, cid, upd["title"], upd["sha256"], upd["mtime_ns"], upd["size_bytes"], upd["lifecycle"], now),
                     )
-                    for ch in chunk_document(text, title):
+                    for ch in upd["chunks"]:
                         cur = conn.execute(
                             "INSERT INTO chunks (path, collection_id, heading, start_line, end_line, body) VALUES (?, ?, ?, ?, ?, ?)",
                             (norm_path, cid, ch["heading"], ch["start_line"], ch["end_line"], ch["body"]),
                         )
                         conn.execute(
-                            "INSERT INTO chunks_fts (chunk_id, collection_id, path, heading, body) VALUES (?, ?, ?, ?, ?)",
-                            (cur.lastrowid, cid, norm_path, ch["heading"], ch["body"]),
+                            "INSERT INTO chunks_fts (rowid, chunk_id, collection_id, path, heading, body) VALUES (?, ?, ?, ?, ?, ?)",
+                            (cur.lastrowid, cur.lastrowid, cid, norm_path, ch["heading"], ch["body"]),
                         )
                     indexed += 1
 
-                # Always stamp both ISO and epoch refresh markers, even when 0 files changed, so TTL resets cleanly.
+                # Always stamp both ISO and epoch refresh markers when writing so TTL resets cleanly even on 0-change runs.
                 conn.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"last_refresh:{cid}", now))
                 conn.execute("INSERT OR REPLACE INTO meta VALUES (?, ?)", (f"last_refresh_ts:{cid}", f"{time.time():.3f}"))
                 summary[cid] = {
                     "available": True,
-                    "root": root.as_posix(),
-                    "total_files": len(disk_map),
+                    "root": plan["root"],
+                    "total_files": plan["total_files"],
                     "indexed": indexed,
-                    "skipped": skipped,
+                    "skipped": plan["skipped"],
                     "removed": removed,
                 }
             conn.execute("COMMIT")
@@ -652,7 +780,7 @@ def cmd_search(args: argparse.Namespace, estate_root: Path, cfg: dict[str, Any])
             respect_ttl=not force_refresh,
         )
 
-    conn = open_index(estate_root)
+    conn = open_index(estate_root, readonly=True)
     try:
         if args.scope:
             where_scope = " AND c.collection_id = ?"
@@ -763,7 +891,7 @@ def cmd_open(args: argparse.Namespace, estate_root: Path) -> int:
     end = min(len(lines), args.end or len(lines))
     content = "\n".join(lines[start - 1 : end])
 
-    conn = open_index(estate_root)
+    conn = open_index(estate_root, readonly=True)
     try:
         row = conn.execute("SELECT sha256 FROM files WHERE path = ?", (p.as_posix(),)).fetchone()
         changed = bool(row and row["sha256"] != actual_sha)
@@ -803,7 +931,7 @@ def cmd_related(args: argparse.Namespace, estate_root: Path) -> int:
     query_terms = " ".join(dict.fromkeys(tokens[:8]))
     leads: list[dict[str, Any]] = []
     if query_terms:
-        conn = open_index(estate_root)
+        conn = open_index(estate_root, readonly=True)
         try:
             expr = build_fts_query(query_terms, mode="or")
             rows = conn.execute(
@@ -847,7 +975,7 @@ def cmd_context(args: argparse.Namespace, estate_root: Path, cfg: dict[str, Any]
             force=False,
             respect_ttl=not force_refresh,
         )
-    conn = open_index(estate_root)
+    conn = open_index(estate_root, readonly=True)
     try:
         if args.scope:
             where_scope = " AND c.collection_id = ?"
@@ -1012,8 +1140,7 @@ def cmd_remove_source(args: argparse.Namespace, estate_root: Path, cfg_path: Pat
         conn = open_index(estate_root)
         try:
             cids = [r[0] for r in conn.execute("SELECT chunk_id FROM chunks WHERE collection_id = ?", (args.id,)).fetchall()]
-            if cids:
-                conn.executemany("DELETE FROM chunks_fts WHERE chunk_id = ?", [(x,) for x in cids])
+            _delete_chunks_fts_by_ids(conn, cids)
             conn.execute("DELETE FROM chunks WHERE collection_id = ?", (args.id,))
             conn.execute("DELETE FROM files WHERE collection_id = ?", (args.id,))
             conn.commit()
@@ -1408,7 +1535,7 @@ def cmd_rebuild_prompts(args: argparse.Namespace, estate_root: Path, cfg: dict[s
 
 
 def cmd_status(args: argparse.Namespace, estate_root: Path, cfg_path: Path, cfg: dict[str, Any]) -> int:
-    conn = open_index(estate_root)
+    conn = open_index(estate_root, readonly=True)
     try:
         meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
         cols_status = []

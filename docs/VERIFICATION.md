@@ -1,8 +1,8 @@
-# Check Nova Free 7.0.0 before use
+# Check Nova Free 7.1.0 before use
 
 Keep the original ZIP. If the distributor supplies a separate SHA-256 digest, compare it with the ZIP before extraction. The bundled `SHA256SUMS.txt` describes the files inside the ZIP. It cannot authenticate the source of the download.
 
-Extract into a new folder, including hidden files. Open [START-HERE.md](../START-HERE.md) there. Check that `plugin.json`, `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` agree on `nova-the-optimal-ai` and version `7.0.0`. The local marketplace points to `./`. Compare `LOADOUT-MANIFEST.json` with the 28 skill folders.
+Extract into a new folder, including hidden files. Open [START-HERE.md](../START-HERE.md) there. Check that `plugin.json`, `.codex-plugin/plugin.json` and `.claude-plugin/plugin.json` agree on `nova-the-optimal-ai` and version `7.1.0`. The local marketplace points to `./`. Compare `LOADOUT-MANIFEST.json` with the 28 skill folders.
 
 ## Check the extracted files
 
