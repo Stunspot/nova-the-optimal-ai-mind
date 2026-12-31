@@ -43,11 +43,9 @@ FTS_INSERT = (
 class FtsDriftTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp(prefix="kb-drift-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
         self.conn = kb.open_index(self.tmp / "estate")
-
-    def tearDown(self) -> None:
-        self.conn.close()
-        shutil.rmtree(self.tmp, ignore_errors=True)
+        self.addCleanup(self.conn.close)
 
     def add_chunk(self, body: str, *, fts: bool = True) -> int:
         cur = self.conn.execute(
@@ -93,10 +91,15 @@ class FtsDriftTest(unittest.TestCase):
         self.assertIs(kb._fts_migrated(self.conn), False)
 
     def test_healthy_index_is_left_alone(self) -> None:
+        """Healthy and marked: the fast path returns True without touching the index."""
         self.add_chunk("alpha")
         self.add_chunk("beta")
         kb._ensure_fts_rowid(self.conn)
+        before = self.conn.total_changes
         self.assertIs(kb._fts_migrated(self.conn), True)
+        self.assertEqual(self.ids(), ([1, 2], [(1, 1), (2, 2)]))
+        kb._ensure_fts_rowid(self.conn)
+        self.assertEqual(self.conn.total_changes, before)
         self.assertEqual(self.ids(), ([1, 2], [(1, 1), (2, 2)]))
 
     def test_rowid_keyed_to_other_chunk_is_detected(self) -> None:
@@ -159,4 +162,3 @@ class FtsDriftTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
