@@ -368,20 +368,30 @@ FTS_ROWID_VERSION = "2"
 
 
 def _fts_migrated(conn: sqlite3.Connection) -> bool:
-    """True when the marker is set and every FTS row is keyed by its own chunk_id.
+    """True when the marker is set and chunks and chunks_fts hold the same ids, keyed 1:1.
 
-    The scan costs about 0.35 s per 70k chunks, and only write transactions call
-    it, so reads never pay for it. It catches any mismatch, including rows left by
-    a 2.0.0 writer whose reused rowid happens to line the maximums up again.
+    Three states each need a rebuild: a chunk with no FTS row, an FTS row with no
+    chunk, and a row keyed to a different chunk_id. Equal counts alone miss the
+    first two. One missing chunk plus one orphaned FTS row keeps the counts level,
+    and both rows pass a rowid <> chunk_id test. A later insert could then take the
+    orphaned rowid and abort every refresh of that collection.
+
+    Each NOT EXISTS is a rowid lookup on the FTS table, and only write
+    transactions call this check, so reads never pay for it. One pass over each
+    side costs about 0.6 s per 70k chunks, against 0.45 s for the count check.
     """
     row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
     if not row or row[0] != FTS_ROWID_VERSION:
         return False
-    counts_match, drift = conn.execute(
-        "SELECT (SELECT COUNT(*) FROM chunks) = (SELECT COUNT(*) FROM chunks_fts), "
-        "EXISTS(SELECT 1 FROM chunks_fts WHERE rowid <> chunk_id)"
+    missing, drift = conn.execute(
+        "SELECT "
+        "EXISTS(SELECT 1 FROM chunks c "
+        "WHERE NOT EXISTS (SELECT 1 FROM chunks_fts f WHERE f.rowid = c.chunk_id)), "
+        "EXISTS(SELECT 1 FROM chunks_fts f "
+        "WHERE rowid <> chunk_id "
+        "OR NOT EXISTS (SELECT 1 FROM chunks c WHERE c.chunk_id = f.rowid))"
     ).fetchone()
-    return bool(counts_match) and not drift
+    return not (missing or drift)
 
 
 def _ensure_fts_rowid(conn: sqlite3.Connection) -> None:
