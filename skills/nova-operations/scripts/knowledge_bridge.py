@@ -368,21 +368,20 @@ FTS_ROWID_VERSION = "2"
 
 
 def _fts_migrated(conn: sqlite3.Connection) -> bool:
-    """True when the marker is set and the rowid mapping still lines up.
+    """True when the marker is set and every FTS row is keyed by its own chunk_id.
 
-    2.0.0 inserts FTS rows with an automatic rowid, which can reuse a freed rowid,
-    while its chunk_id always exceeds every existing id (AUTOINCREMENT). So after
-    any 2.0.0 write following a rollback, MAX(rowid) falls below MAX(chunk_id).
-    Both lookups are O(1) through the primary keys.
+    The scan costs about 0.35 s per 70k chunks, and only write transactions call
+    it, so reads never pay for it. It catches any mismatch, including rows left by
+    a 2.0.0 writer whose reused rowid happens to line the maximums up again.
     """
     row = conn.execute("SELECT value FROM meta WHERE key = 'fts_rowid_version'").fetchone()
     if not row or row[0] != FTS_ROWID_VERSION:
         return False
-    max_chunk, max_rowid = conn.execute(
-        "SELECT (SELECT COALESCE(MAX(chunk_id), 0) FROM chunks), "
-        "(SELECT COALESCE(MAX(rowid), 0) FROM chunks_fts)"
+    counts_match, drift = conn.execute(
+        "SELECT (SELECT COUNT(*) FROM chunks) = (SELECT COUNT(*) FROM chunks_fts), "
+        "EXISTS(SELECT 1 FROM chunks_fts WHERE rowid <> chunk_id)"
     ).fetchone()
-    return max_chunk == max_rowid
+    return bool(counts_match) and not drift
 
 
 def _ensure_fts_rowid(conn: sqlite3.Connection) -> None:
