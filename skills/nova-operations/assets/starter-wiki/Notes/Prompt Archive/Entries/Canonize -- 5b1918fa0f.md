@@ -7,7 +7,7 @@ archive_id: "p-5b1918fa0f8b4713f9ff"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Research & learning", "Thinking & promptcraft", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "5b1918fa0f8b4713f9ffd670418171e3d54ce57b8771583020b66d585eb51b52"
 ---
 

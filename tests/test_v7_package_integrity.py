@@ -1,4 +1,4 @@
-"""End-to-end integrity and contract tests for Nova the Optimal AI Free v7.1.0."""
+"""End-to-end integrity and contract tests for Nova the Optimal AI Free v7.1.1."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ class TestNovaFreeV7Integrity(unittest.TestCase):
         for rel in (".codex-plugin/plugin.json", ".claude-plugin/plugin.json"):
             data = json.loads((REPO_ROOT / rel).read_text(encoding="utf-8"))
             self.assertEqual(data["name"], "nova-the-optimal-ai", rel)
-            self.assertEqual(data["version"], "7.1.0", rel)
+            self.assertEqual(data["version"], "7.1.1", rel)
             self.assertEqual(data["repository"], expected_repo, rel)
             skills_dir = (REPO_ROOT / data["skills"]).resolve()
             self.assertTrue(skills_dir.is_dir(), f"{rel} skills path missing")
@@ -45,7 +45,7 @@ class TestNovaFreeV7Integrity(unittest.TestCase):
 
         root_plugin = json.loads((REPO_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(root_plugin["name"], "nova-the-optimal-ai")
-        self.assertEqual(root_plugin["version"], "7.1.0")
+        self.assertEqual(root_plugin["version"], "7.1.1")
         self.assertEqual(root_plugin["repository"], expected_repo)
 
         marketplace = json.loads(
@@ -58,17 +58,17 @@ class TestNovaFreeV7Integrity(unittest.TestCase):
         self.assertEqual(plugins[0]["source"]["path"], "./")
 
         loadout = json.loads((REPO_ROOT / "LOADOUT-MANIFEST.json").read_text(encoding="utf-8"))
-        self.assertEqual(loadout["product_version"], "7.1.0")
+        self.assertEqual(loadout["product_version"], "7.1.1")
         self.assertEqual(loadout["topology"]["visible_skill_roots"], 28)
         self.assertEqual(loadout["topology"]["mind_version"], "2.0.0")
         self.assertEqual(loadout["topology"]["faculty_core_count"], 19)
 
         current = json.loads((REPO_ROOT / "CURRENT-RELEASE.json").read_text(encoding="utf-8"))
-        self.assertEqual(current["version"], "7.1.0")
-        self.assertEqual(current["release_tag"], "v7.1.0")
+        self.assertEqual(current["version"], "7.1.1")
+        self.assertEqual(current["release_tag"], "v7.1.1")
         self.assertEqual(
             current["github_release_assets"]["unified_archive"]["sha256"],
-            "659af21ee96bb4524c7ef694875e9f08f6958b5701861f12d97d55d9034c8a31",
+            "414a6d1ae50aa9639ec0ca29e1ceef28701a96ccd58328c0fddec09367a07264",
         )
 
     def test_28_skills_frontmatter_and_19_mind_cores(self) -> None:

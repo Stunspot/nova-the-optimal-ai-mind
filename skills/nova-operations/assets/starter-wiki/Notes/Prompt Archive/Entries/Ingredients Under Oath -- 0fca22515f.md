@@ -7,7 +7,7 @@ archive_id: "p-0fca22515f011ec71d23"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Life & practical help", "Research & learning", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "0fca22515f011ec71d23befc83195310794d1b3d808d3c910ee9cfa2851ebecb"
 ---
 

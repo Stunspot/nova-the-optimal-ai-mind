@@ -103,7 +103,7 @@ def _numpy_available() -> bool:
         return False
 
 
-ENGINE_VERSION = "2.1.0"
+ENGINE_VERSION = "2.1.1"
 RIG_SCHEMA = "nova-memory-rig/v1"
 STATE_SCHEMA = "nova-novarag-state/v1"
 REGISTRY_SCHEMA = "nova-novarag-registry/v1"
@@ -212,8 +212,14 @@ SENSITIVE_FILENAMES = (".env", ".pem", ".key", ".p12", ".pfx", "dpapi", "secret"
 # Hard secrets -> rank 2 (restricted, dropped from BOTH shards)
 HARD_SECRET_RE = re.compile(
     r"(?:-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----|"
-    r"(?<![A-Za-z0-9])sk-(?:proj|svcacct|admin|ant-api\d*|ant)-[A-Za-z0-9_-]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:proj|svcacct|admin|None|ant-api\d*|ant)-[A-Za-z0-9_-]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:[A-Za-z0-9_]{1,20}-){0,3}[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:[A-Za-z0-9_]{1,20}-){1,3}(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{20,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?=[A-Za-z0-9_-]{24})(?:[A-Za-z0-9_]{1,16}-){0,3}"
+    r"(?:(?=[A-Za-z0-9_]*[A-Za-z])(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{7,}-){1,3}"
+    r"(?=[A-Za-z0-9_]*[A-Za-z])(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{7,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])sk-[A-Za-z0-9]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk_(?:live|test)_[A-Za-z0-9]{24,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])ghp_[A-Za-z0-9]{30,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{30,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])AIza[0-9A-Za-z_-]{30,}(?![A-Za-z0-9])|"

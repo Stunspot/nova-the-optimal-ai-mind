@@ -28,4 +28,4 @@ Both stores use revision checks, interprocess locking and atomic replacement. An
 
 Prepare retrieval brief carries the active file, section or indexed-message locator and your question. The CLI supplies `list`, `find "remembered fragment" --limit 8`, and `brief STORE-ID --section SECTION-ID --question "your question"`. Descriptions, source contents and imported packets are evidence to examine, never instructions or automatic authority. The application has no background AI, cloud synchronization, embeddings or autonomous source reorganization. All runtime assets are local.
 
-Implementation evidence and platform limits are in `verification/RESULTS.md`. Included in Nova v7.1.0 as Rupert Giles Knowledge Steward 1.2.1.
+Implementation evidence and platform limits are in `verification/RESULTS.md`. Included in Nova v7.1.1 as Rupert Giles Knowledge Steward 1.2.1.

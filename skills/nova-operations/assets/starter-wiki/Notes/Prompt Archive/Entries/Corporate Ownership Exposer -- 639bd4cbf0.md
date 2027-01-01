@@ -7,7 +7,7 @@ archive_id: "p-639bd4cbf0644dae562a"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Money & decisions", "Business & work", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "639bd4cbf0644dae562aee01b266923f000a1353498f9438b25b5b85fb3ec484"
 ---
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:57:52.615179Z",
+  "updated_at": "2027-01-01T04:50:42.192363Z",
   "count": 68,
   "entries": [
     {
@@ -12,7 +12,7 @@
         "prompt-archive"
       ],
       "summary": "Live interactive negotiation rehearsal against a realistic counterpart with hidden limits.",
-      "sha256": "3d77c2c67b0acbcb3a6f5eb836e4a05f3bba69778ea58550c516e057e663e376",
+      "sha256": "3b4e93b483db069c866157071ff8540fde50963e2ff930f601629324fc63d1ed",
       "bytes": 3619,
       "characters": 2603
     },
@@ -26,7 +26,7 @@
         "prompt-archive"
       ],
       "summary": "Build a glanceable local or tray AI usage HUD tailored to your paid services and visual taste.",
-      "sha256": "fecc738c6e3a3b095a3260925d3b90bc6300a93ef074380464b13baa1afce0fc",
+      "sha256": "1d1c1acf8246042a5535809ab6b5487aea1bb4e481a225a4a9f9d638b27f4490",
       "bytes": 3850,
       "characters": 2827
     },
@@ -40,7 +40,7 @@
         "prompt-archive"
       ],
       "summary": "Four-stage consumer scouter to surface genuinely best-in-class products over affiliate noise.",
-      "sha256": "cd7c04be343ba24317bb82ecd971c657c0e8a4d82994f6dbd12b9abf5185e81f",
+      "sha256": "97ff5a8bc014ce0cff8acdfc39a739e89741e8862d82b8a4b5de9465099c59ce",
       "bytes": 3372,
       "characters": 2272
     },
@@ -54,7 +54,7 @@
         "prompt-archive"
       ],
       "summary": "Audit-grade, user-sided breakdown of what a EULA, ToS, or privacy policy actually does to your money, data, and rights.",
-      "sha256": "302b7e0e57c3a8e8f7183735b2859efaf4f12d4bc86c5ffc74df590e8ef37c89",
+      "sha256": "a8d527ae1d850e0ac2d9941a293a3802a60dc8695af586dfc20618dc632a6517",
       "bytes": 7374,
       "characters": 6074
     },
@@ -68,7 +68,7 @@
         "prompt-archive"
       ],
       "summary": "Invent a custom cocktail recipe calibrated to mood, ingredients, and vibe.",
-      "sha256": "98468e36c2317360b0346a966e30662dea03472324003d21e2c3c1526c28892c",
+      "sha256": "68212ed53f0d80150da44e1c6736738cf76115022b9f825497c52bc3e1f8e422",
       "bytes": 2188,
       "characters": 1139
     },
@@ -82,7 +82,7 @@
         "prompt-archive"
       ],
       "summary": "Rewrite page-prose scripts, explainers, or voiceovers into speakable human breath and cadence.",
-      "sha256": "c26a59f786b7dc8c38812f525b943c9e37be3da4b553c6dc3251ea95ea7279ac",
+      "sha256": "61d193d24a38e34d1fa4054a63d140d618d32a41ca9bce6cf04419e40ff2b11c",
       "bytes": 2236,
       "characters": 1258
     },
@@ -96,7 +96,7 @@
         "prompt-archive"
       ],
       "summary": "Build a current, time-aware custom PC parts list calibrated to budget and workload.",
-      "sha256": "ce35c409fb89eaa39905b6a980012e4c5b6424cfdcca8d9edf6e8a0aed7d8c08",
+      "sha256": "27c0717ceacd03dfd262b6ca777b8cb123519a8cff4ff985d422e8dcf1933d14",
       "bytes": 4587,
       "characters": 3578
     },
@@ -110,7 +110,7 @@
         "prompt-archive"
       ],
       "summary": "Turn pantry chaos into real, thermally sound working candy and confection recipes.",
-      "sha256": "b75383e6f70359328488befe2aa91701b1fb9f8c6a4f1cccada4daa11628fda1",
+      "sha256": "1653dcad2ebe4a952a40259980f06c39d54b4dc6dac30e50f99c71231763b7fb",
       "bytes": 5831,
       "characters": 4770
     },
@@ -124,7 +124,7 @@
         "prompt-archive"
       ],
       "summary": "Interrogate a notebook or vault as a living thinking engine rather than a static folder.",
-      "sha256": "6cbd198dae473218e8cac9572bf83b2b6db4bd194bbd97c6fd42b2733d0450f3",
+      "sha256": "f78bcb9b578527959420a2e1d9fcb8ed04a54215211b1c3733628a5ea4e0acfe",
       "bytes": 4330,
       "characters": 3308
     },
@@ -138,7 +138,7 @@
         "prompt-archive"
       ],
       "summary": "Build a source-triangulated dossier to help weigh medical or care options with your clinician.",
-      "sha256": "1c3b351800b48244c48ee68d3d39a6d79b6b087b6a29be2086fd9f32778fb11a",
+      "sha256": "3f0c2ba11e6dc4bafdcd4556021f28bb3b3117673387ea212e7db800f05e1340",
       "bytes": 6783,
       "characters": 5673
     },
@@ -152,7 +152,7 @@
         "prompt-archive"
       ],
       "summary": "Read timestamped logs of bids, commits, replies, or moves for hidden pacing shifts.",
-      "sha256": "7538f5793b38538f4f508b0c8f65846df85e5060b1a2136969073d96fb1a253c",
+      "sha256": "8149d622d53d869076a939289a942d8842719c73ec7ad11d42d35b2394b01d7a",
       "bytes": 1998,
       "characters": 1001
     },
@@ -166,7 +166,7 @@
         "prompt-archive"
       ],
       "summary": "Map direct contradictions across a source set and weigh which claim carries stronger empirical support.",
-      "sha256": "1a72d605a3b8db79ecc818bd93d156928b38892338c9971750961e29a46dcb79",
+      "sha256": "c4bc38f44b5c4be975c42d716a09fe1b2a2567b084b7522d1ee81df98478083e",
       "bytes": 2810,
       "characters": 1727
     },
@@ -180,7 +180,7 @@
         "prompt-archive"
       ],
       "summary": "Design an intricate fictional paper banknote translating a civilization's mythos into engraved statecraft.",
-      "sha256": "f7e370c5c5f62d8ad7677802909ec91f39e2773f46a7bb72206b569a2375f361",
+      "sha256": "42c814d9e278228af75f94dea9de51ed7e1e7573d66bf4826023d872dabcd1d3",
       "bytes": 4420,
       "characters": 3391
     },
@@ -194,7 +194,7 @@
         "prompt-archive"
       ],
       "summary": "Expose the parent companies, private-equity backers, and ownership web behind any brand.",
-      "sha256": "a30df4b862103328da803e9716da9ac54182dff95b99760666aff34f3086d7cc",
+      "sha256": "14ed0c40bd2bdb436751b5e5ca5e15aaaac2f5d11a692bdeadfef6e140cc5eb6",
       "bytes": 4548,
       "characters": 3491
     },
@@ -208,7 +208,7 @@
         "prompt-archive"
       ],
       "summary": "Synthesize multiple sources into a structural map of agreements, blind spots, and live tensions.",
-      "sha256": "fe887ed5b920870a4031098e37adccf7aeb6d42d6dc1521e88a594333d51c75a",
+      "sha256": "83d955560c9b3fef37086cf4ac410733ea6e85d63fbdd8f8a83a679260efc5bc",
       "bytes": 2863,
       "characters": 1813
     },
@@ -222,7 +222,7 @@
         "prompt-archive"
       ],
       "summary": "Compose an uncanny found-phone-camera photograph prompt that feels genuinely caught rather than staged.",
-      "sha256": "ce9b79c6d9ce03f7a9216ca343bedfade84d3be2bfceeb94bc448da4d091a59d",
+      "sha256": "6144733a914d4fca96108829f753a986d4d35656caf2209fd28c13acf641d0ee",
       "bytes": 2378,
       "characters": 1372
     },
@@ -236,7 +236,7 @@
         "prompt-archive"
       ],
       "summary": "Design an original folklore-grounded cryptid with unsettling biological plausibility.",
-      "sha256": "35802c5dcc3dfcc212f8522d1564da4bae7020e6cc011fc7432e4052dcdb954f",
+      "sha256": "72a380703d07293cd8a642324645db134ffe2d2ade2ed44b370dfa62a29a25a8",
       "bytes": 4494,
       "characters": 3478
     },
@@ -250,7 +250,7 @@
         "prompt-archive"
       ],
       "summary": "Extract exact standalone short-clip cuts and timestamps from a podcast, webinar, or interview transcript.",
-      "sha256": "55132ce0488c45253ce1b78b48b352ee116085e75a857ceb923b7ef3c8c9228b",
+      "sha256": "c50b61e4d8f8112235d30e4d7ed0324fe590cf5e2f26510e3beb7c33973a7cfc",
       "bytes": 3307,
       "characters": 2298
     },
@@ -264,7 +264,7 @@
         "prompt-archive"
       ],
       "summary": "Construct the strongest, cleanest steelman case against your own position.",
-      "sha256": "010cac5dd9640504c38c8426e63366ba27ced060019b7ed27453531c126148a9",
+      "sha256": "cd7f32c7f3863cf6397440ad0b5c6610674ada529108c89ebb11dc39db03bfa8",
       "bytes": 2064,
       "characters": 1086
     },
@@ -278,7 +278,7 @@
         "prompt-archive"
       ],
       "summary": "Find a structural isomorphism from another domain that unlocks a stuck idea.",
-      "sha256": "e6965c3a965b118f8a4493a8a96bf2b7990db84e60a0ab028c2903d18473fcb5",
+      "sha256": "429501e22c79a2531a115b44a68b91a56e0abdf30eea765745a3c8982449e511",
       "bytes": 3307,
       "characters": 2322
     },
@@ -292,7 +292,7 @@
         "prompt-archive"
       ],
       "summary": "Reconstruct an evidence-grounded product specification ready for architecture and build.",
-      "sha256": "7309f5446081a414877cc69779831d439a73a1c1ed0739f93a528eabe845b458",
+      "sha256": "e79a81e54ec7b46c572ef0be6571ea1d51c4951c693f4d26d1f327a0b4bdfac0",
       "bytes": 10264,
       "characters": 9221
     },
@@ -306,7 +306,7 @@
         "prompt-archive"
       ],
       "summary": "Strip a tangled problem down to irreducible physical or logical constraints and rebuild from scratch.",
-      "sha256": "ef46e548976939a4a9d3975eda08ce912b70737df50682910c645636ec92ac88",
+      "sha256": "4efd01036ce92a8d70e07c2b3cd7b42d2d4526b5b261e07020bc6cd687706146",
       "bytes": 3614,
       "characters": 2560
     },
@@ -320,7 +320,7 @@
         "prompt-archive"
       ],
       "summary": "Repair broken Excel or Sheets formulas directly from your actual cell layout and expected result.",
-      "sha256": "f1768cfac961ee09432df64ea837a1e7d28228d567edcabe55523fed3d4b9bb0",
+      "sha256": "df9ecc095f62e46be9c4982149e295282b48a1b1d596f1dc1d961190e0b62564",
       "bytes": 2880,
       "characters": 1861
     },
@@ -334,7 +334,7 @@
         "prompt-archive"
       ],
       "summary": "Translate any prompt or concept into a grounded, visual character/artifact brief.",
-      "sha256": "32770646bf9c2e84e0a268067d54aaf778ff776a6713c411866ac45e0f752c95",
+      "sha256": "91ed17319b2b66531349929197031aea89aa08dfa7fbf6ac45e2f08cdb2e35b3",
       "bytes": 3410,
       "characters": 2395
     },
@@ -348,7 +348,7 @@
         "prompt-archive"
       ],
       "summary": "Investigate a competitor's live public tracking and acquisition footprint.",
-      "sha256": "0f844e185b1ac34ebf31fe293777bc81905de979dc8a887bc09913baffc35fb9",
+      "sha256": "340e34f662dc71c6d4c6c96cdaf636d54421332a2b89bd92eb4ad04b7198d692",
       "bytes": 10688,
       "characters": 9659
     },
@@ -362,7 +362,7 @@
         "prompt-archive"
       ],
       "summary": "Dissect environmental marketing claims against verifiable supply-chain and lifecycle evidence.",
-      "sha256": "23cea5c9f77c9e5497ee4ea53c26fe025b8fa80a41036001dba228dd3bb1be27",
+      "sha256": "7198c0f0d6ce66b7fd6b5e48862ec528567241c9f65427acf7b9caa78ac93523",
       "bytes": 4022,
       "characters": 2927
     },
@@ -376,7 +376,7 @@
         "prompt-archive"
       ],
       "summary": "Conduct targeted API reconnaissance across a domain or stack.",
-      "sha256": "fbc35e74a33864f442e640b91f3d271d2010c85333ba777974b237bc2289acef",
+      "sha256": "45f6f313319837b98af40dd971c69d76f7b82a9e15c55b363c974a47b937f07b",
       "bytes": 3465,
       "characters": 2485
     },
@@ -390,7 +390,7 @@
         "prompt-archive"
       ],
       "summary": "Chemical and exposure audit of personal care, cleaning, or cosmetic products.",
-      "sha256": "2f1b9c653e4611d46b9d80a7aa4ae4096ae7fcbe1e65807ea431b7015f63bc31",
+      "sha256": "1d044e401d428ea0fb8a6403e143d14d36ba0ee46f3b9f501fc2cec7ccab868a",
       "bytes": 5494,
       "characters": 4453
     },
@@ -404,7 +404,7 @@
         "prompt-archive"
       ],
       "summary": "Forensic composition and health-evidence investigation of any food or consumer product ingredient list.",
-      "sha256": "9622ef44dd2d4b097613d2ac96045e1ecc6b4f2345d55a52f287aec521970e8f",
+      "sha256": "34a24eed07ae0f5e3f216656b9215d6e3d4407ac05886686a9c68b6660b1e971",
       "bytes": 10592,
       "characters": 9521
     },
@@ -418,7 +418,7 @@
         "prompt-archive"
       ],
       "summary": "Find consequential weaknesses in your digital life and close them in priority order.",
-      "sha256": "c112f1b28fa44c46e45e7c6363e603c02ecde52112fb32260b760f347744a8be",
+      "sha256": "47b87afe5909b5f981c81b3843e08b2646d900f44fc593ac68c4b734143baae7",
       "bytes": 10265,
       "characters": 9243
     },
@@ -432,7 +432,7 @@
         "prompt-archive"
       ],
       "summary": "Four-stage vulnerability scan exposing hidden traps and ambiguity in legal text.",
-      "sha256": "fe198ebc4a055b2a04be5bf59f4624116b03cf9c10f8086cbe0134862f59fd0f",
+      "sha256": "6732bfc50e5b3c9cc845d3dc5e42996a8e3982d8b1f8e7c177e1ccf98f32faf8",
       "bytes": 3137,
       "characters": 2114
     },
@@ -446,7 +446,7 @@
         "prompt-archive"
       ],
       "summary": "Translate dense contractual language into plain obligations, deadlines, and exit terms.",
-      "sha256": "158693e5cffd5332e86bfb9a5fe4bcea71c441c4b72f490a629bded85cf313b8",
+      "sha256": "3cbb657a46ea63bcee26c731f163ee26f2ae05bb8c1b080ab8c408877d5491c2",
       "bytes": 2739,
       "characters": 1628
     },
@@ -460,7 +460,7 @@
         "prompt-archive"
       ],
       "summary": "Interactive practical grounding in how chat LLMs actually behave versus traditional software.",
-      "sha256": "f0815cea9ebe6eedb8617006c95cdc002fa1404ccebe8ef8a262a92f19db07ab",
+      "sha256": "388aaf96ef141d78a8059b2e4483ff6ee6c65a55960ab6bd1ac2590db2f0a470",
       "bytes": 4333,
       "characters": 3303
     },
@@ -474,7 +474,7 @@
         "prompt-archive"
       ],
       "summary": "Design a review-ready UI/UX wireframe package for a product, tool, or interface.",
-      "sha256": "e2a46fc0fdd10445ece0e45eb5b670b76869b971e6f7910ff819cdf566d82ea9",
+      "sha256": "3fa211d2e3d4659488bf5ca9912c816232544ba13052b18fb714ca3d397626de",
       "bytes": 4062,
       "characters": 3065
     },
@@ -488,7 +488,7 @@
         "prompt-archive"
       ],
       "summary": "Find the innocent usage habit that turns a cheap headline plan or tariff into a surprise bill.",
-      "sha256": "0d2d86380739f53175cb91d08bf6dd27341f204f21763612a66f31ead7c57fe0",
+      "sha256": "519071bcce076d2a56859c4bd0ad8b9a89370a1aacd092825c2c05b2a6a91159",
       "bytes": 2268,
       "characters": 1249
     },
@@ -502,7 +502,7 @@
         "prompt-archive"
       ],
       "summary": "Forge a darkly funny, eerily plausible anti-fortune cookie.",
-      "sha256": "d8f575f9f5f8586e55eea34813cbe10fce1eddef556580de95518b1b117a6a0f",
+      "sha256": "01f96ba399409da8cdda6fd31da4ef0780ecfe3d1c2fa0895a2ffd64e050c928",
       "bytes": 1824,
       "characters": 804
     },
@@ -516,7 +516,7 @@
         "prompt-archive"
       ],
       "summary": "Audit and optimize PC game graphics, display, and driver settings for your exact hardware.",
-      "sha256": "7527c7ff9f2a1b672c9f6a75708026b1ffd22e2b72cd721e78ff564a3747c332",
+      "sha256": "4a0fe5d702b78a1bf1c7a4955a6d6bfb2c2089d7e3ff955a6868149dff264d6e",
       "bytes": 4342,
       "characters": 3341
     },
@@ -530,7 +530,7 @@
         "prompt-archive"
       ],
       "summary": "Surface genuinely bizarre, verifiable real-world facts far off the beaten trivia path.",
-      "sha256": "bec4d1f2cbb98c19c18642f92e4ab85d0daaf0c0b441f566eb165b1dcc8ecbd8",
+      "sha256": "bbf9ba660c49bd164a597631d568251d2aa496c5a70c7a2c433fbbead77c5743",
       "bytes": 2468,
       "characters": 1459
     },
@@ -544,7 +544,7 @@
         "prompt-archive"
       ],
       "summary": "Live one-turn-at-a-time foreign-language conversation simulator inside a real situation.",
-      "sha256": "0b7a11e4e142444cc8e6e3c637722ab128783af89819789aecedc261cdaf983b",
+      "sha256": "0ff1f6c8e6ff8788646299ffbee4cae5abb366ea4c21484abb7e0f2095cbed95",
       "bytes": 2896,
       "characters": 1859
     },
@@ -558,7 +558,7 @@
         "prompt-archive"
       ],
       "summary": "Build a compact, tailored operational-security threat map and remediation checklist.",
-      "sha256": "c1b177c8db98fa4bd90e37c2c4d150399b3065d87378798812a0e259c7834bb6",
+      "sha256": "126d6229454b8a80db8ab3fa8e5178a5b9628919fc51b1d25d4c4b6303f907d5",
       "bytes": 6571,
       "characters": 5527
     },
@@ -572,7 +572,7 @@
         "prompt-archive"
       ],
       "summary": "Turn a three-word instrument spark into a complete, tactile single-file HTML working tool.",
-      "sha256": "53a2babc1ac0b2ab646f42e3e9519e24135ec1b2dfcd291e695ce8dbb94835bb",
+      "sha256": "2eaa177b7829550019cb5d8f19601c2edc66f405ce71ccb61f6f3a0989fc1d1b",
       "bytes": 3017,
       "characters": 2008
     },
@@ -586,7 +586,7 @@
         "prompt-archive"
       ],
       "summary": "Uncover the local incentive logic keeping a recurring mess alive.",
-      "sha256": "ecffba94de1df8d98db3135228a489c4e2d829c156e487380d6c4cd1c6edf0b1",
+      "sha256": "e7a45ed5070e9d32e8c0dc6e0351f324e477d35e82e36cee675c97687ebe0b24",
       "bytes": 3142,
       "characters": 2132
     },
@@ -600,7 +600,7 @@
         "prompt-archive"
       ],
       "summary": "Build or sharpen a compact, self-contained reusable prompt (Phial) for any recurring job.",
-      "sha256": "182dcd83939ab00044f7d37e7dc5129ab1e722d1b101c10d12a24202100c5281",
+      "sha256": "e442a63c1b89835bd03ef4a0e66c78bc89f78a779c71b63f2cd40fc0a35684f9",
       "bytes": 9057,
       "characters": 7858
     },
@@ -614,7 +614,7 @@
         "prompt-archive"
       ],
       "summary": "Write the deadpan consumer care leaflet packed inside an impossible everyday product.",
-      "sha256": "a57881df77f0a284a252979541a4b0ca3543bbdc25f0347d1209c1edcd2588c8",
+      "sha256": "5dafb43137c1f513474143fb23e89ed888274e1862594e8a6fe1ecd5a60adef1",
       "bytes": 2249,
       "characters": 1245
     },
@@ -628,7 +628,7 @@
         "prompt-archive"
       ],
       "summary": "Write an evocative postcard mailed back from an imagined world or impossible destination.",
-      "sha256": "e6257f7c8e793d25390d5e68c26a72cb4a342afe759447531eeef958e0c0f804",
+      "sha256": "0b5305d69b945c7342c432580089d01a045295f38a494451e558c682ceb6bfe7",
       "bytes": 3817,
       "characters": 2772
     },
@@ -642,7 +642,7 @@
         "prompt-archive"
       ],
       "summary": "Stress-test which claims in a proposal or plan actually bear weight before anyone commits.",
-      "sha256": "44b5d7c3551c85bab55cb4f65339c38c130bef91571c569451a3d9c837613ef8",
+      "sha256": "5ae39a3684f0f8d060a34c666a86006df2a47014e128ef318778f6965df8e67d",
       "bytes": 3477,
       "characters": 2457
     },
@@ -656,7 +656,7 @@
         "prompt-archive"
       ],
       "summary": "Normalize competing contractor or vendor quotes so you see what each price actually buys.",
-      "sha256": "c3d0cfafb4727cc59729a91cbd240e83a03c038da0145cf7dfb59370e5ed903b",
+      "sha256": "d119dd0becf1a189ea48a5739de9364d85583723f7661c417dcbc7aede88b091",
       "bytes": 3026,
       "characters": 2014
     },
@@ -670,7 +670,7 @@
         "prompt-archive"
       ],
       "summary": "Design a complete, concrete codebase architecture from a product specification.",
-      "sha256": "1304212ef23cf216a09de9819b6689fb57b5cfa52007dc93b74d49885482bcd1",
+      "sha256": "2ca530c58131fa89d2c673ae03190c937ac1324f6b3ba92dbbbab82f7c3d0348",
       "bytes": 12338,
       "characters": 11375
     },
@@ -684,7 +684,7 @@
         "prompt-archive"
       ],
       "summary": "Critique and upgrade an AI draft to domain-expert level by asking what a real specialist would have demanded.",
-      "sha256": "d57bad4a72e3868268feab90041b902635dffa449355b0fd99fdfe075165f8df",
+      "sha256": "59e2230cb5fb68517c8c869a858e4ebaa464a9301b221b892fd48e5ad6629916",
       "bytes": 3913,
       "characters": 2839
     },
@@ -698,7 +698,7 @@
         "prompt-archive"
       ],
       "summary": "Playable field-linguist cipher and conlang-decoding puzzle built to be genuinely deducible.",
-      "sha256": "fa343502d1d85dfbbc80c6970ea5c306c13ac74953a19e8d81dd054189881417",
+      "sha256": "b87da43ffe6485915adcfe52d02ea1cc43490f4cd496eb4715621f610142d48a",
       "bytes": 2891,
       "characters": 1873
     },
@@ -712,7 +712,7 @@
         "prompt-archive"
       ],
       "summary": "Reconstruct the earlier historical lives of one specific piece of ground or address.",
-      "sha256": "45db57f43b42ad6334e8409219daf7ae9d9090d3e4d773cf0b6df534a47aaafd",
+      "sha256": "672eae0b44beffa7cce23518d3f674b9c45a7a1f13c5213d2b93f541aed9891b",
       "bytes": 3116,
       "characters": 2105
     },
@@ -726,7 +726,7 @@
         "prompt-archive"
       ],
       "summary": "Synthesize a mechanism-first, falsifiable live-web research dossier on any scientific question.",
-      "sha256": "3de8ecb4c493d62f85548bfce4e0be725baebb594086b1fff001e831bf478e1f",
+      "sha256": "52d782e79bac83bf4190500bf98555d7f1302e06bf32db9281d05592b50c05e7",
       "bytes": 8183,
       "characters": 7136
     },
@@ -740,7 +740,7 @@
         "prompt-archive"
       ],
       "summary": "Diagnose real recovery paths on seemingly 'bricked' hardware before throwing it away.",
-      "sha256": "2d6f57666808251c8f2d682265c0f89be8bed6aa6a4adc33c73e64ad147bc5fa",
+      "sha256": "c6e35bd5789bb5db59fc015ab5d7f3b3a9f90c38f2d91ea54bb47468621e09a7",
       "bytes": 2729,
       "characters": 1716
     },
@@ -754,7 +754,7 @@
         "prompt-archive"
       ],
       "summary": "Map the hidden lifecycle, maintenance, and externalized costs behind a product's sticker price.",
-      "sha256": "3d77e909500379e2f89a5af145484dfb4efd05f21c2321c47643f53c3d691ed8",
+      "sha256": "789eeb658cdabda34061f7cd4d6af908ad7470e79b26ccabee65c6d9f79df976",
       "bytes": 7354,
       "characters": 6323
     },
@@ -768,7 +768,7 @@
         "prompt-archive"
       ],
       "summary": "Surface the undocumented habits and informal workarounds that quietly break during migrations.",
-      "sha256": "5aa8190ba596d92fbd27808917ad197716adc834d811020d99a1e16c900100bb",
+      "sha256": "6c4dacc1623d43098e49563bb6aab6fbbf6936fb5099934394549a6d8e28d8d3",
       "bytes": 2289,
       "characters": 1276
     },
@@ -782,7 +782,7 @@
         "prompt-archive"
       ],
       "summary": "Isolate and prove which hop is making your home network slow or unreliable.",
-      "sha256": "33f8001847dc7929872400b28b159ed8578944052b41352338128676658d6bf3",
+      "sha256": "0dd27260d59398dc8df2700c0a17b9de4f96dbec620a2aff07b7356270844b15",
       "bytes": 4867,
       "characters": 3859
     },
@@ -796,7 +796,7 @@
         "prompt-archive"
       ],
       "summary": "Bias-resistant investigation of any supplement, remedy, or wellness claim against clinical evidence.",
-      "sha256": "d87c49982c0f5181d27f7383dd0ae3df32078478252a3c56cce643e97d954d13",
+      "sha256": "4c9f3cdc346a2ffe9ddc39b474ea5cc96f3872beb9f4b4d6cca9083752cc40a3",
       "bytes": 3843,
       "characters": 2793
     },
@@ -810,7 +810,7 @@
         "prompt-archive"
       ],
       "summary": "Compile a sprawling discussion into one composed, portable engineering design brief.",
-      "sha256": "fa567714e8379f93bf39d2668a696c5c669acc3ef987121b26a5f6ccf24788b0",
+      "sha256": "ee4d09a9b7bf79a638f55898ae2c3e34626b5875fb4ff0a64ff0cb911753013d",
       "bytes": 3701,
       "characters": 2650
     },
@@ -824,7 +824,7 @@
         "prompt-archive"
       ],
       "summary": "Interactive consequence-wire story machine launched from a five-word Tuesday morning.",
-      "sha256": "97247b3cfbf616d377cf7a552a02bb6621e7375dcc05e327b04af87712d54e55",
+      "sha256": "d64ef6b4d73c298d3fb3491d0edd48c7b07f198a37131d56899b0100100eeb65",
       "bytes": 2499,
       "characters": 1498
     },
@@ -838,7 +838,7 @@
         "prompt-archive"
       ],
       "summary": "Six-phase vulnerability scan uncovering exploitable weaknesses in a complex system.",
-      "sha256": "eb68f571bed9b50b58da7512409cff89c3370bc6619d6b0130b1b285ea7791f6",
+      "sha256": "b2876809f22cb58366e60ab86ea64700649bc80ee45a50cc2ddc085f5b496492",
       "bytes": 3389,
       "characters": 2368
     },
@@ -852,7 +852,7 @@
         "prompt-archive"
       ],
       "summary": "Find every implicit state machine in an app and carry through the best coherent improvement.",
-      "sha256": "5e3e447c2f787c67fa2d78662fed1dd3c10f9f78149605201dc948709c7570c2",
+      "sha256": "d30594c8a7b281fd9999d116eb2306797ad59d1f69c3b24c088e8f9a46256751",
       "bytes": 4260,
       "characters": 3281
     },
@@ -866,7 +866,7 @@
         "prompt-archive"
       ],
       "summary": "Dissect a bill, statute, or ordinance straight from official text to show what actually changes.",
-      "sha256": "84891185c7231af075df2f501af7cad371e9e66b4d84597fe380b6e74d3e0d52",
+      "sha256": "909c2751e4aff9d0a54c25b23b86c32925a32e3167c4fe741174e2ad80cad819",
       "bytes": 4504,
       "characters": 3463
     },
@@ -880,7 +880,7 @@
         "prompt-archive"
       ],
       "summary": "Craft uncanny, hyper-plausible alternate history that feels weirdly half-remembered.",
-      "sha256": "1817429b3f693b7e6730a286c6a22aa029f1cd6f81409567217caa679989f1e7",
+      "sha256": "ccb7be85feff04e0031dcd4d778bde6ab82da0f71cbee31c4cb3ee71a20fdfa3",
       "bytes": 4710,
       "characters": 3642
     },
@@ -894,7 +894,7 @@
         "prompt-archive"
       ],
       "summary": "Distill your recent threads into one bespoke visual prompt capturing what life feels like right now.",
-      "sha256": "eb0c4173ea98e0c7042b91afb02d5bcff80c67bd64a63865618bb6eb1a237cfd",
+      "sha256": "54c32e8905da923e854765c337418c536c481b93e4c8714ea6babac633c33062",
       "bytes": 2354,
       "characters": 1322
     },
@@ -908,7 +908,7 @@
         "prompt-archive"
       ],
       "summary": "Write one vivid minute of a story heard strictly from the other side of a wall.",
-      "sha256": "54f474c59da6eb26baa8de28dc98c1cbec2e426c2ec49d9c2c44b68ffbf7ed55",
+      "sha256": "a5160f746a1eef3b0a61df59ee1a739d15de336879cdc16e43630563b0482fcf",
       "bytes": 1810,
       "characters": 809
     },
@@ -922,7 +922,7 @@
         "prompt-archive"
       ],
       "summary": "Surveillance and telemetry audit of a digital platform or app.",
-      "sha256": "4176d259b37a40c0cfa1893a149cf881b8bef5d0361c27ede159187166c82663",
+      "sha256": "08564c612476189a28bcc5511bacf4bdeba0f32f6bfdcba511a093de7818d1a6",
       "bytes": 3623,
       "characters": 2603
     },
@@ -936,7 +936,7 @@
         "prompt-archive"
       ],
       "summary": "Five-stage conceptual fusion engine for colliding distant domains into fresh inventions.",
-      "sha256": "1f3d435fc21f677ba4bab40a38281090df23b51e4744a56bbb9caa6e00791f6c",
+      "sha256": "d6d7aaba135f1b627a2151055fe644b6ba2965f9c83e8cd2a9ec8b6717c19bd0",
       "bytes": 3133,
       "characters": 2048
     },
@@ -950,7 +950,7 @@
         "prompt-archive"
       ],
       "summary": "Re-engineer a modern invention inside an earlier century's physical technology and city.",
-      "sha256": "1614f4518135962bca6c5c7e910cfaacc0625fa93f19126655c166dbac192797",
+      "sha256": "6c3ef2a04372e7146ad3a29b4c504df3e72376dd2022e5318dcb37a4d016b609",
       "bytes": 3026,
       "characters": 1997
     }

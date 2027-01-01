@@ -6,7 +6,7 @@ Nova provides model-mediated assistance. Output can be incomplete, incorrect, st
 
 ## Product boundary
 
-Free 7.1.0 contains one unified multi-host Nova plugin, ambient MIND v2.0.0 (19 Faculty Cores including Self), and twenty-seven sibling capability roots. Ordinary use does not require a local model, embedding service, vector database, prompt hook, daemon, separate Nova account, telemetry service, or persistent Nova estate. Host capabilities, tools, connectors, network access, and permissions remain controlled by the host and user.
+Free 7.1.1 contains one unified multi-host Nova plugin, ambient MIND v2.0.0 (19 Faculty Cores including Self), and twenty-seven sibling capability roots. Ordinary use does not require a local model, embedding service, vector database, prompt hook, daemon, separate Nova account, telemetry service, or persistent Nova estate. Host capabilities, tools, connectors, network access, and permissions remain controlled by the host and user.
 
 The complete unified customer distribution carries its root host manifests (`plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `.agents/plugins/marketplace.json`), `LOADOUT-MANIFEST.json`, preserved component notices (`notices/`), and per-file `SHA256SUMS.txt`. These establish identity and custody within their stated boundaries; they do not prove fresh-host discovery, model behavior, external-service behavior, or customer outcomes.
 

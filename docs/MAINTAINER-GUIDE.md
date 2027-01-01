@@ -1,6 +1,6 @@
 # Maintainer guide
 
-Nova Free 7.1.0 ships as one extracted plugin. Its root is shared by all supported host routes. The ZIP contains the files customers use. Building a new version requires the maintained source workbench.
+Nova Free 7.1.1 ships as one extracted plugin. Its root is shared by all supported host routes. The ZIP contains the files customers use. Building a new version requires the maintained source workbench.
 
 ## Keep source ownership explicit
 

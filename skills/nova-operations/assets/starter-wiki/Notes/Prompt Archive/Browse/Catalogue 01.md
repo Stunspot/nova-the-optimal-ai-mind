@@ -2,7 +2,7 @@
 
 [Prompt Archive](../../../Collections/Prompt%20Archive.md) · [Home](../../../Home.md)
 
-**68 working tools** in **Nova the Optimal AI Free v7.1.0**.
+**68 working tools** in **Nova the Optimal AI Free v7.1.1**.
 
 - **[Across the Table](../Entries/Across%20the%20Table%20--%201a6888a069.md)** — Live interactive negotiation rehearsal against a realistic counterpart with hidden limits.
 - **[AI Fuel Gauge](../Entries/AI%20Fuel%20Gauge%20--%20ed2f6780b0.md)** — Build a glanceable local or tray AI usage HUD tailored to your paid services and visual taste.

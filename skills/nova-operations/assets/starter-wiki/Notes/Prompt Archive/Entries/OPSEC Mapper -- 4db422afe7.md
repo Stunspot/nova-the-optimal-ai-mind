@@ -7,7 +7,7 @@ archive_id: "p-4db422afe79b45558471"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Code & engineering", "Life & practical help", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "4db422afe79b455584715183b83ca5d71dcfea9d9bf496c06b22105c43ae9ab7"
 ---
 

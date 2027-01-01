@@ -8,7 +8,7 @@ cssclasses: [prompt-archive-index]
 
 **Possible minds. Useful machinery. Nova's working tool rack.**
 
-This shelf holds **68 non-persona functional tools, Phials, forensic scanners, builders, and creative toys** for **Nova the Optimal AI Free v7.1.0**—kept as plain Markdown notes so Nova can pull the right instrument on the fly (or suggest one when you ask *"do you have anything for..."*), and easy for you to grow together.
+This shelf holds **68 non-persona functional tools, Phials, forensic scanners, builders, and creative toys** for **Nova the Optimal AI Free v7.1.1**—kept as plain Markdown notes so Nova can pull the right instrument on the fly (or suggest one when you ask *"do you have anything for..."*), and easy for you to grow together.
 
 > **Want live community drops and promptcraft clinics?** Join **[discord.gg/stunspot](https://discord.gg/stunspot)**, or explore new Prompt of the Day releases and Augments on **[Patreon](https://www.patreon.com/cw/StunspotPrompting)** and **[collaborative-dynamics.com/library](https://www.collaborative-dynamics.com/library/)**.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-platform Zero-Form Observatory Workshop Stage for Nova v7.1.0.
+"""Cross-platform Zero-Form Observatory Workshop Stage for Nova v7.1.1.
 
 Serves a lightweight local HTTP + SSE companion stage (127.0.0.1 ephemeral port)
 rendering Nova's Grand Staircase Observatory Workshop Living Overture, privacy-
@@ -317,7 +317,7 @@ def _build_nameplate(
 
     return {
         "edition": eff_edition,
-        "version": str(ws.get("product_version") or "7.1.0"),
+        "version": str(ws.get("product_version") or "7.1.1"),
         "arrival_flavor": flavor,
         "flavor_label": flavor_label,
         "active_harness": str(dossier.get("active_harness") or "local"),
@@ -362,8 +362,8 @@ def _demo_events() -> list[dict[str, Any]]:
             "phase": "waking",
             "beat": "hello",
             "progress": 0.12,
-            "caption": f"Mmm… big stretch. Coming down the stairs—let's turn the lights on for {edition} v7.1.0.",
-            "metrics": {"edition": edition, "version": "7.1.0", "mode": "fresh_birth", "arrival_flavor": "greenfield"},
+            "caption": f"Mmm… big stretch. Coming down the stairs—let's turn the lights on for {edition} v7.1.1.",
+            "metrics": {"edition": edition, "version": "7.1.1", "mode": "fresh_birth", "arrival_flavor": "greenfield"},
         },
         {
             "schema": "nova-wake-event/v1",
@@ -402,7 +402,7 @@ def _demo_events() -> list[dict[str, Any]]:
             "phase": "ready",
             "beat": "celebrate",
             "progress": 1.0,
-            "caption": f"Lights are on, shelves are stocked, and I didn't break a stick of your furniture. {edition} v7.1.0 is yours.",
+            "caption": f"Lights are on, shelves are stocked, and I didn't break a stick of your furniture. {edition} v7.1.1 is yours.",
             "metrics": {"healthy": True, "open_question_count": 0},
         },
     ]
@@ -413,7 +413,7 @@ def _demo_receipt() -> dict[str, Any]:
     ws = {
         "schema": "nova-wake-state/v2",
         "edition": edition,
-        "product_version": "7.1.0",
+        "product_version": "7.1.1",
         "mode": "fresh_birth",
         "healthy": True,
         "root": "(Demo Workshop)",
@@ -679,7 +679,7 @@ class WakeHub:
             ws = {
                 "schema": "nova-wake-state/v2",
                 "edition": self.edition,
-                "product_version": "7.1.0",
+                "product_version": "7.1.1",
                 "healthy": True,
                 "prompt_archive_count": self.prompt_count,
             }
@@ -840,7 +840,7 @@ def make_handler(hub: WakeHub, *, bound_port_ref: list[int]) -> type[BaseHTTPReq
             if path == "/api/config":
                 cfg = {
                     "edition": edition,
-                    "version": "7.1.0",
+                    "version": "7.1.1",
                     "prompt_count": prompt_count,
                     "demo": bool(hub.args.demo),
                     "autoplay": True,

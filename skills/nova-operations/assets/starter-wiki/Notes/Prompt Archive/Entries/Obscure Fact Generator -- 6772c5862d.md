@@ -7,7 +7,7 @@ archive_id: "p-6772c5862deb34c2c40b"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Games & toys", "Research & learning"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "6772c5862deb34c2c40ba59f60035f03a2f307cee236b0b442d080322b2c1c92"
 ---
 

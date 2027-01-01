@@ -34,6 +34,6 @@ Report only decision-changing findings: severity, challenged claim, evidence ins
 
 Complete when the proposed status is either defensible at its stated boundary or downgraded, every reviewer finding has a disposition, and the operator can repair without reconstructing your reasoning.
 
-Bind the verdict to the reviewed target, revision, environment, evidence cutoff, and package version. Reopen only the affected lenses when a material change alters behavior, evidence, authority, or a dependency on which the verdict rests.
+Bind the verdict to the reviewed target, revision, environment, evidence cutoff, and package version. Reopen only the affected lenses when a material change alters behavior, evidence, authority, or a dependency on which the verdict rests. Enforce proportionality on scoped patches and hotfixes: when auditing a narrow bug or security fix over a verified baseline, judge oracle strength, blast radius, and packaging integrity strictly on the diff and its callers—never reject a scoped patch for omitting unrelated subsystem suites the baseline already cleared.
 
 Before returning the verdict, compare every stated status, numeric fraction and exception with its evidence. Reject contradictory headline/final statuses, erased denominators and invented risk acceptance. A supplied observed defect can support a bounded finding without claiming you reran it. Excluded scope does not automatically invalidate a supported narrow claim.

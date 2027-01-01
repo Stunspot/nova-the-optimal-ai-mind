@@ -1,11 +1,11 @@
 {
   "schema": "nova-current-release-pointer/v2",
-  "version": "7.1.0",
+  "version": "7.1.1",
   "repository": "Stunspot/nova-the-optimal-ai-mind",
-  "build_id": "nova-free-7.1.0-mind-2.0.0-20261231",
-  "release_tag": "v7.1.0",
+  "build_id": "nova-free-7.1.1-mind-2.0.0-20261231",
+  "release_tag": "v7.1.1",
   "release_date": "2026-12-31",
-  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v7.1.0",
+  "release_url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/tag/v7.1.1",
   "pages_url": "https://stunspot.github.io/nova-the-optimal-ai-mind/",
   "packaging": "unified-multi-host-zip",
   "supported_hosts": [
@@ -20,7 +20,7 @@
     "native_skill_count": 28,
     "prompt_archive_tool_count": 68,
     "portable_engines": [
-      "NovaRAG v2.1 5-plane Soft-Eyes associative memory & sovereign organ interchange (novarag_organs.py / novarag_soft_eyes.py / novarag_engine.py / novarag_hook.py)",
+      "NovaRAG v2.1.1 5-plane Soft-Eyes associative memory, sovereign organ interchange & hardened multi-vendor sk-/sk_ secret screening (novarag_organs.py / novarag_soft_eyes.py / novarag_engine.py / novarag_hook.py)",
       "Self proprioceptive index (self_index.py)",
       "Knowledge & Prompt Archive search v2.1 with SQLite indexes & 300s TTL (knowledge_bridge.py)",
       "Organ-aware Trance consolidation bench with N=1 Liminal Alcove poise (trance_engine.py)",
@@ -30,15 +30,15 @@
   "github_release_assets": {
     "state": "published",
     "unified_archive": {
-      "filename": "Nova.the.Optimal.AI.Free.v7.1.0.zip",
-      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v7.1.0/Nova.the.Optimal.AI.Free.v7.1.0.zip",
-      "sha256": "659af21ee96bb4524c7ef694875e9f08f6958b5701861f12d97d55d9034c8a31",
-      "bytes": 82161212,
+      "filename": "Nova.the.Optimal.AI.Free.v7.1.1.zip",
+      "url": "https://github.com/Stunspot/nova-the-optimal-ai-mind/releases/download/v7.1.1/Nova.the.Optimal.AI.Free.v7.1.1.zip",
+      "sha256": "414a6d1ae50aa9639ec0ca29e1ceef28701a96ccd58328c0fddec09367a07264",
+      "bytes": 82164729,
       "integrity_verification": "Bundled SHA256SUMS.txt inside the ZIP; optional external .sha256 release attachment."
     }
   },
   "baseline_release": {
-    "version": "7.0.0",
-    "previous_repo_pointer": "7.0.0"
+    "version": "7.1.0",
+    "previous_repo_pointer": "7.1.0"
   }
 }

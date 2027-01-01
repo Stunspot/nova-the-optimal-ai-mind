@@ -7,7 +7,7 @@ archive_id: "p-3a9a77a07c9c821cc17e"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Money & decisions", "Research & learning", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "3a9a77a07c9c821cc17e2671b85e64b6788ea6dda3837b8db1184c230537fe0a"
 ---
 

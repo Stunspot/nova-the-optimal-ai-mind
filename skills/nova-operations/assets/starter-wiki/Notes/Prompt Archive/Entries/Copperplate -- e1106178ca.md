@@ -7,7 +7,7 @@ archive_id: "p-e1106178ca6f3f7344eb"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Games & toys", "Writing & language", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "e1106178ca6f3f7344eb6f58ac6206f69f3ad06643425f9e6da2f54b2d6dd580"
 ---
 

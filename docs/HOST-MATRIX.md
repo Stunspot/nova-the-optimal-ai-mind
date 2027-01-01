@@ -1,6 +1,6 @@
 # Where to start on each host
 
-Extract **Nova the Optimal AI Free v7.1.0.zip** once. Give the host the folder containing [START-HERE.md](../START-HERE.md). All 28 skills and the host manifests share that root.
+Extract **Nova the Optimal AI Free v7.1.1.zip** once. Give the host the folder containing [START-HERE.md](../START-HERE.md). All 28 skills and the host manifests share that root.
 
 | Host | Use the extracted root | Check on this machine |
 |---|---|---|

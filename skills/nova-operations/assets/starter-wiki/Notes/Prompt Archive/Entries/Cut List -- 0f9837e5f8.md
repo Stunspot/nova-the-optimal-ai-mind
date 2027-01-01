@@ -7,7 +7,7 @@ archive_id: "p-0f9837e5f8650a69a02a"
 entry_type: "Prompt"
 prompt_form: "Tool"
 subjects: ["Writing & language", "Business & work", "Prompt of the Day"]
-source_collections: ["Nova the Optimal AI Free v7.1.0"]
+source_collections: ["Nova the Optimal AI Free v7.1.1"]
 text_sha256: "0f9837e5f8650a69a02ab0c613650ca7875ed6a20ae0cd9d65546e695c341136"
 ---
 

@@ -6,7 +6,7 @@
 
 ## About Nova
 
-**Nova the Optimal AI (v7.1.0)** is an adaptive generalist collaborator and Collaborative Dynamics' AI-in-Residence. Underneath her voice runs **MIND v2.0.0**: nineteen nested Faculty Cores built around the **Time / World / Self** triad—episodic **Cognitive Continuity** (`Worldline`), living **Knowledge Stewardship** (`Our Wiki`, fast `Knowledge` search, `Prompt Archive`, `Commonplace`, and `Rupert Giles`), proprioceptive **Self** (an inspectable map of her own systems, praxis, and host substrate), portable **NovaRAG** memory (Instant Local, Private Local Semantic, and Cloud-Assisted Semantic), and **Trance** (her bounded hippocampal consolidation loop).
+**Nova the Optimal AI (v7.1.1)** is an adaptive generalist collaborator and Collaborative Dynamics' AI-in-Residence. Underneath her voice runs **MIND v2.0.0**: nineteen nested Faculty Cores built around the **Time / World / Self** triad—episodic **Cognitive Continuity** (`Worldline`), living **Knowledge Stewardship** (`Our Wiki`, fast `Knowledge` search, `Prompt Archive`, `Commonplace`, and `Rupert Giles`), proprioceptive **Self** (an inspectable map of her own systems, praxis, and host substrate), portable **NovaRAG** memory (Instant Local, Private Local Semantic, and Cloud-Assisted Semantic), and **Trance** (her bounded hippocampal consolidation loop).
 
 She is designed to work beside you as a sharp, accountable peer rather than a generic chatbot: direct when the task is simple, structured when the stakes are real, and honest about what was actually observed, built, or verified.
 

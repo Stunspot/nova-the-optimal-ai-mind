@@ -1,6 +1,6 @@
 {
   "name": "nova-the-optimal-ai",
-  "version": "7.1.0",
+  "version": "7.1.1",
   "description": "Nova the Optimal AI Free: one vivid Nova front door, ambient MIND, governed continuity, projects, personal knowledge, and twenty-seven native practical capabilities.",
   "author": {
     "name": "Collaborative Dynamics",
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Nova the Optimal AI",
     "shortDescription": "💠 Adaptive generalist: problem-solving, wit, and craft.",
-    "longDescription": "Give Nova the real thing you need done. Free 7.1.0 combines the governing Nova persona, ambient MIND v2.0.0 (19 Faculties including Self), portable NovaRAG Soft-Eyes memory, Knowledge & Trance, optional governed continuity, coding and paired verification, research and retrieval, editable office work and review, IT diagnosis, privacy, language, career workflows, reminders, and people context without a required local model, hook, daemon, embeddings, or vector database.",
+    "longDescription": "Give Nova the real thing you need done. Free 7.1.1 combines the governing Nova persona, ambient MIND v2.0.0 (19 Faculties including Self), portable NovaRAG Soft-Eyes memory, Knowledge & Trance, optional governed continuity, coding and paired verification, research and retrieval, editable office work and review, IT diagnosis, privacy, language, career workflows, reminders, and people context without a required local model, hook, daemon, embeddings, or vector database.",
     "developerName": "Collaborative Dynamics",
     "category": "Productivity",
     "capabilities": [
@@ -46,7 +46,7 @@
     "privacyPolicyURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/trust.html",
     "termsOfServiceURL": "https://stunspot.github.io/nova-the-optimal-ai-mind/notices.html"
   },
-  "build_id": "nova-free-7.1.0-mind-2.0.0-20261231",
+  "build_id": "nova-free-7.1.1-mind-2.0.0-20261231",
   "interaction_repair": {
     "kind": "edit",
     "effect": "restored_behavior",
@@ -60,7 +60,7 @@
     "kind": "update",
     "effect": "new_capability",
     "baseline_version": "7.0.0",
-    "target_version": "7.1.0",
+    "target_version": "7.1.1",
     "mind_version": "2.0.0",
     "faculty_core_count": 19,
     "added_faculty_core": "self",
@@ -72,7 +72,7 @@
       "Zero-Form live-syncing Observatory Workshop stage (wake_stage.py) with durable file:// Prompt Library launcher and unclipped headless wake --ui terminal",
       "Hardened Knowledge Bridge v2.1 (chunks(path)/collection indexes, single-pass os.scandir(), lock-free unchanged search outside BEGIN IMMEDIATE, O(log N) rowid FTS5 deletes, 300s prompt-archive TTL), FTS-first NovaRAG CTE excluding retired crystals, WAL-safe organ reads, and Windows CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW fixes in launch_detached.py and omnara-deep-research",
       "Full Free-edition Active Shelf parity sweep across all 28 bundled skills: TestForge 2.0.5, Beryl 0.6.3, CIO 0.4.3, OMNARA 1.5.2 (with Windows CREATE_NO_WINDOW fix), Dennis 0.6.2, AnswerLayer 0.5.2, Privacy Redline 0.2.2, Agent Swarm Orchestration 0.3.4, and Oracle Reading 0.2.1 with pypdf 6.21.2 + typing_extensions 4.15.0",
-      "Portable nova-operations v4.1.0 ergonomics (recon, wake, configure, memory, hook, doctor --cognitive, orient, mark, SHA-256 backup-wiki excluding local-secrets, launch_detached.py) + mandatory TestForge reflex"
+      "Portable nova-operations v4.1.1 ergonomics (recon, wake, configure, memory, hook, doctor --cognitive, orient, mark, SHA-256 backup-wiki excluding local-secrets, launch_detached.py) + hardened multi-vendor sk-/sk_ secret screening + mandatory TestForge reflex"
     ]
   },
   "documentationUrl": "https://stunspot.github.io/nova-the-optimal-ai-mind/",

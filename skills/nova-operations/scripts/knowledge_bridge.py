@@ -2,7 +2,7 @@
 """Nova Knowledge Bridge — portable, zero-dependency lexical FTS5 search, safe wiki capture, and live Prompt Archive rebuild.
 
 Cross-platform (Windows / macOS / Linux), Python 3.10+ stdlib only.
-Works identically in both Nova Emergent v7.1.0 and Nova Free v7.1.0 without external packages
+Works identically in both Nova Emergent v7.1.1 and Nova Free v7.1.1 without external packages
 or hardcoded paths. Source files stay with their owners; indexes are disposable.
 """
 

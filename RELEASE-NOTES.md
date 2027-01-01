@@ -1,4 +1,10 @@
-# Nova the Optimal AI Free v7.1.0 — Release Notes
+# Nova the Optimal AI Free v7.1.1 — Release Notes
+
+## v7.1.1 — NovaRAG Hard-Secret Screening Security Patch & Proportionate TestForge Patch Gate
+
+- **Security Fix — Multi-Vendor `sk-` / `sk_` Secret Screening (`novarag_engine.py` v2.1.1, `novarag_organs.py`, `nova-operations` v4.1.1):** Fixes a `v7.1.0` regression in `HARD_SECRET_RE` (and `_HARD_SECRET_FAST_RE`) where narrowing hyphenated `sk-` tokens to a fixed vendor allowlist allowed hyphenated API keys such as OpenRouter (`sk-or-v1-...`), Langfuse (`sk-lf-<uuid>`), OpenAI `sk-None-...`, and other hyphenated `sk-<prefix>-<secret>` provider keys to enter `derived/novarag` shards and bypass cloud-embedding/query/config secret fences. Replaces allowlist-only matching with linear-time (O(N)) structural rules covering known base64url prefixes, UUID payloads (`sk-<prefix>-<uuid>`), high-entropy contiguous payloads (`>= 20` chars with a digit or uppercase letter), segmented high-entropy payloads, legacy unhyphenated `sk-` keys, and Stripe/Clerk `sk_live_`/`sk_test_` keys—while preserving zero false positives on hyphenated URL slugs containing years or versions (such as TechPowerUp SK Hynix article URLs and multi-word `sk-learn` slugs).
+- **TestForge Proportionate Patch Gate & Security-Regex Discipline (`rules/AGENTS.md`, `software-verification`, `verification-reviewer`):** Splits the mandatory TestForge reflex cleanly into a **Scoped Patch / Hotfix Gate** vs. **Full Release Gate** (banning unrelated-subsystem defensive theater on narrow patches, requiring edited tests to run standalone before packaging, and requiring reviewers to judge scoped patches strictly on the diff's blast radius) and adds a hard rule requiring a multi-provider bypass matrix plus repeated-prefix linear-scaling ReDoS proof whenever a security/privacy filter or untrusted-input regex changes.
+- **Regression Coverage (`test_v6_novarag_portable.py` Suite 9):** Adds an end-to-end multi-vendor secret-key, benign-slug, and adversarial ReDoS linear-scaling regression suite verifying zero leakage across both `derived/novarag` and `memory/novarag`, query/config secret rejection, and `_HARD_SECRET_FAST_RE` superset parity.
 
 ## v7.1.0 — NovaRAG Soft-Eyes Metropolis v2.1, Sovereign Memory Organs, Epistemic Vessels & Portable Living-Memory Parity
 

@@ -1,6 +1,6 @@
 # Open the native workspaces
 
-Nova Free 7.1.0 includes four optional visual companions under their existing capability owners. Choose by the work you want to understand. Ordinary Nova conversation needs no app or persistent estate. Extract the complete edition first. All paths below start at the single extracted folder containing `START-HERE.md`, `plugin.json` and `skills/`.
+Nova Free 7.1.1 includes four optional visual companions under their existing capability owners. Choose by the work you want to understand. Ordinary Nova conversation needs no app or persistent estate. Extract the complete edition first. All paths below start at the single extracted folder containing `START-HERE.md`, `plugin.json` and `skills/`.
 
 ## Choose a useful starting point
 

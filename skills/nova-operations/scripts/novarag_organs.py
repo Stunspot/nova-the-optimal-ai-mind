@@ -123,12 +123,18 @@ ORDINARY_ALIASES = frozenset({"ordinary", "public"})
 RANK_TO_COMPARTMENT = {0: "ordinary", 1: "local_only", 2: "restricted"}
 
 _HARD_SECRET_FAST_RE = re.compile(
-    r"-----BEGIN |sk-|ghp_|github_pat_|AIza|xox|AKIA|\d{3}-\d{2}-\d{4}"
+    r"-----BEGIN |sk[-_]|ghp_|github_pat_|AIza|xox|AKIA|\d{3}-\d{2}-\d{4}"
 )
 HARD_SECRET_RE = re.compile(
     r"(?:-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----|"
-    r"(?<![A-Za-z0-9])sk-(?:proj|svcacct|admin|ant-api\d*|ant)-[A-Za-z0-9_-]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:proj|svcacct|admin|None|ant-api\d*|ant)-[A-Za-z0-9_-]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:[A-Za-z0-9_]{1,20}-){0,3}[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?:[A-Za-z0-9_]{1,20}-){1,3}(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{20,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk-(?=[A-Za-z0-9_-]{24})(?:[A-Za-z0-9_]{1,16}-){0,3}"
+    r"(?:(?=[A-Za-z0-9_]*[A-Za-z])(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{7,}-){1,3}"
+    r"(?=[A-Za-z0-9_]*[A-Za-z])(?=[A-Za-z0-9_]*(?:\d|[A-Z]))[A-Za-z0-9_]{7,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])sk-[A-Za-z0-9]{24,}(?![A-Za-z0-9])|"
+    r"(?<![A-Za-z0-9])sk_(?:live|test)_[A-Za-z0-9]{24,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])ghp_[A-Za-z0-9]{30,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{30,}(?![A-Za-z0-9])|"
     r"(?<![A-Za-z0-9])AIza[0-9A-Za-z_-]{30,}(?![A-Za-z0-9])|"

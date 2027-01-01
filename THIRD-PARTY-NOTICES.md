@@ -1,16 +1,16 @@
 # Component and third-party notices
 
-Nova the Optimal AI Free 7.1.0 is assembled by Collaborative Dynamics from Collaborative Dynamics and Stunspot capability repositories and maintained construction sources. The product-level split license in `LICENSE.md` covers original Nova Free material and supplies the rights-holder authorization for Collaborative Dynamics-authored components included in this authentic edition. Preserved component licenses continue to apply where they grant separate or broader rights.
+Nova the Optimal AI Free 7.1.1 is assembled by Collaborative Dynamics from Collaborative Dynamics and Stunspot capability repositories and maintained construction sources. The product-level split license in `LICENSE.md` covers original Nova Free material and supplies the rights-holder authorization for Collaborative Dynamics-authored components included in this authentic edition. Preserved component licenses continue to apply where they grant separate or broader rights.
 
 ## TestForge
 
-Software Verification and Verification Reviewer derive from the accepted TestForge 2.0.0 estate repair r9 lineage (historical commit `972e71965a3c2eb23bf6e2153280fd76fd29b246` at https://github.com/Stunspot/testforge; version 2.0.0 established the CLI output contract removing `plan_sha256`). Current shipped bytes in Nova Free 7.1.0 carry the current TestForge 2.0.5 release (`software-verification` 2.0.5 and `verification-reviewer` 2.0.5). The edition's skill selection is listed in `LOADOUT-MANIFEST.json`. See `SHA256SUMS.txt` for the packaged file digests.
+Software Verification and Verification Reviewer derive from the accepted TestForge 2.0.0 estate repair r9 lineage (historical commit `972e71965a3c2eb23bf6e2153280fd76fd29b246` at https://github.com/Stunspot/testforge; version 2.0.0 established the CLI output contract removing `plan_sha256`). Current shipped bytes in Nova Free 7.1.1 carry the current TestForge 2.0.5 release (`software-verification` 2.0.5 and `verification-reviewer` 2.0.5). The edition's skill selection is listed in `LOADOUT-MANIFEST.json`. See `SHA256SUMS.txt` for the packaged file digests.
 
 TestForge uses a split license: deterministic software and machine-readable schemas are MIT; other authored Augment material is CC BY-ND 4.0. Its preserved upstream license, notice, attribution, trademark, provenance, and changelog files ship verbatim under `notices/testforge`.
 
 ## Agent Swarm Orchestration
 
-Agent Swarm Orchestration derives from its accepted 0.3.3 release lineage (`04071704e7351acdc70a293b2268bc0371421bb3`). Current shipped bytes in Nova Free 7.1.0 carry the v6.x instruction refresh (`agent-swarm-orchestration` 0.3.4). The edition's skill selection is listed in `LOADOUT-MANIFEST.json`. See `SHA256SUMS.txt` for the packaged file digests.
+Agent Swarm Orchestration derives from its accepted 0.3.3 release lineage (`04071704e7351acdc70a293b2268bc0371421bb3`). Current shipped bytes in Nova Free 7.1.1 carry the v6.x instruction refresh (`agent-swarm-orchestration` 0.3.4). The edition's skill selection is listed in `LOADOUT-MANIFEST.json`. See `SHA256SUMS.txt` for the packaged file digests.
 
 Its deterministic software and schemas are MIT; other authored Augment material is CC BY-ND 4.0. Its preserved upstream license, terms, data and privacy terms, attribution, provenance, and trademark files ship verbatim under `notices/agent-swarm-orchestration`.
 
@@ -22,9 +22,9 @@ Agent Striving has prior Free MIT distribution. The Beryl operator and reviewer 
 
 ## Same-owner public-edition authorization
 
-Collaborative Dynamics authorizes the exact Nova Free 7.1.0 inclusion of Nova with ambient MIND v2.0.0, Nova Operations, AnswerLayer, Current Intelligence Observatory, Job Application Builder, and Interview Trainer (with skill selection in `LOADOUT-MANIFEST.json` and file digests in `SHA256SUMS.txt`) under `LICENSE.md`.
+Collaborative Dynamics authorizes the exact Nova Free 7.1.1 inclusion of Nova with ambient MIND v2.0.0, Nova Operations, AnswerLayer, Current Intelligence Observatory, Job Application Builder, and Interview Trainer (with skill selection in `LOADOUT-MANIFEST.json` and file digests in `SHA256SUMS.txt`) under `LICENSE.md`.
 
-This edition-level authorization supersedes narrower distribution labels inherited from those components' earlier construction, subscription, or private-customer contexts only for the bytes included in the authentic Nova Free 7.1.0 distribution. It does not publish their separate source packages, private construction sources, customer materials, or excluded product features.
+This edition-level authorization supersedes narrower distribution labels inherited from those components' earlier construction, subscription, or private-customer contexts only for the bytes included in the authentic Nova Free 7.1.1 distribution. It does not publish their separate source packages, private construction sources, customer materials, or excluded product features.
 
 AnswerLayer and Current Intelligence Observatory carry explicit Nova Free license metadata overlays. The career pair's source lineage and edition-specific authorization are recorded under `notices/job-application-builder` and `notices/interview-trainer`.
 
@@ -38,7 +38,7 @@ Other included Collaborative Dynamics components retain their source-repository 
 
 ## Distribution and publication boundary
 
-The included licenses permit public redistribution of the authentic, unmodified Nova Free 7.1.0 product and its supplied standalone skill artifacts when the required rights and provenance files remain attached. License permission does not claim that this package has been tagged, pushed, released, listed, deployed, announced, or otherwise published.
+The included licenses permit public redistribution of the authentic, unmodified Nova Free 7.1.1 product and its supplied standalone skill artifacts when the required rights and provenance files remain attached. License permission does not claim that this package has been tagged, pushed, released, listed, deployed, announced, or otherwise published.
 
 ## Oracle Reading 0.2.1
 
